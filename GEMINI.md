@@ -1,5 +1,13 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 1, 2026 - November 24–30 audit completed
+
+See [full audit and financial reconciliation](docs/google-ads-audit-2026-11-24-30.md). Weekly campaign: 97 clicks, 579 impressions, INR 5,504.44, four conversions, INR 1,376.11 per conversion. No recorded delivery November 28–30; December 1 live overview still shows exhausted funds. No campaign settings changed: Maximize conversions, INR 1,500/day. Current INR 42 lakh premium ad copy visible. Restore funds before increasing budget; no payment initiated.
+
+November ad charges INR 41,124.47 less INR 41.71 credits plus INR 7,394.90 estimated GST = INR 48,477.66 net cost. Successful top-ups INR 40,000 (ledger November 4/12/18); opening credit INR 8,477.66; ending zero. November 19 failed INR 15,000 attempt excluded. Do not add payments to spend. Final tax invoice not verified.
+
+Four new website submissions November 24–27, three Ads-tagged and one unverified; historical phone search found no earlier matches. MEMORY rows 104–107, C075–C078. Cumulative 107 submissions including two tests, 105 non-test submissions, 77 distinct contacts, 67 Ads-tagged and 38 unverified. No additional submission emails found through November 30. All four omitted optional budget/location preferences; no new sales-feedback or booking verification. No negative added this audit; exact low-price variant is a candidate. Offline qualified-lead/visit/booking imports and enhanced-conversion diagnostic remain pending. Older totals below are dated historical snapshots.
+
 ## November 23, 2026 - Late-evening audit and deployed changes
 
 Audit finalized across the November 24 IST rollover, covering November 23. Campaign: 85 impressions, 16 clicks, INR 1,350.47, three Website Lead conversions (also three by conversion time), INR 450.16 per conversion. Gmail: four new submissions from three new contacts, all Aurora Google Ads tagged and database-saved; one person submitted twice. Earlier-phone search found no prior submissions for these contacts. MEMORY.md rows 100-103 added as C072 twice, C073 and C074. Current register: 103 submissions including two tests, 101 non-test submissions, 73 distinct contacts, 64 Ads-tagged submissions, 37 source-unverified. These are enquiries, not qualified buyers or bookings.

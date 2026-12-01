@@ -1,5 +1,15 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 1, 2026 - November 24–30 audit and monthly financial reconciliation
+
+Full evidence and limits: [November audit](docs/google-ads-audit-2026-11-24-30.md). Weekly Aurora campaign: 579 impressions, 97 clicks, INR 5,504.44, four conversions and INR 1,376.11 per conversion. All recorded delivery falls November 24–27; November 28–30 contributed zero. December 1 live overview reconfirmed the weekly totals and exhausted balance. Kept Maximize conversions and INR 1,500/day; no campaign edits or payments made.
+
+November campaign cost INR 41,124.47; credits INR 41.71; estimated GST INR 7,394.90; billing net cost INR 48,477.66. Successful top-ups total INR 40,000 (November 4: 10,000; November 12: 15,000; November 18: 15,000, ledger dates). Opening balance INR 8,477.66 plus payments less net cost reconciles to zero. Failed November 19 INR 15,000 payment excluded. Overview dates the last Visa payment November 19; preserve this discrepancy with the ledger date. Top-ups and cost are not additive expenses. Month campaign totals: 819 clicks and 45.80 attributed conversions, not people or bookings.
+
+Four new submission emails November 24–27, all database-saved, three Ads-tagged and one source-unverified. Broader all-folder project search found no additional submission emails through November 30. Assignment notifications and marketing summaries excluded. Historical phone search before November 24 returned no matches on December 1; append C075–C078, rows 104–107. Register now 107 submissions including two tests, 105 non-test, 77 distinct contacts, 67 Ads-tagged and 38 unverified submissions. All four omitted budget/location preferences and did not grant measurement consent. No fresh sales feedback, attendance or booking verification. Prior dated counts below are historical snapshots.
+
+Restore funding before considering a daily-budget increase. Follow up the four enquiries for budget/location fit; offline sales-outcome measurement and enhanced-conversions diagnostic verification remain pending. The low-price query `na plots for 3 lakhs in dharwad price` had zero clicks and is a candidate for exact exclusion, not yet applied. `vistara dharwad` was already Excluded when reviewed; this audit did not make that change. Do not block all Hubli searches, which supplied an Ads-tagged enquiry.
+
 ## November 27, 2026 - Scheduled feedback review incomplete
 
 At approximately 17:05 IST, the Google Sheets connector returned 403 permission denied for the November workbook; the Gmail connector was still connected to a different personal mailbox, not Property Basket. Browser fallback could identify the correct November 2026 sheet and Property Basket account, but no feedback cells were read. Active user input was detected and the browser moved to another task, so automation stopped to avoid interfering. Neither the feedback data nor Property Basket submission emails were refreshed. This is an access/interruption result, not evidence of zero new leads, unchanged feedback or no visits. Last verified register remains 103 submissions including two tests, 101 non-test submissions and 73 distinct contacts through November 23. No campaign, bidding, budget, keyword or source-sheet changes were made. Resume with an overlap from November 23 when the browser is available; preserve the November 21 reported-booking finding and do not infer new sales outcomes.
@@ -128,13 +138,15 @@ At approximately 17:00 IST, the November sales sheet connector returned permissi
 
 Both price sheet forms acknowledge receipt and explain that sales will follow up with current prices and availability. The quick enquiry confirmation hides the plot selection prompt. The main form offers optional brochure download and WhatsApp follow-up. Production build passed.
 
-## Aurora Hills website submission register through 23 November 2026
+## Aurora Hills website submission register through 30 November 2026
 
 Verified against the Property Basket Gmail mailbox, including archived mail, spam and trash. The broad project lead search returned 90 results: 89 submission emails and one spreadsheet sharing notification. The submission search with the phone field independently returned 89 emails. The initial coverage ran from 26 August through the 17 November check, with five new emails appended from November 18-19 and four from November 20 and one from November 21 after overlapping date searches. Portal-only, offline and sales-sheet-only leads are outside these inbox totals.
 
 Four further emails were appended from November 23 after an all-folder November 21-23 overlap search and historical phone checks.
 
-**103 submissions logged**, including two explicitly labelled local tests. The other 101 submissions used 73 distinct phone numbers. Of those 101, 64 carried the Aurora Hills Google Ads campaign tag and 37 have unverified attribution. These figures count forms received, including repeat and brochure requests, without asserting sales qualification.
+Four further emails from November 24–27 were appended after the November 24–30 audit and historical phone check completed December 1.
+
+**107 submissions logged**, including two explicitly labelled local tests. The other 105 submissions used 77 distinct phone numbers. Of those 105, 67 carried the Aurora Hills Google Ads campaign tag and 38 have unverified attribution. These figures count forms received, including repeat and brochure requests, without asserting sales qualification.
 
 Count every separate submission email once, including same-minute repeats. Use the contact reference to count distinct phone numbers separately. Each row can be located in Gmail by date, time and form type. For future updates, recheck an overlapping date range and compare the number of messages for each matching timestamp, contact and form type before appending. Preserve previously recorded submissions.
 
@@ -243,6 +255,10 @@ Count every separate submission email once, including same-minute repeats. Use t
 | 101 | 2026-11-23 | 10:32:53 | C072 | Google Ads | Enquiry form |
 | 102 | 2026-11-23 | 11:49:41 | C073 | Google Ads | Enquiry form |
 | 103 | 2026-11-23 | 16:34:54 | C074 | Google Ads | Enquiry form |
+| 104 | 2026-11-24 | 13:22:41 | C075 | Google Ads | Enquiry form |
+| 105 | 2026-11-25 | 19:13:32 | C076 | Google Ads | Enquiry form |
+| 106 | 2026-11-26 | 15:07:19 | C077 | Unverified | Enquiry form |
+| 107 | 2026-11-27 | 11:05:13 | C078 | Google Ads | Enquiry form |
 
 ## November 17, 2026 — First full day on Maximize conversions, intraday audit
 
