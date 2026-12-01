@@ -1,5 +1,9 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 1, 2026 - Owner confirms zero bookings
+
+After the feedback review, the owner explicitly confirmed that no Aurora Hills booking has happened from these results. Use ZERO CONFIRMED BOOKINGS as the current business outcome. The sales-sheet paid-advance/booked-plot note is conflicting, unverified evidence and must not be counted as an Aurora sale without reconciliation. Preserve the historic observation, but this owner correction supersedes any inference of one achieved booking. Proposed next phase: buyer budget/location qualification, genuine project proof, dated sales follow-up and verified offline qualified-lead/visit outcomes before scaling. No new campaign or website changes authorized as implemented by this advice request.
+
 ## December 1, 2026 - November sales feedback verified
 
 Reviewed all 67 Google Leads-labelled rows and J:Q feedback columns in the open November 2026 sheet, last edited November 30. Full review: [November feedback](docs/november-feedback-review-2026-12-01.md). There are 65 distinct normalized phone entries; physical rows 126/152/161 repeat one phone. Sheet dates were manually changed and include an October entry, so these are not verified November acquisition counts. Three web-lead rows remain separate and source-unverified.

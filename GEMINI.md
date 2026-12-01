@@ -1,5 +1,9 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 1, 2026 - Current booking outcome corrected by owner
+
+Owner confirms ZERO CONFIRMED AURORA HILLS BOOKINGS from the results discussed. The sheet's paid-advance booking note conflicts with that confirmation and remains unverified; do not count it as an achieved Aurora sale. Reconcile project/payment details before using it in reporting or offline conversion imports. Historic sheet observations below are retained as evidence, not current confirmed sales.
+
 ## December 1, 2026 - November feedback audit
 
 Read all 67 Google-labelled rows in November sheet (65 distinct normalized phone entries; repeated rows 126/152/161). These sheet labels and adjusted dates are not independent Ads attribution. Full findings: [feedback review](docs/november-feedback-review-2026-12-01.md). Six contacts have completed-visit wording, but row 127's November 28 visit may be Gamangatti and needs project confirmation. One previously reported paid-advance booking persists at current physical row 35 (serial 36); transaction proof not inspected. Do not describe it as a second/new booking.
