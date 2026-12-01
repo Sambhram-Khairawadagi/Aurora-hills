@@ -84,8 +84,8 @@ export const Hero: React.FC<HeroProps> = ({
               <figcaption className="absolute bottom-2 right-2 rounded bg-white/90 px-2 py-1 text-[11px] text-gray-700">Artist’s impression</figcaption>
             </figure>
             <div className="hidden lg:flex flex-wrap gap-3 pt-2">
-              <button onClick={() => onOpenEnquiry("Hero Price Sheet")} className="primary-button">Get Layout &amp; Price Sheet</button>
-              <button onClick={onOpenSiteVisit} className="secondary-button">Book a Free Site Visit</button>
+              <button onClick={() => onOpenEnquiry("Hero Price Sheet")} className="primary-button">Get Available Plots &amp; Prices</button>
+              <button onClick={onOpenSiteVisit} className="secondary-button">Arrange a Guided Site Visit</button>
             </div>
           </div>
 

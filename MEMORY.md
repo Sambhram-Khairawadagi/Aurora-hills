@@ -1,5 +1,14 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 1, 2026 - Buyer-quality improvements implemented
+
+Owner authorized recommendations 1–7 and confirmed 30x40, 30x50, 40x60 sizes. Implemented required budget/location/timing, two-step hero enquiry, buyer information section, price-first navigation and Requested visit confirmations/status. Server validation, lead email/webhook and stored notes carry qualification for sales review. Build and 44 isolated checks passed. No synthetic live lead submitted. Full status and operating routine: [implementation record](docs/buyer-quality-implementation-2026-12-01.md).
+
+Added and verified exact negative `[na plots for 3 lakhs in dharwad price]` in Aurora ad group. Created private Sales Follow-up Dec 2026 tab, gid 1300926905, A1:Q16, with 15 existing priority contacts, suggested action dates, source caveats and separate confirmation/attendance/booking fields. Original tabs preserved; no customer messages. No change to lead totals or bidding/budget.
+
+Offline conversion setup is pending Google's customer-data declaration, for which owner confirmation was requested. No offline actions/imports or enhanced-conversions-for-leads toggle applied. Detailed price by size, inclusions and amenity completion status remain unconfirmed. Current project start INR 42 lakh; zero confirmed bookings. Website release/deployment status is recorded in the implementation document.
+
+
 ## December 1, 2026 - Owner confirms zero bookings
 
 After the feedback review, the owner explicitly confirmed that no Aurora Hills booking has happened from these results. Use ZERO CONFIRMED BOOKINGS as the current business outcome. The sales-sheet paid-advance/booked-plot note is conflicting, unverified evidence and must not be counted as an Aurora sale without reconciliation. Preserve the historic observation, but this owner correction supersedes any inference of one achieved booking. Proposed next phase: buyer budget/location qualification, genuine project proof, dated sales follow-up and verified offline qualified-lead/visit outcomes before scaling. No new campaign or website changes authorized as implemented by this advice request.

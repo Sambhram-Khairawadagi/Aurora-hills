@@ -1,6 +1,6 @@
 # Aurora Hills lead-quality measurement
 
-Prepared 23 November 2026. Website form improvements are implemented; Google Ads offline actions/import connection are NOT configured yet.
+Updated December 1, 2026. See [implementation status](buyer-quality-implementation-2026-12-01.md) for the current website, sales tracker and declaration blocker. Originally prepared 23 November 2026. Website form improvements are implemented; Google Ads offline actions/import connection are NOT configured yet.
 
 ## Sales record
 Keep each submission and link repeat contacts by normalized phone. Record original email acquisition timestamp, submission Lead ID, source/campaign, GCLID when available, buyer budget, Dharwad suitability, first contact date, next callback, agreed visit date, actual attended date, booking evidence and outcome date. Preserve unknowns. Do not turn an appointment request into an attended visit or a reported booking into a verified payment.

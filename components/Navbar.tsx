@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, ArrowRight, Phone } from "lucide-react";
-import { FestiveTicker } from "@/components/FestiveTicker";
 
 interface NavbarProps {
   onOpenEnquiry: (source?: string, requirement?: string) => void;
@@ -33,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks = [
     { label: "Overview", href: "#hero" },
     { label: "Site Photos", href: "#gallery" },
-    { label: "Festive Scheme 🎁", href: "#festive-offer", isSpecial: true },
+    { label: "Plot Details", href: "#buyer-information" },
     { label: "Location", href: "#location" },
     { label: "Amenities", href: "#amenities" },
     { label: "Layout", href: "#layout" },
@@ -45,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         hasAdsTopBar ? "top-[44px]" : "top-0"
       }`}
     >
-      {!hasAdsTopBar && <FestiveTicker onOpenEnquiry={onOpenEnquiry} />}
+      {!hasAdsTopBar && <div className="bg-emerald-950 text-white text-center text-xs sm:text-sm px-4 py-2">Premium villa plots in Dharwad from ₹42 lakh</div>}
       <div className="py-1 px-4 sm:px-6 lg:px-8">
         <div
           className={`max-w-6xl mx-auto rounded-full transition-all duration-500 px-5 sm:px-7 flex items-center justify-between ${isScrolled
@@ -71,16 +70,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={link.label}
               href={link.href}
-              className={`relative px-2.5 py-1 text-sm font-bold transition-all whitespace-nowrap group ${
-                link.isSpecial
-                  ? "text-red-900 bg-amber-100 hover:bg-amber-200/90 px-3.5 py-1 rounded-full border border-amber-300 shadow-sm font-semibold animate-pulse-subtle"
-                  : "text-gray-700 hover:text-emerald-700"
-              }`}
+              className="relative px-2.5 py-1 text-sm font-bold transition-all whitespace-nowrap group text-gray-700 hover:text-emerald-700"
             >
               {link.label}
-              {!link.isSpecial && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-emerald-500 rounded-full transition-all duration-300 group-hover:w-full"></span>
-              )}
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-emerald-500 rounded-full transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
         </nav>
@@ -91,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onOpenEnquiry("Navbar CTA")}
             className="px-6 py-3 rounded-full bg-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-sm hover:shadow-emerald-500/50 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap flex items-center gap-2"
           >
-            <span>Get Price Sheet</span>
+            <span>Get Plot Prices</span>
             <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
@@ -137,11 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`p-2.5 rounded-xl text-sm font-bold text-center transition-all ${
-                  link.isSpecial
-                    ? "col-span-2 bg-gradient-to-r from-[#450A14] via-[#7B1123] to-[#450A14] text-amber-300 font-semibold border border-amber-400/50 shadow-md py-3"
-                    : "text-gray-700 hover:text-emerald-700 hover:bg-emerald-50"
-                }`}
+                className="p-2.5 rounded-xl text-sm font-bold text-center transition-all text-gray-700 hover:text-emerald-700 hover:bg-emerald-50"
               >
                 {link.label}
               </a>

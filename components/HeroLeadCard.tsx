@@ -24,6 +24,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
   sourceTag = "Hero Instant Form",
   className = "",
 }) => {
+  const [step, setStep] = useState(1);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [selectedPlot, setSelectedPlot] = useState("30×40");
@@ -34,6 +35,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (step === 1) { setStep(2); setErrorMsg(""); return; }
 
     const trimmedName = name.trim();
     if (trimmedName.length < 2) {
@@ -68,7 +70,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
           requirement: requirementStr,
           purpose: "Plot Purchase / Investment",
           preferred_contact: "WhatsApp",
-          message: `Inquired via Instant Hero Card for ${selectedPlot}. Sent directly to WhatsApp.`,
+          message: `Requested plot details via Hero Card for ${selectedPlot}. Sales follow-up requested on WhatsApp.`,
           source: finalSource,
           ...utmParams,
           ...buyerDetails,
@@ -103,13 +105,15 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Get Layout &amp; Price Sheet
+              Get Available Plots &amp; Prices
             </h3>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
               Villa plots in Dharwad start at ₹42 lakh. Get the approved layout and prices for available plots.
             </p>
           </div>
 
+          <p className="text-xs font-semibold text-emerald-800" aria-live="polite">Step {step} of 2 · {step === 1 ? "Your buying plans" : "Your contact details"}</p>
+          {step === 1 ? <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} /> : <>
           {/* Plot Size Selector */}
           <div className="pt-1">
             <label className="text-xs font-semibold uppercase tracking-wider text-forest-950 block mb-2">
@@ -182,7 +186,8 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             </div>
           </div>
 
-          <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} />
+          <button type="button" onClick={() => setStep(1)} className="text-sm underline text-emerald-800 py-2">Back to your buying plans</button>
+          </>}
 
             {errorMsg && (
             <p role="alert" className="text-sm text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200 font-medium">
@@ -204,7 +209,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             ) : (
               <>
                 <Send className="w-4 h-4" />
-                <span>Request Layout &amp; Price Sheet</span>
+                <span>{step === 1 ? "Continue to Contact Details" : "Request Available Plots & Prices"}</span>
               </>
             )}
           </button>

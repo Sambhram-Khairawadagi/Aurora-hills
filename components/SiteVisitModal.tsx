@@ -106,9 +106,9 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
           </div>
           <div>
             <h3 className="text-xl font-semibold font-sans text-forest-950">
-              Book a Free Site Visit
+              Arrange a Guided Site Visit
             </h3>
-            <span className="text-sm text-charcoal-700 font-medium">Personalized plot inspection in Dharwad</span>
+            <span className="text-sm text-charcoal-700 font-medium">Dharwad villa plots from ₹42 lakh</span>
           </div>
         </div>
 
@@ -118,10 +118,10 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h4 className="text-xl font-bold font-sans text-forest-950">
-              Visit Booked!
+              Visit Request Received!
             </h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
-              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to confirm your complimentary pickup details for <strong>{formData.preferred_date}</strong>.
+              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to confirm availability, your visit time and pickup arrangements for <strong>{formData.preferred_date}</strong>.
             </p>
             <button
               onClick={onClose}

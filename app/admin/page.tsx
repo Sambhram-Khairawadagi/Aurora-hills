@@ -830,6 +830,7 @@ export default function AdminPage() {
                             onChange={(e) => handleVisitStatusChange(visit.id, e.target.value as SiteVisit["status"])}
                             className="text-xs font-semibold px-2 py-1 rounded-lg bg-forest-900/60 border border-forest-700 text-forest-200 cursor-pointer focus:outline-none"
                           >
+                            <option value="Requested">Requested — awaiting confirmation</option>
                             <option value="Scheduled">Scheduled</option>
                             <option value="Completed">Completed</option>
                             <option value="Cancelled">Cancelled</option>

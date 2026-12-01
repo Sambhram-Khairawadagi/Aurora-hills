@@ -15,6 +15,7 @@ async function checkRoute(route, options = {}) {
   let confirmationSent = false;
   const create = async ({ data }) => { if (options.dbFails) throw Error('DB unavailable'); captured.push(data); return { id: 'test-record', ...data }; };
   const api = load(`app/api/${route}/route.ts`, {
+    '@/lib/buyer-qualification': load('lib/buyer-qualification.ts', {}),
     'node:crypto': require('node:crypto'),
     'next/server': { NextResponse: { json: (body, init) => ({ body, status: init?.status || 200 }) } },
     '@/lib/db': { db: { lead: { create }, siteVisit: { create }, analyticsEvent: { create: async () => ({}) } } },
@@ -42,6 +43,22 @@ async function checkRoute(route, options = {}) {
     }
   }
   const events = [];
+  for (const route of ['leads', 'site-visits']) {
+    const qualified = { qualification_version: '2026-12-01', budget: '₹42–60 lakh', location_fit: 'Yes, Dharwad suits me', purchase_timeline: 'Within 3 months' };
+    for (const body of [{ ...qualified, budget: '' }, { ...qualified, location_fit: '' }, { ...qualified, purchase_timeline: '' }, { ...qualified, budget: 'invented' }]) {
+      const result = await checkRoute(route, { durable: true, body });
+      assert.equal(result.status, 400); assert.equal(result.captured.length, 0); checks++;
+    }
+    for (const body of [qualified, { ...qualified, budget: 'Below ₹42 lakh', location_fit: 'I only want Hubli' }, { ...qualified, budget: 'Undecided — please advise' }]) {
+      const result = await checkRoute(route, { durable: true, body });
+      assert.equal(result.status, 200);
+      const notes = JSON.parse(result.captured[0].notes);
+      assert.equal(notes.purchase_timeline, 'Within 3 months');
+      assert.equal(notes.sales_qualification, 'Pending sales verification');
+      if (route === 'site-visits') assert.equal(result.captured[1].status, 'Requested');
+      checks++;
+    }
+  }
   const tracking = load('lib/gtag.ts', {}, { window: { gtag: (...args) => events.push(args) } });
   tracking.trackPhoneClick(); tracking.trackWhatsAppClick();
   assert.equal(events.filter(e => e[1] === 'conversion').length, 0); checks++;

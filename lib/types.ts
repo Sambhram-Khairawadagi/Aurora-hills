@@ -43,7 +43,7 @@ export interface SiteVisit {
   preferred_time: string;
   visitors: number;
   transport_required: "Yes" | "No";
-  status: "Scheduled" | "Confirmed" | "Completed" | "Rescheduled" | "Cancelled";
+  status: "Requested" | "Scheduled" | "Confirmed" | "Completed" | "Rescheduled" | "Cancelled";
   message?: string;
   source?: string;
   created_at: string;

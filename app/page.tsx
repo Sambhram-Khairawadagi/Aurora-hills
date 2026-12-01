@@ -16,6 +16,7 @@ import { Partners } from "@/components/Partners";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { AdsTopBar } from "@/components/AdsTopBar";
+import { BuyerInformation } from "@/components/BuyerInformation";
 
 // Dynamically load heavy below-the-fold components
 
@@ -148,6 +149,7 @@ export default function HomePage() {
         />
 
         <TrustBadges />
+        <BuyerInformation onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
         <SanctionedLayout onOpenEnquiry={handleOpenEnquiry} onOpenBrochure={handleOpenBrochure} />
         <LocationConnectivity onOpenEnquiry={handleOpenEnquiry} onOpenQR={handleOpenQR} />
         <Gallery onOpenVideo={handleOpenVideo} onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />

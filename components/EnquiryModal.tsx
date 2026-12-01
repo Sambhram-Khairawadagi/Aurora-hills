@@ -117,7 +117,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
           </div>
           <div>
             <h3 className="text-xl font-semibold font-sans text-forest-950">
-              {submitted ? "Request received" : "Get Layout & Price Sheet"}
+              {submitted ? "Request received" : "Get Available Plots & Prices"}
             </h3>
             <span className="text-xs sm:text-sm text-charcoal-700 font-medium">The Aurora Hills • Dharwad</span>
           </div>

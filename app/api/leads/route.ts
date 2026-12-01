@@ -1,3 +1,4 @@
+import { buyerQualificationError, buyerFollowUp } from "@/lib/buyer-qualification";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { hasDurableDatabase, sendLeadWebhook } from "@/lib/lead-delivery";
@@ -8,7 +9,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400 });
-    const textFields = ["name", "phone", "email", "requirement", "purpose", "preferred_contact", "message", "source", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "preferred_date", "preferred_time", "transport_required", "budget", "location_fit", "measurement_email"];
+    const textFields = ["name", "phone", "email", "requirement", "purpose", "preferred_contact", "message", "source", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "preferred_date", "preferred_time", "transport_required", "budget", "location_fit", "purchase_timeline", "qualification_version", "measurement_email"];
     if (textFields.some(key => body[key] != null && (typeof body[key] !== "string" || body[key].length > 4000))) return NextResponse.json({ success: false, error: "Please check your form details." }, { status: 400 });
     const {
       name,
@@ -47,8 +48,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (body.measurement_consent != null && typeof body.measurement_consent !== "boolean") return NextResponse.json({ success: false, error: "Invalid measurement preference." }, { status: 400 });
+    const qualificationError = buyerQualificationError(body);
+    if (qualificationError) return NextResponse.json({ success: false, error: qualificationError }, { status: 400 });
     const qualification = {
       budget: body.budget || "Not specified",
+      purchase_timeline: body.purchase_timeline || "Not specified",
+      qualification_version: body.qualification_version || "legacy",
+      sales_follow_up: buyerFollowUp(body),
+      sales_qualification: "Pending sales verification",
       location_fit: body.location_fit || "Not specified",
       measurement_consent: body.measurement_consent === true,
       consent_version: "2026-11-23",
@@ -102,6 +109,9 @@ export async function POST(req: NextRequest) {
     const leadPayload: Record<string, any> = {
       "Lead ID": leadId,
       "Plot Budget": qualification.budget,
+      "Purchase Timeline": qualification.purchase_timeline,
+      "Sales Qualification": qualification.sales_qualification,
+      "Recommended Follow Up": qualification.sales_follow_up,
       "Dharwad Location Preference": qualification.location_fit,
       "Google Measurement Consent": qualification.measurement_consent ? "Granted" : "Not granted",
       Name: name.trim(),

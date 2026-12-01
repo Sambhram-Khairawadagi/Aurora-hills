@@ -24,7 +24,7 @@ Six Google-labelled contacts have explicit completed/self-visited wording: rows 
 | 127 | Site visited November 28 | Prior appointment says Gamangatti; confirm which project was visited before attributing this to Aurora |
 | 165 | Already visited November 23 | Completed visit wording |
 
-Row 39 says the person has already seen it, with location too far; this is ambiguous and excluded from the six explicit visits. Dedicated Closure column P is blank for all 67 Google-labelled rows. Booking evidence is in narrative follow-up text, not a completed closure record. Do not report zero bookings, but do not treat the reported booking as payment-verified or automatically imported into Google Ads.
+Row 39 says the person has already seen it, with location too far; this is ambiguous and excluded from the six explicit visits. Dedicated Closure column P is blank for all 67 Google-labelled rows. Booking evidence is in narrative follow-up text, not a completed closure record. Subsequent owner confirmation supersedes the initial inference: ZERO CONFIRMED AURORA BOOKINGS. The reported booking conflicts with that confirmation and must not be counted or imported without project/payment reconciliation.
 
 ## Recent enquiries reconciled to Gmail
 
