@@ -1,5 +1,11 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 1, 2026 - November feedback audit
+
+Read all 67 Google-labelled rows in November sheet (65 distinct normalized phone entries; repeated rows 126/152/161). These sheet labels and adjusted dates are not independent Ads attribution. Full findings: [feedback review](docs/november-feedback-review-2026-12-01.md). Six contacts have completed-visit wording, but row 127's November 28 visit may be Gamangatti and needs project confirmation. One previously reported paid-advance booking persists at current physical row 35 (serial 36); transaction proof not inspected. Do not describe it as a second/new booking.
+
+Gmail C075–C078 matched rows 151/173/174/175: missed visit, price objection, December planning, and desired per-square-foot price respectively. C077 remains source-unverified despite Google label in sheet. December intentions at rows 159/228/29/14 require confirmation; row 109 has no date. At least eight budget/price and five location concern rows, overlapping. Recommend clearer required budget/location qualification and dated follow-ups; no website, Ads or sheet changes made. Email register remains 107 submissions including two tests / 105 non-test / 77 contacts. No private contact data committed.
+
 ## December 1, 2026 - November 24–30 audit completed
 
 See [full audit and financial reconciliation](docs/google-ads-audit-2026-11-24-30.md). Weekly campaign: 97 clicks, 579 impressions, INR 5,504.44, four conversions, INR 1,376.11 per conversion. No recorded delivery November 28–30; December 1 live overview still shows exhausted funds. No campaign settings changed: Maximize conversions, INR 1,500/day. Current INR 42 lakh premium ad copy visible. Restore funds before increasing budget; no payment initiated.

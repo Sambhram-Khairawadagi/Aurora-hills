@@ -1,5 +1,15 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 1, 2026 - November sales feedback verified
+
+Reviewed all 67 Google Leads-labelled rows and J:Q feedback columns in the open November 2026 sheet, last edited November 30. Full review: [November feedback](docs/november-feedback-review-2026-12-01.md). There are 65 distinct normalized phone entries; physical rows 126/152/161 repeat one phone. Sheet dates were manually changed and include an October entry, so these are not verified November acquisition counts. Three web-lead rows remain separate and source-unverified.
+
+Six contacts have explicit completed-visit wording (current rows 12, 35, 111, 112, 127, 165), with project/date limits. Row 127 reports November 28 attendance but its appointment mentions Gamangatti; confirm the project. Row 39's already-seen wording is ambiguous and excluded. One reported advance-paid booking remains at current row 35 (serial 36, previously physical row 36); no receipt/plot/amount/date verified. Closure column is blank. This is not a newly discovered second booking.
+
+Recent Gmail C075–C078 match rows 151/173/174/175. C075 missed the November 29 visit and needs rescheduling; C076 raises a price concern; C077 plans December and awaits callback; C078 requests roughly INR 2,000/sq ft and later did not answer. C077's sheet Google label does not override its unverified email attribution. Four specific December visit intentions: rows 159 (Dec 2), 228 (Dec 3), 29 (second week), 14 (Dec 15, reconfirm older conflicting notes). Row 109 only says December; none counted as confirmed appointments. Separate web row 140 mentions Dec 3.
+
+At least eight Google-labelled rows have budget/price concerns and five location mismatch/distance concerns, with overlap. Recommend stronger budget/Dharwad qualification and dated sales stages, then verified offline outcome imports; do not blanket-exclude Hubli or raise budget from this sheet alone. No source-sheet, website or campaign edits made. No leads contacted. Verified email register unchanged; private identities and phones not committed.
+
 ## December 1, 2026 - November 24–30 audit and monthly financial reconciliation
 
 Full evidence and limits: [November audit](docs/google-ads-audit-2026-11-24-30.md). Weekly Aurora campaign: 579 impressions, 97 clicks, INR 5,504.44, four conversions and INR 1,376.11 per conversion. All recorded delivery falls November 24–27; November 28–30 contributed zero. December 1 live overview reconfirmed the weekly totals and exhausted balance. Kept Maximize conversions and INR 1,500/day; no campaign edits or payments made.
