@@ -36,4 +36,4 @@ Planned secondary actions after declaration approval: Aurora Hills - Qualified L
 - 44 isolated delivery, validation, attribution and conversion checks passed, including required qualification and Requested visit status.
 - Local browser checked two-step navigation, preservation of answers, mismatch guidance and a 390px mobile viewport without horizontal overflow.
 - No synthetic production enquiry submitted; actual sales response/booking lift remains unmeasured.
-- Release commit and live deployment verification to be recorded after push.
+- Website release commit `2648fdc` pushed to origin/main. Vercel reported successful deployment (FTpujDayebj1wgPkiz2VxTK8inF8). Reloaded the production website and verified the required three qualification selections, two-step enquiry, Get Plot Prices navigation and buyer information section with all three sizes. No live form submission sent.
