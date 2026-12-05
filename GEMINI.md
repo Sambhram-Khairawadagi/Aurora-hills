@@ -1,5 +1,10 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 5, 2026 - Gold and silver scheme removed
+
+Owner requested removal of the gold/silver booking scheme from the website and a GitHub push. Removed the homepage offer section, obsolete scheme/ticker components and data, gift badges on plot cards, enquiry-form promotion and gift-labelled submission options, offer FAQ, structured-data claims and llms text references. Removed the seven retired promotional images from public assets. Plot sizes and the current INR 42 lakh starting price remain unchanged. Production build, lint and TypeScript validation passed. No Google Ads edits or live test leads. Historical scheme references in dated project records are retained as history; the scheme is no longer current website marketing.
+
+
 ## December 1, 2026 - Buyer-quality improvements implemented
 
 Owner authorized recommendations 1–7 and confirmed 30x40, 30x50, 40x60 sizes. Implemented required budget/location/timing, two-step hero enquiry, buyer information section, price-first navigation and Requested visit confirmations/status. Server validation, lead email/webhook and stored notes carry qualification for sales review. Build and 44 isolated checks passed. No synthetic live lead submitted. Full status and operating routine: [implementation record](docs/buyer-quality-implementation-2026-12-01.md).

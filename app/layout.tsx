@@ -404,7 +404,7 @@ export default function RootLayout({
             {
               "@type": "Offer",
               "name": "Executive Villa Plot (30x40)",
-              "description": "1,200 sq.ft residential plot ideal for 3BHK villa with 1 KG Assured Silver festive offer.",
+              "description": "1,200 sq.ft residential plot ideal for 3BHK villa.",
               "price": "4200000",
               "priceCurrency": "INR",
               "availability": "https://schema.org/InStock"
@@ -412,7 +412,7 @@ export default function RootLayout({
             {
               "@type": "Offer",
               "name": "Premium Villa Plot (30x50)",
-              "description": "1,500 sq.ft residential plot ideal for 3-4BHK duplex villa with 1.5 KG Assured Silver festive offer.",
+              "description": "1,500 sq.ft residential plot ideal for 3-4BHK duplex villa.",
               "price": "5250000",
               "priceCurrency": "INR",
               "availability": "https://schema.org/InStock"
@@ -420,7 +420,7 @@ export default function RootLayout({
             {
               "@type": "Offer",
               "name": "Presidential Estate Plot (40x60)",
-              "description": "2,400 sq.ft signature villa plot with 50 Grams 22K Assured Gold festive offer.",
+              "description": "2,400 sq.ft signature villa plot.",
               "price": "8400000",
               "priceCurrency": "INR",
               "availability": "https://schema.org/InStock"
@@ -456,7 +456,7 @@ export default function RootLayout({
             "@type": "ListItem",
             "position": 3,
             "name": "40x60 Residential Plot (2,400 sq.ft) – Dharwad",
-            "description": "HDUDA & NA-KJP approved 40x60 luxury villa plot in Dharwad under Pre-Launch Advantage. Festive scheme: 50g Gold gift.",
+            "description": "HDUDA & NA-KJP approved 40x60 luxury villa plot in Dharwad under Pre-Launch Advantage.",
             "url": "https://www.theaurorahills.com/#layout"
           }
         ]
@@ -491,7 +491,7 @@ export default function RootLayout({
             "@type": "HowToStep",
             "position": 3,
             "name": "Reserve Plot with Token Booking",
-            "text": "Lock in your plot number, pre-launch price, and festive gold or silver scheme benefit with an initial booking token.",
+            "text": "Lock in your plot number and agreed booking price with an initial booking token.",
             "url": "https://www.theaurorahills.com/plots-in-dharwad"
           },
           {

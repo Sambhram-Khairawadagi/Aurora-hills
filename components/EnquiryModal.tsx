@@ -192,10 +192,10 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
                 className="w-full px-3.5 py-3 neu-input text-forest-950 text-base bg-[#F0F4ED] font-semibold"
               >
-                {formData.requirement && !["40x60 Plot (50g Gold Offer)", "30x50 Plot (1.5kg Silver Offer)", "30x40 Plot (1kg Silver Offer)", "Corner / Odd Size Plot", "Not decided yet"].includes(formData.requirement) && <option value={formData.requirement}>{formData.requirement}</option>}
-                <option value="40x60 Plot (50g Gold Offer)">40 × 60 · 2,400 sq.ft</option>
-                <option value="30x50 Plot (1.5kg Silver Offer)">30 × 50 · 1,500 sq.ft</option>
-                <option value="30x40 Plot (1kg Silver Offer)">30 × 40 · 1,200 sq.ft</option>
+                {formData.requirement && !["40x60 Plot", "30x50 Plot", "30x40 Plot", "Corner / Odd Size Plot", "Not decided yet"].includes(formData.requirement) && <option value={formData.requirement}>{formData.requirement}</option>}
+                <option value="40x60 Plot">40 × 60 · 2,400 sq.ft</option>
+                <option value="30x50 Plot">30 × 50 · 1,500 sq.ft</option>
+                <option value="30x40 Plot">30 × 40 · 1,200 sq.ft</option>
                 <option value="Corner / Odd Size Plot">Corner / Odd Size Plot</option>
                 <option value="Not decided yet">Not decided yet</option>
               </select>

@@ -81,21 +81,18 @@ export default function PlotsInDharwadPage() {
                 size: "30×40",
                 sqft: "1,200 sq.ft",
                 price: "Price on Request",
-                bonus: "1 KG Silver Gift",
                 highlight: false,
               },
               {
                 size: "30×50",
                 sqft: "1,500 sq.ft",
                 price: "Price on Request",
-                bonus: "1.5 KG Silver Gift",
                 highlight: true,
               },
               {
                 size: "40×60",
                 sqft: "2,400 sq.ft",
                 price: "Price on Request",
-                bonus: "50g Gold Gift 🥇",
                 highlight: false,
               },
             ].map((plot, i) => (
@@ -110,9 +107,6 @@ export default function PlotsInDharwadPage() {
                 <div className="text-5xl font-black text-emerald-700">{plot.size}</div>
                 <div className="text-gray-500 font-medium">{plot.sqft}</div>
                 <div className="text-3xl font-black text-gray-900">{plot.price}</div>
-                <div className="px-4 py-2 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-sm font-bold">
-                  🎁 {plot.bonus}
-                </div>
                 <a
                   href="tel:+918970198701"
                   className="mt-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all w-full"

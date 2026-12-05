@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TrustBadges } from "@/components/TrustBadges";
-import { FestiveScheme } from "@/components/FestiveScheme";
 
 
 import { DevelopmentVideo } from "@/components/DevelopmentVideo";
@@ -155,7 +154,6 @@ export default function HomePage() {
         <Gallery onOpenVideo={handleOpenVideo} onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
         <DevelopmentVideo onOpenSiteVisit={handleOpenSiteVisit} />
         <Amenities onOpenEnquiry={handleOpenEnquiry} />
-        <FestiveScheme onOpenEnquiry={handleOpenEnquiry} />
         <DirectAnswerHub onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
         <section id="about" className="py-12 sm:py-16 px-4 bg-emerald-950 text-white text-center">
           <p className="text-sm text-emerald-100 mb-3">Sai Smruti Developers · The Aurora Hills</p>

@@ -36,7 +36,7 @@ const FAQS_DATA: FaqItem[] = [
     category: "Plot Dimensions & Cost",
     question: "What is the price of a 30x40 and 30x50 site in Hubballi-Dharwad?",
     answer:
-      "A standard 30x40 site (1,200 sq.ft) in Dharwad costs between ₹38 Lakhs to ₹48 Lakhs, while a 30x50 site (1,500 sq.ft) averages ₹48 Lakhs to ₹65 Lakhs. At The Aurora Hills, 30x40, 30x50, and 40x60 plots are offered with exclusive pre-launch booking pricing, complete with all township infrastructure, pre-approved bank loans, and festive booking rewards (Gold/Silver). Contact our sales desk or submit the form for the complete official rate sheet."
+      "A standard 30x40 site (1,200 sq.ft) in Dharwad costs between ₹38 Lakhs to ₹48 Lakhs, while a 30x50 site (1,500 sq.ft) averages ₹48 Lakhs to ₹65 Lakhs. At The Aurora Hills, 30x40, 30x50, and 40x60 plots are offered with exclusive pre-launch booking pricing, complete with all township infrastructure, and pre-approved bank loans. Contact our sales desk or submit the form for the complete official rate sheet."
   },
   {
     category: "Best Localities",
@@ -102,14 +102,8 @@ const FAQS_DATA: FaqItem[] = [
     category: "Comparison",
     question: "How does The Aurora Hills compare with other plots for sale in Dharwad?",
     answer:
-      "Unlike many unapproved layouts in Dharwad, The Aurora Hills is the only fully HDUDA & NA-KJP sanctioned township near Sunset Viewpoint with all physical infrastructure already in place — roads, water, power, boundary, and security. Combined with 20+ amenities, bank pre-approvals from SBI/HDFC/ICICI, clear marketable title deeds, and festive gold/silver booking gifts, it offers unmatched value per square foot in the Hubli-Dharwad market."
+      "Unlike many unapproved layouts in Dharwad, The Aurora Hills is the only fully HDUDA & NA-KJP sanctioned township near Sunset Viewpoint with all physical infrastructure already in place — roads, water, power, boundary, and security. Combined with 20+ amenities, bank pre-approvals from SBI/HDFC/ICICI, and clear marketable title deeds, it offers unmatched value per square foot in the Hubli-Dharwad market."
   },
-  {
-    category: "Festive Offers",
-    question: "Are there any special offers or discounts on plots in Dharwad during Dasara Deepawali 2026?",
-    answer:
-      "Yes! Book during our exclusive Dasara & Deepawali Festive Scheme and receive: 50 Grams GOLD with a 40x60 plot, 1.5 KG SILVER with a 30x50 plot, and 1 KG SILVER with a 30x40 plot. These are genuine 22k gold and 925 silver gifts delivered on registration. Contact us on +91 89701 98701 to check scheme validity and plot availability."
-  }
 ];
 
 const LOCAL_AREAS = [

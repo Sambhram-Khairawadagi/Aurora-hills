@@ -132,7 +132,7 @@ export const SanctionedLayout: React.FC<SanctionedLayoutProps> = ({
                 {/* Plot 1 */}
                 <div 
                   className="group border-l-2 border-transparent hover:border-emerald-600 pl-3.5 transition-all cursor-pointer bg-gray-50/70 p-3 rounded-r-xl" 
-                  onClick={() => onOpenEnquiry("Approved Plan 30x40 (1kg Silver)", "1,200 sq.ft (30x40)")}
+                  onClick={() => onOpenEnquiry("Approved Plan 30x40", "1,200 sq.ft (30x40)")}
                 >
                   <div className="flex items-center justify-between">
                     <h4 className="font-serif text-lg font-bold text-forest-950 group-hover:text-emerald-700 transition-colors">1,200 sq.ft</h4>
@@ -140,15 +140,12 @@ export const SanctionedLayout: React.FC<SanctionedLayoutProps> = ({
                   </div>
                   <p className="text-xs text-gray-600 mt-0.5 font-normal">Suitable for a villa home</p>
                   <p className="text-xs font-semibold text-emerald-800 mt-0.5">Price on Request</p>
-                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-white border border-gray-200 text-slate-800 text-[11px] font-medium">
-                    🎁 1 KG Hallmarked Silver
-                  </span>
                 </div>
 
                 {/* Plot 2 */}
                 <div 
                   className="group border-l-2 border-transparent hover:border-emerald-600 pl-3.5 transition-all cursor-pointer bg-emerald-50/40 p-3 rounded-r-xl" 
-                  onClick={() => onOpenEnquiry("Approved Plan 30x50 (1.5kg Silver)", "1,500 sq.ft (30x50)")}
+                  onClick={() => onOpenEnquiry("Approved Plan 30x50", "1,500 sq.ft (30x50)")}
                 >
                   <div className="flex items-center justify-between">
                     <h4 className="font-serif text-lg font-bold text-forest-950 group-hover:text-emerald-700 transition-colors">1,500 sq.ft</h4>
@@ -156,15 +153,12 @@ export const SanctionedLayout: React.FC<SanctionedLayoutProps> = ({
                   </div>
                   <p className="text-xs text-gray-600 mt-0.5 font-normal">Spacious Garden Living</p>
                   <p className="text-xs font-semibold text-emerald-800 mt-0.5">Price on Request</p>
-                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-900 text-[11px] font-medium">
-                    🎁 1.5 KG Hallmarked Silver
-                  </span>
                 </div>
 
                 {/* Plot 3 */}
                 <div 
                   className="group border-l-2 border-transparent hover:border-emerald-600 pl-3.5 transition-all cursor-pointer bg-amber-50/50 p-3 rounded-r-xl" 
-                  onClick={() => onOpenEnquiry("Approved Plan 40x60 (50g Gold)", "2,400 sq.ft (40x60)")}
+                  onClick={() => onOpenEnquiry("Approved Plan 40x60", "2,400 sq.ft (40x60)")}
                 >
                   <div className="flex items-center justify-between">
                     <h4 className="font-serif text-lg font-bold text-forest-950 group-hover:text-emerald-700 transition-colors">2,400 sq.ft</h4>
@@ -172,9 +166,6 @@ export const SanctionedLayout: React.FC<SanctionedLayoutProps> = ({
                   </div>
                   <p className="text-xs text-gray-600 mt-0.5 font-normal">Larger villa plot</p>
                   <p className="text-xs font-semibold text-emerald-800 mt-0.5">Price on Request</p>
-                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-white border border-amber-200 text-amber-950 text-[11px] font-medium">
-                    🎁 50g 22K Gold
-                  </span>
                 </div>
               </div>
 

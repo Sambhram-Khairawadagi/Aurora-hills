@@ -1,5 +1,18 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 5, 2026 - Gold and silver scheme removed
+
+Owner requested removal of the gold/silver booking scheme from the website and a GitHub push. Removed the homepage offer section, obsolete scheme/ticker components and data, gift badges on plot cards, enquiry-form promotion and gift-labelled submission options, offer FAQ, structured-data claims and llms text references. Removed the seven retired promotional images from public assets. Plot sizes and the current INR 42 lakh starting price remain unchanged. Production build, lint and TypeScript validation passed. No Google Ads edits or live test leads. Historical scheme references in dated project records are retained as history; the scheme is no longer current website marketing.
+
+
+## December 4, 2026 - November leads and visits re-audited
+
+Live November sheet export and November 1–30 Google Ads reviewed read-only. Full reconciliation: [December 4 audit](docs/november-leads-visits-audit-2026-12-04.md). Sheet: 228 named rows, 200 distinct valid normalized phones plus six unresolved phone rows. Google-labelled: 67 rows, 64 distinct valid phones plus one unresolved entry (65 contact entries after known repeats). Fourteen completed-visit rows reduce to 12 contacts after two cross-source duplicate pairs. One contact's dated visit is Gamangatti; remaining 11 have Aurora-context completed-visit notes but not consistently dated November attendance. Google-labelled subset has six visited contacts including that Gamangatti case, leaving five Aurora-context visited contacts; only two have explicit November dates. Do not report all visits as verified November Aurora attendance. Zero owner-confirmed bookings remains unchanged. Ads totals reconfirmed: 819 clicks, 4,243 impressions, INR 41,124.47, 45.80 conversions. Prior email-derived 42 distinct November Ads contacts remains historical verified reconciliation; inbox not refreshed. No campaign or source-sheet content changes.
+
+## December 3, 2026 - Scheduled feedback refresh blocked
+
+At approximately 17:03 IST, the November leads workbook connector returned 403 PERMISSION_DENIED. The Gmail connector is connected to a different personal mailbox, not social.propertybasket@gmail.com; no unrelated messages were searched. Neither November sales feedback nor Property Basket submission emails could be refreshed through the connected sources. No new lead, attendance, callback, loan or booking outcome is established by this check. December 1 remains the last verified sales-feedback review and the owner-confirmed outcome remains zero confirmed bookings. Existing register totals and source distinctions are unchanged as historical evidence, not a claim of no subsequent leads. No bidding, budget, keywords, website or source-sheet changes made.
+
 ## December 1, 2026 - Buyer-quality improvements implemented
 
 Owner authorized recommendations 1–7 and confirmed 30x40, 30x50, 40x60 sizes. Implemented required budget/location/timing, two-step hero enquiry, buyer information section, price-first navigation and Requested visit confirmations/status. Server validation, lead email/webhook and stored notes carry qualification for sales review. Build and 44 isolated checks passed. No synthetic live lead submitted. Full status and operating routine: [implementation record](docs/buyer-quality-implementation-2026-12-01.md).

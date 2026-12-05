@@ -94,7 +94,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
             </h2>
 
             <p className="text-charcoal-700 text-sm sm:text-base leading-relaxed font-normal">
-              Speak directly with our senior consultant to review HDUDA sanctions, check available plot numbers, and claim active festive rewards.
+              Speak directly with our senior consultant to review HDUDA sanctions, check available plot numbers, and discuss your plot requirements.
             </p>
 
             {/* Direct Telephone Numbers Card */}
@@ -175,24 +175,6 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
                 </div>
               ) : (
                 <div>
-                  {/* Festive Alert Banner */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#450A14] via-[#7B1123] to-[#450A14] text-white mb-5 border border-amber-400/60 shadow-md flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-full bg-amber-400 text-red-950 text-xs font-black">🪔</span>
-                      <div>
-                        <p className="text-xs font-black text-amber-300">
-                          DASARA &amp; DEEPAWALI SPECIAL SCHEME
-                        </p>
-                        <p className="text-xs text-white/90 font-medium">
-                          Book a plot &amp; receive up to <strong className="text-amber-200">50g Gold</strong> or <strong className="text-slate-200">1.5kg Silver</strong> guaranteed!
-                        </p>
-                      </div>
-                    </div>
-                    <span className="hidden sm:inline-block text-xs font-black uppercase tracking-wider bg-amber-400 text-red-950 px-2.5 py-1 rounded-full flex-shrink-0">
-                      Active
-                    </span>
-                  </div>
-
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
@@ -242,9 +224,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
                         onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
                         className="w-full px-4 py-3 neu-input text-forest-950 text-xs sm:text-sm bg-white font-medium"
                       >
-                        <option value="40x60 Plot (50g Gold Offer)">40 × 60 (2,400 sq.ft) — 🎁 50g Gold Festive Offer</option>
-                        <option value="30x50 Plot (1.5kg Silver Offer)">30 × 50 (1,500 sq.ft) — 🎁 1.5kg Silver Festive Offer</option>
-                        <option value="30x40 Plot (1kg Silver Offer)">30 × 40 (1,200 sq.ft) — 🎁 1kg Silver Festive Offer</option>
+                        <option value="40x60 Plot">40 × 60 (2,400 sq.ft)</option>
+                        <option value="30x50 Plot">30 × 50 (1,500 sq.ft)</option>
+                        <option value="30x40 Plot">30 × 40 (1,200 sq.ft)</option>
                         <option value="Custom Estate / Corner Plot">Custom Estate / Corner Plot</option>
                       </select>
                     </div>
