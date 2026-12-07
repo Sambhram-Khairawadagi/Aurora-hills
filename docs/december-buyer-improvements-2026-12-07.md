@@ -37,8 +37,12 @@ Updated site metadata/social image, aligned visible FAQs and JSON-LD, removed un
 
 ## Remaining work and limits
 
-Existing sitelinks still include HDUDA & Bank Approvals with SBI/HDFC up-to-80% text, 20+ Resort Amenities, and Prime Highway Location with a five-minute travel claim. These were observed but not edited this session; financing, completion and travel claims need verification/revision. No full asset-library clearance is claimed. Current size-specific prices, all-in inclusions and completed/planned amenities remain awaiting project facts. No new Search Console indexing result or rank improvement is claimed. This audit did not refresh Gmail or edit the sales sheet.
+Three additional campaign sitelinks were corrected and verified saved (Pending/Under review): Review Plot Documents / Request layout and plot documents / Discuss lender approval criteria; Visit Our Dharwad Site / Explore the township location / Plan your route and guided visit; Explore Township Features / Review the township amenities / Check completed and planned works. These replace the earlier bank-loan, fixed travel-time and amenity-detail claims. An additional Google AI ad-group sitelink titled Plots In Dharwad with Pre-Approved Loans was paused and verified Paused on December 7 at 4:53 PM. No full asset-library clearance is claimed. Current size-specific prices, all-in inclusions and completed/planned amenities remain awaiting project facts. No new Search Console indexing result or rank improvement is claimed. This audit did not refresh Gmail or edit the sales sheet.
 
 ## Validation
 
 Production build including lint and TypeScript passed (22 routes). All 44 isolated lead delivery/validation/attribution/conversion checks passed without a live submission. JSON-LD parsed for homepage and buying guide; Google Ads tag, real-gallery image and homepage contact anchor were checked in generated HTML. Guide inspected at desktop and 390px mobile; the subsequent anchor and image corrections were verified in the final build.
+
+## Final verification
+
+The resumed ad overview subsequently displayed two impressions, zero clicks and zero cost; different reporting cards were still updating. This shows initial delivery, not a qualified lead or booking. Website commit 8d442fc was pushed to origin/main; public production responses subsequently confirmed the new buying guide, actual gallery image and homepage contact anchor. Documentation follow-up records the final sitelink edits.

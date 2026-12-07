@@ -2,6 +2,8 @@
 
 ## December 7, 2026 - Campaign restored and premium buyer improvements
 
+Final follow-through: corrected three additional campaign sitelinks for document review, site location and completed/planned amenities (saved, under review); paused a Google AI sitelink promising pre-approved loans. The resumed ad overview showed two initial impressions, no clicks or spend. Website changes pushed in 8d442fc and verified on the public homepage and /plots-in-dharwad.
+
 Owner confirms one November booking; exact booking date is unknown. This supersedes earlier zero owner-confirmed booking statements. The existing November workbook row 35 contains loan-approved/advance-paid booking notes; it is the same customer, not another booking. The manually edited row date is not a reliable booking date. December target: two new bookings, a business objective rather than a forecast. Customer identity and personal financial details are excluded from this repository.
 
 Live Google Ads audit found the campaign enabled but its only ad group paused. Enabled it and verified Eligible. December 1–7 showed zero clicks, conversions and cost at review (December 7 partial). Retained Maximize conversions, completed website enquiry goal and INR 1,500/day. Billing showed INR 15,000 available and a last payment of INR 15,000 on December 4; owner recalled Saturday, so preserve the date discrepancy. Removed retired gold/silver RSA headlines and campaign sitelink, replaced a bank-approval headline with document-review messaging, and paused the obsolete promotional hosted lead form. Added three phrase keywords for villa/premium/township plots in Dharwad; low search volume at review. No new negatives, demographic restrictions, geographic expansion or budget increase.
