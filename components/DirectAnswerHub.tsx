@@ -10,6 +10,11 @@ interface DirectAnswerHubProps {
 
 export const DirectAnswerHub: React.FC<DirectAnswerHubProps> = ({ onOpenEnquiry, onOpenSiteVisit }) => (
   <section id="aeo-direct-answer" className="py-12 lg:py-20 px-4 bg-white" aria-label="Buyer questions">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org", "@type": "FAQPage",
+      "@id": "https://www.theaurorahills.com/#faq",
+      mainEntity: BUYER_FAQS.map(answer => ({ "@type": "Question", name: answer.query, acceptedAnswer: { "@type": "Answer", text: answer.capsule } })),
+    }) }} />
     <div id="faq" className="max-w-3xl mx-auto">
       <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center mb-6">Your questions, answered</h2>
       {BUYER_FAQS.map((answer, index) => <details key={answer.id} open={index === 0} className="border-b border-gray-200 py-4">

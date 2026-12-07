@@ -16,6 +16,7 @@ export function BuyerInformation({ onOpenEnquiry, onOpenSiteVisit }: { onOpenEnq
       </div>
       <div className="flex flex-wrap gap-3 mt-7"><button className="primary-button" onClick={() => onOpenEnquiry("Buyer Information Pack")}>Request Available Plots &amp; Prices</button><button className="secondary-button" onClick={onOpenSiteVisit}>Arrange a Guided Site Visit</button></div>
       <p className="mt-3 text-sm text-gray-600">The team will confirm the visit time and any pickup arrangements with you.</p>
+      <a href="/plots-in-dharwad" className="inline-block mt-5 text-emerald-800 underline font-semibold">Read the villa plot buying guide</a>
     </div>
   </section>;
 }

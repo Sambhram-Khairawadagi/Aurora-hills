@@ -213,7 +213,7 @@ export const APPROVAL_CARDS = [
     title: "NA-KJP",
     subtitle: "APPROVED",
     description: "Clear non-agricultural conversion and KJP layout approval.",
-    highlight: "100% Legal Clearance"
+    highlight: "Review Approval Documents"
   },
   {
     id: "hduda",
@@ -224,17 +224,17 @@ export const APPROVAL_CARDS = [
   },
   {
     id: "loans",
-    title: "BANK LOANS",
-    subtitle: "APPROVED",
-    description: "Pre-approved plot loans available from SBI, HDFC, ICICI, IDFC First & leading nationalized banks.",
-    highlight: "Up to 80% Financing"
+    title: "FINANCING",
+    subtitle: "OPTIONS",
+    description: "Ask about plot financing. Eligibility, loan amount and approval depend on the lender and your application.",
+    highlight: "Subject to Lender Approval"
   },
   {
     id: "tax",
-    title: "PROPERTY TAX",
-    subtitle: "UPDATED",
-    description: "All municipal property taxes fully assessed, cleared and updated.",
-    highlight: "Ready For Registration"
+    title: "PLOT DOCUMENTS",
+    subtitle: "REVIEW",
+    description: "Request the selected plot's title, approval and tax records for review with your adviser.",
+    highlight: "Request Current Records"
   }
 ];
 

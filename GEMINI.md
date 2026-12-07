@@ -1,5 +1,14 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 7, 2026 - Campaign restored and premium buyer improvements
+
+Owner confirms one November booking; exact booking date is unknown. This supersedes earlier zero owner-confirmed booking statements. The existing November workbook row 35 contains loan-approved/advance-paid booking notes; it is the same customer, not another booking. The manually edited row date is not a reliable booking date. December target: two new bookings, a business objective rather than a forecast. Customer identity and personal financial details are excluded from this repository.
+
+Live Google Ads audit found the campaign enabled but its only ad group paused. Enabled it and verified Eligible. December 1–7 showed zero clicks, conversions and cost at review (December 7 partial). Retained Maximize conversions, completed website enquiry goal and INR 1,500/day. Billing showed INR 15,000 available and a last payment of INR 15,000 on December 4; owner recalled Saturday, so preserve the date discrepancy. Removed retired gold/silver RSA headlines and campaign sitelink, replaced a bank-approval headline with document-review messaging, and paused the obsolete promotional hosted lead form. Added three phrase keywords for villa/premium/township plots in Dharwad; low search volume at review. No new negatives, demographic restrictions, geographic expansion or budget increase.
+
+Website buying guide and SEO metadata now emphasize the INR 42 lakh starting price, confirmed sizes, genuine site photography and informed visits. Removed unsupported structured ratings, size-specific price assumptions and loan guarantees in the updated surfaces. Matched visible FAQs and structured answers, refreshed llms files, and repaired the guide-to-enquiry anchor. Build/lint/types passed; 44 isolated lead-flow checks passed; generated JSON-LD and tracking/anchor checks passed. No live test lead or customer message sent. Full actions, limitations and December operating plan: [December 7 record](docs/december-buyer-improvements-2026-12-07.md).
+
+
 ## December 5, 2026 - Gold and silver scheme removed
 
 Owner requested removal of the gold/silver booking scheme from the website and a GitHub push. Removed the homepage offer section, obsolete scheme/ticker components and data, gift badges on plot cards, enquiry-form promotion and gift-labelled submission options, offer FAQ, structured-data claims and llms text references. Removed the seven retired promotional images from public assets. Plot sizes and the current INR 42 lakh starting price remain unchanged. Production build, lint and TypeScript validation passed. No Google Ads edits or live test leads. Historical scheme references in dated project records are retained as history; the scheme is no longer current website marketing.

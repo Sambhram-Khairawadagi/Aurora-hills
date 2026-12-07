@@ -12,7 +12,7 @@ Lead with the township experience, amenities, planned surroundings and the oppor
 
 Owner wants to reach high-net-worth individuals, investors, business owners and higher-earning professionals, including banking professionals and senior government/police officers. These are buyer personas, not verified Google Ads targeting categories or proof of purchase intent. Do not build political-affiliation audiences. Serve interested, budget-compatible buyers regardless of job title.
 
-## Proposed acquisition approach — not yet applied in Google Ads
+## Acquisition approach — see December 7 implementation record
 
 - Retain Maximize conversions and the existing INR 1,500/day budget pending measured evidence and a live account review.
 - Review existing keyword coverage before adding phrase/exact variants for premium villa plots, gated-community plots, township plots and residential investment plots in Dharwad/Hubli-Dharwad. Keep performing generic and brand terms; a wealthy buyer can still search simply for plots in Dharwad.
@@ -24,7 +24,7 @@ Owner wants to reach high-net-worth individuals, investors, business owners and 
 
 ## Qualification and measurement
 
-Use self-reported plot budget (below INR 42 lakh; INR 42–60 lakh; INR 60 lakh–1 crore; above INR 1 crore; prefer to discuss), willingness to consider Dharwad, intended use and buying timeline. Keep optional fields optional. Below-budget enquiries are not automatically denied; sales can explain suitable available inventory and financing without promises of approval.
+Use self-reported plot budget (below INR 42 lakh; INR 42–60 lakh; INR 60 lakh–1 crore; above INR 1 crore; prefer to discuss), willingness to consider Dharwad, intended use and buying timeline. Budget, location and buying timeline became required in the December 1 implementation; keep other optional fields optional. Below-budget enquiries are not automatically denied; sales can explain suitable available inventory and financing without promises of approval.
 
 Count distinct buyers contacted, budget/location-qualified buyers, attended site visits and evidence-backed bookings. Keep all submissions, including repeats, in the register. Current form submissions do not prove any of these later outcomes. Planned offline sales outcomes remain secondary-first and unconfigured; see lead-quality-measurement.md.
 
@@ -37,3 +37,7 @@ Website price references, price defaults, structured starting price, hero messag
 - https://support.google.com/google-ads/answer/2580383 — household-income availability and demographic estimates.
 - https://support.google.com/google-ads/answer/7374253 — Observation versus Targeting.
 - https://support.google.com/adspolicy/answer/16700848 — political-affiliation restrictions.
+
+## December 7 status
+
+One owner-confirmed November booking, exact date unknown; December goal is two new bookings. Campaign ad group resumed, retired promotion assets addressed and three phrase keywords added. Budget remains INR 1,500/day with Maximize conversions. No new demographic or geographic restrictions. See [implementation and remaining work](december-buyer-improvements-2026-12-07.md).

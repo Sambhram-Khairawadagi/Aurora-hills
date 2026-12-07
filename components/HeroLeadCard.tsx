@@ -99,7 +99,8 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
 
   return (
     <div
-      className={`rounded-3xl bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-xl p-6 sm:p-8 text-forest-950 relative overflow-hidden ${className}`}
+      id="contact"
+      className={`scroll-mt-28 rounded-3xl bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-xl p-6 sm:p-8 text-forest-950 relative overflow-hidden ${className}`}
     >
       {!submitted ? (
         <form onSubmit={handleSubmit} className="space-y-4">

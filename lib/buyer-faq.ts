@@ -2,7 +2,7 @@ export const BUYER_FAQS = [
   {
     "id": "pricing",
     "query": "How do I get current plot prices?",
-    "capsule": "Villa plots at The Aurora Hills in Dharwad start at ₹42 lakh, subject to plot availability. Request the layout and price sheet for 30×40, 30×50, 40×60 and custom-size plots. This is plot pricing; villa construction is separate. Ask for a complete cost breakdown, including applicable charges, before booking."
+    "capsule": "Villa plots at The Aurora Hills in Dharwad start at ₹42 lakh, subject to plot availability. Request the layout and individual quotations for 30×40, 30×50 and 40×60 ft plots. This is plot pricing; villa construction is separate. Ask for a complete cost breakdown, including applicable charges, before booking."
   },
   {
     "id": "approvals",
@@ -18,5 +18,20 @@ export const BUYER_FAQS = [
     "id": "process",
     "query": "What happens after I choose a plot?",
     "capsule": "Visit the site, choose an available plot, review its documents and obtain a written cost breakdown. Our team can then explain booking terms, available bank-loan options and the registration process. Any financing remains subject to lender approval."
+  },
+  {
+    "id": "investment",
+    "query": "What should I review when buying a villa plot for investment?",
+    "capsule": "Compare the total purchase cost, title and layout documents, permitted construction, development status, maintenance obligations and your intended holding period. At Aurora Hills, request the documents and a written quote for a specific available plot. Future resale prices, rental income and appreciation are not guaranteed."
+  },
+  {
+    "id": "amenities",
+    "query": "Can I check which township amenities are ready?",
+    "capsule": "Yes. Review the actual site photographs, videos and layout, then ask the team to distinguish completed infrastructure, work in progress and planned lifestyle amenities during your visit. Confirm delivery timelines and any maintenance charges in writing."
+  },
+  {
+    "id": "outstation",
+    "query": "Can I enquire from Bengaluru or elsewhere in North Karnataka?",
+    "capsule": "Yes. The project is in Dharwad, and buyers based in Bengaluru, Hubli or elsewhere can request plot details before planning their journey. Share your budget, preferred plot size and suitable visit dates. The team will confirm availability and arrangements; local pickup in Hubli-Dharwad is subject to confirmation."
   }
 ];
