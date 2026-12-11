@@ -60,6 +60,19 @@ async function checkRoute(route, options = {}) {
     }
   }
   const tracking = load('lib/gtag.ts', {}, { window: { gtag: (...args) => events.push(args) } });
+  // The pre-load fallback must enqueue Google's Arguments command format.
+  const pendingWindow = {};
+  const pendingTracking = load('lib/gtag.ts', {}, { window: pendingWindow });
+  pendingTracking.trackLeadSubmit('Queued form', '30x40', { submissionId: 'queued-123' });
+  assert.equal(Object.prototype.toString.call(pendingWindow.dataLayer[0]), '[object Arguments]');
+  assert.equal(pendingWindow.dataLayer.filter(e => e[1] === 'conversion').length, 1);
+  assert.equal(pendingWindow.dataLayer.find(e => e[1] === 'conversion')[2].transaction_id, 'queued-123'); checks++;
+  // Guard against reintroducing duplicate tag loaders and initializers in the root layout.
+  const layout = readFileSync('app/layout.tsx', 'utf8');
+  assert.equal((layout.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1);
+  assert.equal((layout.match(/gtag\('config'/g) || []).length, 1);
+  assert.equal(layout.includes('<GoogleTag'), false);
+  assert.ok(layout.indexOf("window.gtag('config'") < layout.indexOf('googletagmanager.com/gtag/js')); checks++;
   tracking.trackPhoneClick(); tracking.trackWhatsAppClick();
   assert.equal(events.filter(e => e[1] === 'conversion').length, 0); checks++;
   tracking.trackLeadSubmit('Test', '30x40');

@@ -1,5 +1,29 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 12, 2026 - Karnataka expansion saved; tracking follow-through
+
+Saved live December 11: original local campaign INR 1,200/day; renamed and activated Karnataka Buyer Test INR 300/day, Enabled/Eligible. Combined INR 1,500/day unchanged. Test targets Bengaluru, Belagavi, Gadag-Betageri, Haveri, Bagalkot and Vijayapura; inherited local targets removed from test. Presence targeting and Maximize conversions retained. Distinct aurora_hills_karnataka_test campaign attribution suffix saved. This supersedes the pending-expansion status below. No keyword or new negative-keyword changes; no regional delivery outcome verified yet.
+
+Website December 12: removed duplicate Google tag loader/initialization and corrected pre-load command queue format. 46 isolated checks passed. Active Website Lead action and three recorded conversions verified in Ads; customer data terms already accepted and enhanced conversions enabled. Google tag editor was read-only; warning clearance remains unverified. No consent bypass, offline customer upload or payment. Chrome/Ads connection unavailable December 12, so final account verification remains blocked. Full settings, limits, source evidence and next checks: [Karnataka expansion and tracking record](docs/karnataka-expansion-tracking-2026-12-12.md).
+
+
+## December 11, 2026 - December 7–11 Ads and Gmail audit
+
+Live browser audit completed; December 11 partial. Google Ads: 748 impressions, 117 clicks, INR 9,736.07, three Website Lead conversions, INR 3,245.36 per conversion. Gmail: four unique-phone submissions, three Ads-tagged and one chatgpt.com-tagged. All three Ads enquiries selected below INR 42 lakh; one wants Hubli only. Fourth buyer budget undecided. No repeat within period; earlier exact-phone mailbox search found no matches. All four sales qualification pending and measurement consent not granted. No fresh attended visit/booking verified. December 1–6 mailbox gap remains; do not present this as a complete all-time count.
+
+Billing: INR 15,000 payments (last Dec 4), INR 9,736.07 ad charges, INR 0.04 credit, INR 1,752.49 estimated tax/fees, INR 11,488.52 net cost and INR 3,511.48 funds remaining. Original enabled, Maximize conversions, INR 1,500/day; local targeting still visible. Copied Aurora #2 exists but paused and zero spend: controlled Karnataka expansion remains unconfigured/not live. Enhanced-conversion warning remains unresolved. No live settings, website, source-sheet, payment or customer-message changes. Full daily figures, anonymous enquiry register, search-term scope and next steps: [December 7–11 audit](docs/google-ads-audit-2026-12-07-11.md).
+
+
+## December 11, 2026 - Scheduled feedback access still unavailable
+
+At the scheduled 16:57 IST check, both the Gmail profile request and metadata request for the specified November sales workbook again returned UNAUTHORIZED requiring reauthentication. This repeats the access issue reported December 8. Neither Property Basket submission emails nor November feedback was refreshed; no phone matching, new attendance, callback, loan or closure comparison could be completed. Preserve the existing counts and one owner-confirmed November booking, exact date unknown. No evidence-based keyword change can be recommended from this failed refresh. No ad, budget, bidding, source-sheet or customer-message changes made. No repeat user notification because the same reconnection requirement was already reported and the access condition is unchanged.
+
+
+## December 8, 2026 - Scheduled feedback refresh blocked by authentication
+
+At the scheduled 16:59 IST check, both Gmail profile and November workbook metadata requests returned UNAUTHORIZED requiring app reauthentication. Neither the November sales feedback nor Property Basket submission mailbox was refreshed. Chrome inventory showed the Property Basket Gmail tab and a Google Sheets tab, but browser fallback could not activate the sheet because input geometry was unavailable. No feedback cells or submission emails were read. No new leads, attended visits, loan progress or bookings can be established; this is missing access, not evidence of no activity. Keep the December 7 owner-confirmed single November booking (exact date unknown) and the existing reconciled counts; do not duplicate that booking. No keyword, bidding, budget, source-sheet or campaign changes made by this scheduled check. The separately authorized Karnataka expansion remains an unfinished workflow in the prior chat context, not a verified completed change. Reconnect Google Drive and Gmail for the Property Basket account to restore connector monitoring.
+
+
 ## December 7, 2026 - Campaign restored and premium buyer improvements
 
 Final follow-through: corrected three additional campaign sitelinks for document review, site location and completed/planned amenities (saved, under review); paused a Google AI sitelink promising pre-approved loans. The resumed ad overview showed two initial impressions, no clicks or spend. Website changes pushed in 8d442fc and verified on the public homepage and /plots-in-dharwad.

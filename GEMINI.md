@@ -1,5 +1,19 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 12, 2026 - Karnataka expansion saved; tracking follow-through
+
+Saved live December 11: original local campaign INR 1,200/day; renamed and activated Karnataka Buyer Test INR 300/day, Enabled/Eligible. Combined INR 1,500/day unchanged. Test targets Bengaluru, Belagavi, Gadag-Betageri, Haveri, Bagalkot and Vijayapura; inherited local targets removed from test. Presence targeting and Maximize conversions retained. Distinct aurora_hills_karnataka_test campaign attribution suffix saved. This supersedes the pending-expansion status below. No keyword or new negative-keyword changes; no regional delivery outcome verified yet.
+
+Website December 12: removed duplicate Google tag loader/initialization and corrected pre-load command queue format. 46 isolated checks passed. Active Website Lead action and three recorded conversions verified in Ads; customer data terms already accepted and enhanced conversions enabled. Google tag editor was read-only; warning clearance remains unverified. No consent bypass, offline customer upload or payment. Chrome/Ads connection unavailable December 12, so final account verification remains blocked. Full settings, limits, source evidence and next checks: [Karnataka expansion and tracking record](docs/karnataka-expansion-tracking-2026-12-12.md).
+
+
+## December 11, 2026 - December 7–11 Ads and Gmail audit
+
+Live browser audit completed; December 11 partial. Google Ads: 748 impressions, 117 clicks, INR 9,736.07, three Website Lead conversions, INR 3,245.36 per conversion. Gmail: four unique-phone submissions, three Ads-tagged and one chatgpt.com-tagged. All three Ads enquiries selected below INR 42 lakh; one wants Hubli only. Fourth buyer budget undecided. No repeat within period; earlier exact-phone mailbox search found no matches. All four sales qualification pending and measurement consent not granted. No fresh attended visit/booking verified. December 1–6 mailbox gap remains; do not present this as a complete all-time count.
+
+Billing: INR 15,000 payments (last Dec 4), INR 9,736.07 ad charges, INR 0.04 credit, INR 1,752.49 estimated tax/fees, INR 11,488.52 net cost and INR 3,511.48 funds remaining. Original enabled, Maximize conversions, INR 1,500/day; local targeting still visible. Copied Aurora #2 exists but paused and zero spend: controlled Karnataka expansion remains unconfigured/not live. Enhanced-conversion warning remains unresolved. No live settings, website, source-sheet, payment or customer-message changes. Full daily figures, anonymous enquiry register, search-term scope and next steps: [December 7–11 audit](docs/google-ads-audit-2026-12-07-11.md).
+
+
 ## December 7, 2026 - Campaign restored and premium buyer improvements
 
 Final follow-through: corrected three additional campaign sitelinks for document review, site location and completed/planned amenities (saved, under review); paused a Google AI sitelink promising pre-approved loans. The resumed ad overview showed two initial impressions, no clicks or spend. Website changes pushed in 8d442fc and verified on the public homepage and /plots-in-dharwad.

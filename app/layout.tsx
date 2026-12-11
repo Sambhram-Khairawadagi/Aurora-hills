@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { GoogleTag } from "@/components/GoogleTag";
+import { GOOGLE_TAG_ID } from "@/lib/gtag";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -113,18 +113,17 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <head>
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16689411973" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-              function gtag(){window.dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-16689411973');
+              window.gtag('js', new Date());
+              window.gtag('config', ${JSON.stringify(GOOGLE_TAG_ID).replace(/</g, "\\u003c")});
             `,
           }}
         />
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
@@ -142,7 +141,6 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${playfair.variable} ${vintage.variable} ${kannada.variable} font-sans antialiased selection:bg-gold-500 selection:text-forest-950`}>
-        <GoogleTag />
         {children}
       </body>
     </html>

@@ -16,8 +16,9 @@ const safeGtag = (...args: any[]) => {
     return;
   }
   window.dataLayer = window.dataLayer || [];
-  const fn = function (...callArgs: any[]) {
-    window.dataLayer!.push(callArgs);
+  const fn = function (..._callArgs: any[]) {
+    // gtag's command queue uses Arguments objects, including before the script loads.
+    window.dataLayer!.push(arguments);
   };
   window.gtag = fn;
   fn(...args);
