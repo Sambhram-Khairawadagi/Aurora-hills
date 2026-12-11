@@ -1,5 +1,12 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 12, 2026 - Final live verification and deployment
+
+Chrome reconnected after the user reopened it, superseding the temporary access blocker below. Regional test is delivering: Eligible (Learning), active ad group and eligible ad; December 7–11 range shows 12 impressions, three clicks, approximately INR 397 spend and zero conversions. Six selected cities confirmed. Local INR 1,200/day and regional INR 300/day budgets reconfirmed. Website Lead remains Active and the account's manual conversion ID/label exactly matches website code. Enhanced-conversion warning remains visible, dated December 8; not claimed resolved. Terms accepted and Recording Enhanced Conversions reconfirmed. Offline qualified/booking feedback remains unfinished.
+
+Tracking fix and audit records pushed in c3813f5. Production homepage verified HTTP 200, one Google tag loader, new bootstrap and no duplicate component marker. Build/lint/types and 46 isolated checks passed. No live test submission, payment or customer message. Full evidence and remaining measurement checks: [implementation record](docs/karnataka-expansion-tracking-2026-12-12.md).
+
+
 ## December 12, 2026 - Karnataka expansion saved; tracking follow-through
 
 Saved live December 11: original local campaign INR 1,200/day; renamed and activated Karnataka Buyer Test INR 300/day, Enabled/Eligible. Combined INR 1,500/day unchanged. Test targets Bengaluru, Belagavi, Gadag-Betageri, Haveri, Bagalkot and Vijayapura; inherited local targets removed from test. Presence targeting and Maximize conversions retained. Distinct aurora_hills_karnataka_test campaign attribution suffix saved. This supersedes the pending-expansion status below. No keyword or new negative-keyword changes; no regional delivery outcome verified yet.

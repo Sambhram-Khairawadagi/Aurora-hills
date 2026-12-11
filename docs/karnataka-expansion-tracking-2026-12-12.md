@@ -42,3 +42,11 @@ Validation: 46 isolated lead delivery, validation, attribution and conversion ch
 - Latest audited billing remains December 11: INR 3,511.48 available. This is not a refreshed December 12 balance. Owner must fund the account if required; no top-up made here.
 
 Sources: [Google tag enhanced conversions setup](https://support.google.com/google-ads/answer/13258081?hl=en), [daily spending limits](https://support.google.com/google-ads/answer/10486637?hl=en). Prior results: [December 7–11 audit](google-ads-audit-2026-12-07-11.md).
+
+## December 12 final verification after browser reconnection
+
+User reopened Chrome and the signed-in Ads session became available. This supersedes the temporary browser blocker above. Regional overview: Eligible (Learning), INR 300/day, ad group active, ad Enabled/Eligible; first impressions December 11. The December 7–11 range showed 12 impressions, 3 clicks, 0 conversions and approximately INR 397 cost (visible keyword costs INR 303.54 + INR 93.81 = INR 397.35). These are the regional test results, separate from the earlier original-campaign audit. All six target cities were visible. Original campaign budget reconfirmed INR 1,200/day, Maximize conversions, Eligible (Limited), existing three local targets.
+
+Aurora Hills - Website Lead reconfirmed Active. Opened its manual event snippet: `AW-16689411973/I9fRCMn3upwdEIXvkJY-` exactly matches the website conversion destination. Customer data terms Accepted and Recording Enhanced Conversions reconfirmed. Original campaign diagnostic still shows enhanced-conversion coverage/setup warning, last updated December 8 at 3:44 PM; do not claim it cleared. No extra setting change needed merely to match the snippet. Read-only tag-detail access from the earlier check remains an unresolved limitation if further tag configuration is needed.
+
+Code and audit records pushed to GitHub main in c3813f5. Production homepage returned HTTP 200 after deployment, with one Google tag script loader, the new window.gtag bootstrap, and no old google-tag-init component marker. Build and 46 checks passed. This verifies deployment of the correction, not a live consented conversion round-trip. No test submission sent. Subsequent genuine consented conversions and refreshed Google diagnostics are still required to assess enhanced measurement coverage.
