@@ -24,6 +24,16 @@ const safeGtag = (...args: any[]) => {
   fn(...args);
 };
 
+// Fixed event names only. No buyer answers, contact details or Ads conversion labels.
+export function trackEnquiryStage(placement: "hero" | "enquiry" | "visit" | "footer",
+  stage: "start" | "plans" | "exit_contact" | "exit_plans" | "complete" | "error") {
+  try {
+    safeGtag("event", "aurora_enquiry_" + stage, { form_placement: placement });
+  } catch {
+    // A blocked analytics library must never prevent an enquiry.
+  }
+}
+
 // Track pageviews
 export const pageview = (url: string) => {
   if (GOOGLE_TAG_ID) {

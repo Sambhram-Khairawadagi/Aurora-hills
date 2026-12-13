@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       requirement,
       purpose,
       preferred_contact,
-      message,
+      message: originalMessage,
       source,
       utm_source,
       utm_medium,
@@ -27,6 +27,14 @@ export async function POST(req: NextRequest) {
       utm_content,
       honeypot
     } = body;
+
+    const date = body.visit_preference;
+    if (date && (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)
+      || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date
+      || date < new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }))) {
+      return NextResponse.json({ success: false, error: "Please choose today or a later visit date." }, { status: 400 });
+    }
+    const message = date ? `${originalMessage || ""} Preferred visit date (unconfirmed): ${date}` : originalMessage;
 
     // Honeypot spam protection
     if (honeypot) {

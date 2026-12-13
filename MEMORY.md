@@ -1,5 +1,38 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 13, 2026 — Main campaign only, superseding the split budget
+
+Owner discontinued the separate buyer test. Paused campaign 24611241541 and verified Paused. Preserve its history separately. Only campaign 24347822598 should run. Retained Hubballi, Dharwad and Hubli-Dharwad targeting and Maximize conversions. Entered INR 1,500/day in place of INR 1,200, but Google requested identity verification. Last confirmed active average daily budget is INR 1,200 until verified and saved. No payment made.
+
+Main only, November 13 through December 12. Google Ads reported 576 clicks, INR 35,845.14 and 25.40 attributed conversions. Paused and verified two phrase keywords with zero conversions, "plot rates in hubli" (29 clicks, INR 1,438.39) and "plots near hubli airport" (15 clicks, INR 875.96). Kept "residential plots for sale in hubli" (6.40 attributed conversions) and brand (2). Avoid counting fractional attribution as customer headcount. Review actual sales feedback before further reducing coverage.
+
+Two steps for contact and plot size followed by buying plans. An optional date on an enquiry is a preference only. Dedicated visit requests still need a date and are distinct from attendance. Corrected visit confirmation IDs for conversion deduplication. Linked Google tag events aurora_enquiry_start, aurora_enquiry_plans, aurora_enquiry_complete, aurora_enquiry_error, aurora_enquiry_exit_contact and aurora_enquiry_exit_plans use form_placement and exclude field values. Exits are best effort. For main campaign analysis filter session campaign to aurora_hills_search, exclude regional history and verify event receipt before interpreting drop-off. No import of customer data. The offline declaration and live enhanced matching verification remain pending.
+
+55 isolated checks passed. Browser tested contact entry, +91 normalization, return to step one and the visit scheduling fields without sending a lead.
+
+## December 13, 2026 — Campaign changes after the audit
+
+Property Basket Gmail browser search across all folders from December 11 midnight IST found no Aurora or new lead/site visit matches. December 7 onward showed four submissions, latest December 10. This does not refresh November feedback.
+
+Both local and Karnataka campaigns now show 127 negative entries each (121 before). Added campaign phrase negatives "plots under 15 lakhs", "plots under 20 lakhs", "plots below 25 lakhs", "plots under 30 lakhs", "cheap plots" and "government allotment". Existing exclusions already cover free, farm land, agricultural land and under 10 lakhs. Left competitor queries open.
+
+Both ad groups show 61 keyword entries each including paused (54 before). Added phrase matches for premium villa plots in dharwad, luxury plots in dharwad, villa plots near hubli dharwad, premium township in dharwad, 40x60 villa plots in dharwad, residential investment plots in dharwad and premium residential plots in hubli dharwad. Regional additions initially showed low search volume and under review. Existing gated community phrase retained and paused HDUDA terms left alone.
+
+Both responsive ads saved with “Dharwad Plots From ₹42 Lakh” pinned to headline 1, “Premium Township in Dharwad” and a site visit description comparing all three sizes. Google reported no policy issues at save. Maximize conversions and INR 1,200 + 300 average daily budgets retained. No payment or contact upload. Private blank sales tracker prepared in outputs/Aurora-sales-tracker.html. Offline conversion creation blocked by unconfirmed customer data declaration. No change to enhanced measurement warning status established.
+
+## December 13, 2026 — Google Ads audit, partial Sunday IST
+
+December 11–13 across both campaigns showed 355 impressions, 50 clicks, INR 3,924.84 spend and zero recorded conversions. Friday 154 impressions / 14 clicks / INR 1,603.07, Saturday 129 / 25 / INR 1,445.95, Sunday partial 72 / 11 / INR 875.82. Local INR 3,151.58 for 38 clicks, regional INR 773.26 for 12. December 7–13 account total INR 12,455.19 for 156 clicks and three conversions, all local, INR 4,151.73 each. No mailbox or sales verification in this Ads-only review.
+
+Both ads eligible with active groups and Dharwad from INR 42 lakh copy. Maximize conversions retained at INR 1,200 local (limited search volume, enhanced conversion warning persists) and INR 300 six-city regional (learning). December 11–13 disclosed queries cover 23 clicks and INR 1,805.86. Four other project or layout names cost INR 345.96 across four clicks. Watch for repeats before exclusions. No changes or payment.
+
+Billing shows December 4 payment INR 15,000, campaign charges INR 12,306.83, credit INR 0.05, estimated taxes/fees INR 2,241.93, net INR 14,548.71, available INR 451.29. Campaign report exceeds billed campaign charges by INR 148.36 at review. Reconcile after reporting settles.
+
+## December 13, 2026 - Scheduled November feedback refresh blocked
+
+At approximately 12:56 IST, Gmail profile and November sales-workbook metadata requests both returned UNAUTHORIZED requiring app reauthentication. Neither Property Basket submission emails nor November sheet feedback could be refreshed through the connected apps. No new normalized-phone reconciliation, completed visit, loan progress, closure, callback, unreachable-contact or no-requirement comparison is established. Preserve prior source distinctions and the one owner-confirmed November booking; missing access is not evidence of no new outcomes. No new keyword or ad recommendation is supported by this check. No campaign, budget, bidding, source-sheet or customer-message changes. Existing selected-city expansion and INR 1,200 local plus INR 300 regional average daily budgets remain the last verified settings, not freshly audited today. Same connector issue as December 11; no repeat notification issued.
+
+
 ## December 12, 2026 - Final live verification and deployment
 
 Chrome reconnected after the user reopened it, superseding the temporary access blocker below. Regional test is delivering: Eligible (Learning), active ad group and eligible ad; December 7–11 range shows 12 impressions, three clicks, approximately INR 397 spend and zero conversions. Six selected cities confirmed. Local INR 1,200/day and regional INR 300/day budgets reconfirmed. Website Lead remains Active and the account's manual conversion ID/label exactly matches website code. Enhanced-conversion warning remains visible, dated December 8; not claimed resolved. Terms accepted and Recording Enhanced Conversions reconfirmed. Offline qualified/booking feedback remains unfinished.

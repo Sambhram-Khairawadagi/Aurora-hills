@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Phone, User, Send, CheckCircle2, ShieldCheck, Sparkles, Download, MessageSquare } from "lucide-react";
 import confetti from "canvas-confetti";
+import { EnquirySteps, mobileDigits } from "@/components/EnquirySteps";
 import { BuyerDetails, emptyBuyerDetails } from "@/components/BuyerDetails";
 import { CONTACT_NUMBERS, WHATSAPP_NUMBER } from "@/lib/projectData";
 import { getStoredUtm } from "@/lib/utm";
@@ -16,7 +17,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    requirement: "30x40 Plot (1,200 sq.ft)",
+    requirement: "Not decided yet",
   });
 
   const [buyerDetails, setBuyerDetails] = useState(emptyBuyerDetails);
@@ -24,14 +25,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanPhone = formData.phone.replace(/[^0-9]/g, "");
-    if (!formData.name.trim() || cleanPhone.length < 10) {
-      setErrorMsg("Please provide your name and a valid 10-digit mobile number.");
-      return;
-    }
-
+  const handleSubmit = async () => {
+    const cleanPhone = formData.phone;
+    const trimmedName = formData.name.trim();
     setLoading(true);
     setErrorMsg("");
 
@@ -45,7 +41,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name.trim(),
+          name: trimmedName,
           phone: cleanPhone,
           requirement: formData.requirement,
           purpose: "Plot Purchase / Investment",
@@ -59,11 +55,12 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
       });
 
       const data = await res.json();
-      if (res.ok && data.success) {
+      if (res.ok && data.success && data.lead_id) {
         setSubmitted(true);
         confetti({ particleCount: 75, spread: 85 });
         trackLeadSubmit(finalSource, formData.requirement, { submissionId: data.lead_id, email: buyerDetails.measurement_email, phone: cleanPhone, consent: buyerDetails.measurement_consent });
         if (onSuccess) onSuccess();
+        return true;
       } else {
         setErrorMsg(data.error || "Submission failed. Please call us directly.");
       }
@@ -72,6 +69,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
     } finally {
       setLoading(false);
     }
+    return false;
   };
 
   const salesPhone = CONTACT_NUMBERS[0] || "8970198701";
@@ -80,7 +78,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
     <section id="contact" className="py-20 lg:py-28 vibrant-section-glow text-forest-950 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
+
           {/* Left Column: Direct Call Desk & Trust Badges */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full vibrant-badge-emerald text-xs font-bold uppercase tracking-widest">
@@ -175,96 +173,100 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
                 </div>
               ) : (
                 <div>
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
-                          Full Name *
-                        </label>
-                        <div className="relative">
-                          <User className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                          <input
-                            type="text"
-                            required
-                            placeholder="e.g. Ramesh Patil"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full pl-10 pr-4 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-xs sm:text-sm bg-white"
-                          />
+                  <>
+
+                    <EnquirySteps placement="footer" name={formData.name} phone={formData.phone}
+                      loading={loading} onSubmit={handleSubmit} contact={<>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                              Full Name *
+                            </label>
+                            <div className="relative">
+                              <User className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                              <input
+                                type="text" autoComplete="name" minLength={2}
+                                required
+                                placeholder="e.g. Ramesh Patil"
+                                aria-label="Full name" value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                className="w-full pl-10 pr-4 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-base bg-white"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                              WhatsApp Mobile Number *
+                            </label>
+                            <div className="relative flex items-center">
+                              <span className="absolute left-3 text-xs font-bold text-charcoal-500 border-r border-charcoal-300 pr-2">
+                                +91
+                              </span>
+                              <input
+                                type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}"
+                                required
+
+                                placeholder="10-digit number"
+                                aria-label="Mobile number" value={formData.phone}
+                                onChange={(e) => setFormData({ ...formData, phone: mobileDigits(e.target.value) })}
+                                className="w-full pl-16 pr-4 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-base font-bold bg-white"
+                              />
+                            </div>
+                          </div>
                         </div>
-                      </div>
 
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
-                          WhatsApp Mobile Number *
-                        </label>
-                        <div className="relative flex items-center">
-                          <span className="absolute left-3 text-xs font-bold text-charcoal-500 border-r border-charcoal-300 pr-2">
-                            +91
-                          </span>
-                          <input
-                            type="tel"
-                            required
-                            maxLength={10}
-                            placeholder="10-digit number"
-                            value={formData.phone}
-                            onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^0-9]/g, "") })}
-                            className="w-full pl-16 pr-4 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-xs sm:text-sm font-bold bg-white"
-                          />
+                        <div>
+                          <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                            Plot Size Interest
+                          </label>
+                          <select
+                            aria-label="Plot size" value={formData.requirement}
+                            onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
+                            className="w-full px-4 py-3 neu-input text-forest-950 text-base bg-white font-medium"
+                          >
+                            <option value="Not decided yet">Not decided yet</option>
+                            <option value="40x60 Plot">40 × 60 (2,400 sq.ft)</option>
+                            <option value="30x50 Plot">30 × 50 (1,500 sq.ft)</option>
+                            <option value="30x40 Plot">30 × 40 (1,200 sq.ft)</option>
+                            <option value="Custom Estate / Corner Plot">Custom Estate / Corner Plot</option>
+                          </select>
                         </div>
-                      </div>
-                    </div>
+                      </>}>
+                              <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} />
 
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
-                        Plot Size Interest
-                      </label>
-                      <select
-                        value={formData.requirement}
-                        onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
-                        className="w-full px-4 py-3 neu-input text-forest-950 text-xs sm:text-sm bg-white font-medium"
-                      >
-                        <option value="40x60 Plot">40 × 60 (2,400 sq.ft)</option>
-                        <option value="30x50 Plot">30 × 50 (1,500 sq.ft)</option>
-                        <option value="30x40 Plot">30 × 40 (1,200 sq.ft)</option>
-                        <option value="Custom Estate / Corner Plot">Custom Estate / Corner Plot</option>
-                      </select>
-                    </div>
+                      {errorMsg && (
+                                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-semibold">
+                                  {errorMsg}
+                                </div>
+                              )}
 
-                    <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} />
-
-            {errorMsg && (
-                      <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-semibold">
-                        {errorMsg}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-[#25D366] to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/30 hover:shadow-xl transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>{loading ? "Submitting..." : "Get Pricing & Layout Plan"}</span>
-                    </button>
-
+                              <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-[#25D366] to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/30 hover:shadow-xl transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                              >
+                                <Send className="w-4 h-4" />
+                                <span>{loading ? "Submitting..." : "Get Pricing & Layout Plan"}</span>
+                              </button>
+                    </EnquirySteps>
                     {/* WhatsApp Quick Alternative */}
-                    <div className="pt-2 text-center">
-                      <span className="text-xs text-charcoal-600 block mb-1.5 font-medium">or prefer chatting right away?</span>
-                      <a
-                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                          "Hi, I am interested in The Aurora Hills plots in Dharwad. Please share details and pricing on WhatsApp."
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={trackWhatsAppClick}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800 hover:text-emerald-950 hover:underline"
-                      >
-                        <span className="w-2 h-2 rounded-full bg-[#25D366]" />
-                        <span>Chat Directly with Sales Desk on WhatsApp</span>
-                      </a>
-                    </div>
-                  </form>
+                                        <div className="pt-2 text-center">
+                                          <span className="text-xs text-charcoal-600 block mb-1.5 font-medium">or prefer chatting right away?</span>
+                                          <a
+                                            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                                              "Hi, I am interested in The Aurora Hills plots in Dharwad. Please share details and pricing on WhatsApp."
+                                            )}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={trackWhatsAppClick}
+                                            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800 hover:text-emerald-950 hover:underline"
+                                          >
+                                            <span className="w-2 h-2 rounded-full bg-[#25D366]" />
+                                            <span>Chat Directly with Sales Desk on WhatsApp</span>
+                                          </a>
+                                        </div>
+                  </>
                 </div>
               )}
             </div>

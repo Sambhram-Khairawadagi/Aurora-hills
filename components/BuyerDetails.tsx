@@ -3,10 +3,10 @@
 import React, { useId } from "react";
 import { BUDGET_OPTIONS, LOCATION_OPTIONS, TIMELINE_OPTIONS } from "@/lib/buyer-qualification";
 
-export const emptyBuyerDetails = { budget: "", location_fit: "", purchase_timeline: "", qualification_version: "2026-12-01", measurement_email: "", measurement_consent: false };
+export const emptyBuyerDetails = { budget: "", location_fit: "", purchase_timeline: "", qualification_version: "2026-12-01", measurement_email: "", measurement_consent: false, visit_preference: "" };
 export type BuyerDetailsValue = typeof emptyBuyerDetails;
 
-export function BuyerDetails({ value, onChange }: { value: BuyerDetailsValue; onChange: (value: BuyerDetailsValue) => void }) {
+export function BuyerDetails({ value, onChange, visit = false }: { value: BuyerDetailsValue; onChange: (value: BuyerDetailsValue) => void; visit?: boolean }) {
   const id = useId();
   const field = "mt-1 w-full rounded-xl border border-emerald-200 bg-white px-3 py-3 text-base text-forest-950";
   return (
@@ -33,6 +33,11 @@ export function BuyerDetails({ value, onChange }: { value: BuyerDetailsValue; on
           </select>
         </label>
         {(value.budget === "Below ₹42 lakh" || value.location_fit === "I only want Hubli") && <p role="status" className="text-sm text-amber-950 bg-amber-50 rounded-lg p-3">This project is in Dharwad, with villa plots from ₹42 lakh. You can still request information; our team will discuss whether it fits your plans.</p>}
+        {!visit && <label className="block text-sm" htmlFor={`${id}-date`}>Preferred site visit date (optional)
+          <input type="date" id={`${id}-date`} className={field} min={new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })}
+            value={value.visit_preference} onChange={e => onChange({ ...value, visit_preference: e.target.value })} />
+          <span className="text-xs">Our team will confirm a time with you.</span>
+        </label>}
         <details><summary className="cursor-pointer text-sm py-2">Email and measurement preference (optional)</summary>
         <label className="block text-sm" htmlFor={`${id}-email`}>Email for your enquiry (optional)
           <input id={`${id}-email`} type="email" autoComplete="email" className={field} value={value.measurement_email} onChange={e => onChange({ ...value, measurement_email: e.target.value })} />

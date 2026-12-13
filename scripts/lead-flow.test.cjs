@@ -35,6 +35,8 @@ async function checkRoute(route, options = {}) {
     result = await checkRoute(route, { durable: true });
     assert.equal(result.body.success, true); assert.equal(JSON.parse(result.captured[0].notes).gclid, 'test-click'); checks++;
     result = await checkRoute(route, { dbFails: true, email: true });
+    assert.ok(result.body.lead_id);
+    if (route === 'site-visits') assert.ok(result.body.visit_id);
     assert.equal(result.status, 200); checks++;
     result = await checkRoute(route, { dbFails: true, webhook: true });
     assert.equal(result.status, 200); assert.equal(result.webhookFinished, true); checks++;
@@ -43,6 +45,12 @@ async function checkRoute(route, options = {}) {
     }
   }
   const events = [];
+  const dated = await checkRoute('leads', { durable: true, body: { visit_preference: '2099-09-10' } });
+  assert.match(dated.captured[0].message, /unconfirmed.*2099-09-10/); checks++;
+  for (const visit_preference of ['2020-01-01', '2099-02-30']) {
+    const invalid = await checkRoute('leads', { durable: true, body: { visit_preference } });
+    assert.equal(invalid.status, 400); assert.equal(invalid.captured.length, 0); checks++;
+  }
   for (const route of ['leads', 'site-visits']) {
     const qualified = { qualification_version: '2026-12-01', budget: '₹42–60 lakh', location_fit: 'Yes, Dharwad suits me', purchase_timeline: 'Within 3 months' };
     for (const body of [{ ...qualified, budget: '' }, { ...qualified, location_fit: '' }, { ...qualified, purchase_timeline: '' }, { ...qualified, budget: 'invented' }]) {
@@ -60,6 +68,12 @@ async function checkRoute(route, options = {}) {
     }
   }
   const tracking = load('lib/gtag.ts', {}, { window: { gtag: (...args) => events.push(args) } });
+  for (const stage of ['start', 'plans', 'exit_contact', 'exit_plans', 'error', 'complete']) {
+    tracking.trackEnquiryStage('hero', stage);
+    assert.equal(events.at(-1)[1], 'aurora_enquiry_' + stage);
+    assert.deepEqual(Object.keys(events.at(-1)[2]), ['form_placement']);
+    checks++;
+  }
   // The pre-load fallback must enqueue Google's Arguments command format.
   const pendingWindow = {};
   const pendingTracking = load('lib/gtag.ts', {}, { window: pendingWindow });

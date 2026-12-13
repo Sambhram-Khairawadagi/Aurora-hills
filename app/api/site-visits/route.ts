@@ -173,6 +173,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Thank you. Our Aurora Hills team will contact you shortly to confirm your site visit and coordinate timings.",
+      lead_id: leadId,
       visit_id: visitId
     });
   } catch (err: any) {
