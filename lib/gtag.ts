@@ -81,14 +81,16 @@ export const trackLeadSubmit = (source: string = "Website Form", requirement?: s
   const digits = measurement.phone?.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
   const phone = digits && /^[6-9]\d{9}$/.test(digits) ? `+91${digits}` : undefined;
   const canMatch = measurement.consent === true && !!email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  safeGtag("set", "user_data", canMatch ? { email, ...(phone ? { phone_number: phone } : {}) } : null);
-  if (GOOGLE_CONVERSION_SEND_TO) {
+  const normalizedEmail = canMatch ? email.replace(/\.(?=[^@]*@(?:gmail|googlemail)\.com$)/g, "") : undefined;
+  try {
+    safeGtag("set", "user_data", canMatch ? { email: normalizedEmail, ...(phone ? { phone_number: phone } : {}) } : null);
     safeGtag("event", "conversion", {
       send_to: GOOGLE_CONVERSION_SEND_TO,
       ...(measurement.submissionId ? { transaction_id: measurement.submissionId } : {}),
     });
+  } finally {
+    safeGtag("set", "user_data", null);
   }
-  safeGtag("set", "user_data", null);
 };
 
 // Track Direct Phone Call Clicks

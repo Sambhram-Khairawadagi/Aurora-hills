@@ -99,6 +99,15 @@ async function checkRoute(route, options = {}) {
   assert.equal(events.find(e => e[1] === 'conversion')[2].transaction_id, 'submission-123');
   assert.equal(events.at(-1)[2], null);
   assert.equal(JSON.stringify(events.filter(e => e[0] === 'event')).includes('audit@example.com'), false); checks++;
+  for (const [email, expected] of [['A.B.C@Gmail.com', 'abc@gmail.com'], ['a.b@googlemail.com','ab@googlemail.com'], ['a.b@example.com','a.b@example.com'], ['', null], ['bad', null]]) {
+    events.length = 0;
+    tracking.trackLeadSubmit('Test', '', { email, consent: true, phone: '9999999999' });
+    const conversion = events.findIndex(e => e[1] === 'conversion');
+    assert.equal(events[conversion - 1][1], 'user_data');
+    assert.equal(events[conversion - 1][2]?.email ?? null, expected);
+    assert.equal(events[conversion + 1][2], null);
+    assert.equal(events.filter(e => e[1] === 'conversion').length, 1); checks++;
+  }
   for (const consent of [false, undefined]) {
     events.length = 0;
     tracking.trackLeadSubmit('Test', '', { email: 'audit@example.com', phone: '9999999999', consent });

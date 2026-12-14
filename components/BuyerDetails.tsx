@@ -38,15 +38,13 @@ export function BuyerDetails({ value, onChange, visit = false }: { value: BuyerD
             value={value.visit_preference} onChange={e => onChange({ ...value, visit_preference: e.target.value })} />
           <span className="text-xs">Our team will confirm a time with you.</span>
         </label>}
-        <details><summary className="cursor-pointer text-sm py-2">Email and measurement preference (optional)</summary>
         <label className="block text-sm" htmlFor={`${id}-email`}>Email for your enquiry (optional)
-          <input id={`${id}-email`} type="email" autoComplete="email" className={field} value={value.measurement_email} onChange={e => onChange({ ...value, measurement_email: e.target.value })} />
+          <input id={`${id}-email`} type="email" autoComplete="email" className={field} value={value.measurement_email} onChange={e => onChange({ ...value, measurement_email: e.target.value, measurement_consent: false })} />
         </label>
-        <label className="flex items-start gap-2 text-xs leading-relaxed" htmlFor={`${id}-consent`}>
+        {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.measurement_email.trim()) && <label className="flex items-start gap-2 text-sm leading-relaxed" htmlFor={`${id}-consent`}>
           <input id={`${id}-consent`} type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={value.measurement_consent} onChange={e => onChange({ ...value, measurement_consent: e.target.checked })} />
           <span>Optional: allow my email and phone number to be shared securely with Google to measure which ads lead to enquiries. This does not affect my enquiry. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline">Privacy policy</a></span>
-        </label>
-        </details>
+        </label>}
       </div>
     </fieldset>
   );
