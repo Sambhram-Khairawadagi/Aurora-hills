@@ -1,5 +1,11 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 14, 2026 — UPI reference and enhanced conversion coverage
+
+Owner reported INR 5,000 top-up. Google summary showed a December 13 UPI QR entry, but Billing activity showed only a reference generated with INR 0 credit. Available INR 0.18, December payments still INR 15,000. Do not count the new payment until posted or duplicate it. Main enabled, Eligible (Limited), INR 1,500/day, zero reported impressions and clicks today at check. Low funds and limited search volume flagged.
+
+Aurora Hills - Website Lead active, primary, enhanced conversions checked at action and account levels. Tag AW-16689411973 read-only, automatic email detection on. Coverage warning dated December 8. No shared settings changed. Website dd13b33 exposes optional email in step two, resets opt-in on edit, normalizes Gmail dots and clears manually supplied matching data after conversion. Production build and 60 isolated checks passed. Verified unchecked consent and reset on live form without submitting. Verify actual receipt after genuine opted-in enquiries and recheck warning. No payment or offline upload made.
+
 ## December 14, 2026 — Main budget saved, account funds exhausted
 
 Saved and verified INR 1,500/day on main campaign 24347822598. Maximize conversions retained. Karnataka Buyer Test 24611241541 confirmed paused at INR 300/day. Keep it paused. The previous combined budget is now assigned to the main campaign alone.
