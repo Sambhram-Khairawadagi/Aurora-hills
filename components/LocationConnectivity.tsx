@@ -24,6 +24,8 @@ interface LocationConnectivityProps {
   onOpenQR?: () => void;
 }
 
+const projectMap = "https://maps.app.goo.gl/3EnF93gjmTueXy667";
+
 export const LocationConnectivity: React.FC<LocationConnectivityProps> = ({ onOpenEnquiry, onOpenQR }) => {
   const [activeCategory, setActiveCategory] = useState<"education" | "shopping" | "transit" | "nature">("education");
 
@@ -37,11 +39,16 @@ export const LocationConnectivity: React.FC<LocationConnectivityProps> = ({ onOp
             Prime Dharwad City Location
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 tracking-tight">
-            Strategic Location &amp; <span className="vibrant-text-gradient">Landmark Proximities</span>
+            Aurora Hills Location <span className="vibrant-text-gradient">in Dharwad</span>
           </h2>
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-            Minutes from top schools, universities, malls, and major highways.
+            Find The Aurora Hills at Sunset Viewpoint, near Karnatak University, Dharwad.
           </p>
+          <a href={projectMap} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-6 py-3 text-base font-semibold text-white hover:bg-emerald-900">
+            <Navigation className="h-5 w-5" aria-hidden="true" />
+            Get directions on Google Maps
+          </a>
 
           {/* Proximity Category Switcher */}
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-4">
@@ -88,7 +95,7 @@ export const LocationConnectivity: React.FC<LocationConnectivityProps> = ({ onOp
                   <span className="text-sm font-semibold text-forest-950 font-sans">The Aurora Hills</span>
                 </div>
                 <p className="text-sm text-charcoal-700 font-medium">
-                  <a href="https://share.google/lhDyTbBa3vWnMhOFK" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 hover:underline transition-colors">Sunset Viewpoint, Karnatak University, Dharwad</a>
+                  <a href={projectMap} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 hover:underline transition-colors">Sunset Viewpoint, Karnatak University, Dharwad</a>
                 </p>
                 <div className="mt-2 text-xs font-bold text-emerald-800 vibrant-badge-emerald px-3 py-1 rounded-full inline-block">
                   Adjacent to NH-4 Highway
@@ -99,7 +106,7 @@ export const LocationConnectivity: React.FC<LocationConnectivityProps> = ({ onOp
             {/* Map Action Bar */}
             <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs sm:text-sm text-charcoal-700 font-bold">
-                GPS Coordinates: 15.4589° N, 74.9902° E
+                GPS Coordinates: 15.4288385° N, 74.9736749° E
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 {onOpenQR && (
@@ -112,7 +119,7 @@ export const LocationConnectivity: React.FC<LocationConnectivityProps> = ({ onOp
                   </button>
                 )}
                 <a
-                  href="https://maps.app.goo.gl/3EnF93gjmTueXy667"
+                  href={projectMap}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full bg-emerald-700 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all hover:scale-105"
