@@ -1,5 +1,13 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 14, 2026 — Main budget saved, account funds exhausted
+
+Saved and verified INR 1,500/day on main campaign 24347822598. Maximize conversions retained. Karnataka Buyer Test 24611241541 confirmed paused at INR 300/day. Keep it paused. The previous combined budget is now assigned to the main campaign alone.
+
+Google Ads reports account balance exhausted. Billing showed INR 0.18 available and last payment INR 15,000 on December 4. No new payment initiated. Check pending payments before topping up and confirm delivery resumes before evaluating lead volume.
+
+Verified the public homepage serves the two-step enquiry form and INR 42 lakh starting price. No test lead submitted. Google still flags enhanced conversions. Offline customer uploads remain pending consent review.
+
 ## December 13, 2026 — Main campaign only, superseding the split budget
 
 Owner discontinued the separate buyer test. Paused campaign 24611241541 and verified Paused. Preserve its history separately. Only campaign 24347822598 should run. Retained Hubballi, Dharwad and Hubli-Dharwad targeting and Maximize conversions. Entered INR 1,500/day in place of INR 1,200, but Google requested identity verification. Last confirmed active average daily budget is INR 1,200 until verified and saved. No payment made.
