@@ -1,5 +1,11 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 14, 2026 — Event morning, payment confirmed
+
+Billing now shows INR 5,000.18 available and INR 20,000 December payments. This supersedes the pending entry below. Around 09:51 IST today reported zero spend, clicks and impressions. Local Google Search only, Monday 07:30–22:00 IST, Maximize conversions and INR 1,500 average daily budget unchanged.
+
+Added exact matches [aurora hills], [aurora hills dharwad], [aurora hills hubli], [aurora hills location], [aurora hills dharwad location] in the main Aurora ad group. Review pending and several flagged low volume. Google Ads mobile English previews showed the first sponsored result for "aurora hills dharwad" in both Hubballi and Dharwad via the existing phrase. Dharwad "aurora hills" failed on rank and "aurora hills location" had no match during review. Preview is not actual delivery. Verified https://maps.app.goo.gl/3EnF93gjmTueXy667 for event guests.
+
 ## December 14, 2026 — UPI reference and enhanced conversion coverage
 
 Owner reported INR 5,000 top-up. Google summary showed a December 13 UPI QR entry, but Billing activity showed only a reference generated with INR 0 credit. Available INR 0.18, December payments still INR 15,000. Do not count the new payment until posted or duplicate it. Main enabled, Eligible (Limited), INR 1,500/day, zero reported impressions and clicks today at check. Low funds and limited search volume flagged.
