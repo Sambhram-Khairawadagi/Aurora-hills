@@ -1,5 +1,11 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 14, 2026 — Brand and directions follow-up
+
+Main campaign only. INR 1,500/day and Maximize conversions unchanged. Added phrase matches "aurora hills" and "aurora hills location". Both phrases and both corresponding exact matches now eligible. Added ten gaming negatives after the short query showed a game. Second responsive ad eligible alongside original, with Aurora Hills Dharwad or Aurora Hills Location in headline one, pointing to the tracked #location section. The ad group also serves general plot queries.
+
+Mobile previews varied. Short brand appeared in Hubballi and eventually via exact match in Dharwad after low rank earlier. First position unconfirmed. Location query still failed in both cities, with no match reported despite keyword eligibility. Recheck actual impressions and query costs. Website 711c635 verified live with the Google Maps listing coordinates and direct directions link above the map. Build and 60 isolated checks passed.
+
 ## December 14, 2026 — Event morning, payment confirmed
 
 Billing now shows INR 5,000.18 available and INR 20,000 December payments. This supersedes the pending entry below. Around 09:51 IST today reported zero spend, clicks and impressions. Local Google Search only, Monday 07:30–22:00 IST, Maximize conversions and INR 1,500 average daily budget unchanged.
