@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, CheckCircle2, ShieldCheck, Sparkles, Send, Download } from "lucide-react";
-import confetti from "canvas-confetti";
+import { Phone, CheckCircle2, ShieldCheck, MessageCircle, Download } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/gtag";
@@ -12,7 +11,6 @@ interface HeroLeadCardProps {
   sourceTag?: string;
   className?: string;
 }
-
 
 export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
   sourceTag = "Hero Instant Form",
@@ -57,7 +55,6 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
 
       if (res.ok && data.success && data.lead_id) {
         setSubmitted(true);
-        confetti({ particleCount: 80, spread: 90 });
         trackLeadSubmit(finalSource, requirementStr, { submissionId: data.lead_id });
 
         return true;
@@ -65,51 +62,55 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         setErrorMsg(data.error || "Submission failed. Please call us directly.");
       }
     } catch {
-      setErrorMsg("Network issue. Please tap 'Call Consultant' below.");
+      setErrorMsg("Check your connection and try again, or call our team.");
     } finally {
       setLoading(false);
     }
     return false;
   };
 
-  const salesPhone = CONTACT_NUMBERS[0] || "8970198701";
-
   return (
-    <div
-      id="contact"
-      className={`scroll-mt-28 rounded-3xl bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-xl p-6 sm:p-8 text-forest-950 relative overflow-hidden ${className}`}
-    >
+    <div id="contact" className={"lead-panel " + className}>
       {!submitted ? (
         <>
           <div>
             <h3 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Get Available Plots &amp; Prices
+              Get plot prices
             </h3>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              Dharwad villa plots from ₹42 lakh. Request the layout and current prices.
+              Request the layout and current availability.
             </p>
           </div>
-          <EnquiryForm placement="hero" name={name} phone={phone} setName={setName} setPhone={setPhone}
-              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
-          {/* Trust Guarantees */}
-          <div className="pt-2 text-center space-y-1.5">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-gray-600 font-normal">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Used to respond to your enquiry</span>
-              <span>•</span>
-              <span>Direct Developer Rate</span>
-            </div>
-
-            <div className="text-xs text-gray-600 font-normal">
-              Need immediate answers?{" "}
-              <a
-                href={`tel:${salesPhone.replace(/\s+/g, "")}`}
-                onClick={() => trackPhoneClick(salesPhone)}
-                className="font-semibold text-emerald-800 hover:underline inline-flex items-center gap-1 ml-1"
-              >
-                <Phone className="w-3 h-3" /> Call +91 {salesPhone}
-              </a>
-            </div>
+          <EnquiryForm
+            placement="hero"
+            name={name}
+            phone={phone}
+            setName={setName}
+            setPhone={setPhone}
+            loading={loading}
+            error={errorMsg}
+            onSubmit={handleSubmit}
+          />
+          <p className="fine flex gap-2 items-center">
+            <ShieldCheck size={16} /> Our team will call about your enquiry.
+          </p>
+          <div className="panel-links">
+            <a
+              href={"tel:+91" + CONTACT_NUMBERS[0].replace(/\s/g, "")}
+              onClick={() => trackPhoneClick(CONTACT_NUMBERS[0])}
+            >
+              <Phone size={16} /> Call
+            </a>
+            <a
+              href={
+                "https://wa.me/" + WHATSAPP_NUMBER + "?text=Please%20share%20Aurora%20Hills%20plot%20prices"
+              }
+              onClick={trackWhatsAppClick}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={16} /> WhatsApp
+            </a>
           </div>
         </>
       ) : (
@@ -118,17 +119,16 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
           <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center mx-auto shadow-md">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h4 className="font-serif text-2xl font-bold text-forest-950">
-            Request Received!
-          </h4>
+          <h4 className="font-serif text-2xl font-bold text-forest-950">Request received</h4>
           <p className="text-xs sm:text-sm text-gray-600 max-w-xs mx-auto leading-relaxed">
-            We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact you on the number you provided with current prices and availability.
+            We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact you
+            on the number you provided with current prices and availability.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hi, I just submitted an enquiry for The Aurora Hills plots in Dharwad. I have a follow-up question.`
+                `Hi, I just submitted an enquiry for The Aurora Hills plots in Dharwad. I have a follow-up question.`,
               )}`}
               onClick={trackWhatsAppClick}
               target="_blank"

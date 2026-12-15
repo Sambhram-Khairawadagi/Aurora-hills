@@ -7,7 +7,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0A2E1D",
+  themeColor: "#102D25",
 };
 
 
@@ -26,6 +26,7 @@ const playfair = localFont({
 });
 
 const vintage = localFont({
+  preload: false,
   src: "./fonts/cormorantgaramond/variable.woff2",
   display: "swap",
   variable: "--font-vintage",
@@ -33,6 +34,7 @@ const vintage = localFont({
 });
 
 const kannada = localFont({
+  preload: false,
   src: "./fonts/notosanskannada/variable.woff2",
   display: "swap",
   variable: "--font-kannada",
@@ -123,7 +125,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`} />
+        {process.env.NODE_ENV === "production" && <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`} />}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />

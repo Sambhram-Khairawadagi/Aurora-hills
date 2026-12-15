@@ -2,11 +2,10 @@
 
 import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
-import { X, Download, FileText, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { X, Download, FileText, CheckCircle2 } from "lucide-react";
 import { getStoredUtm } from "@/lib/utm";
 import { trackBrochureRequest } from "@/lib/gtag";
 import { mobileDigits } from "@/components/EnquiryForm";
-import confetti from "canvas-confetti";
 
 interface BrochureModalProps {
   isOpen: boolean;
@@ -20,7 +19,11 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
   const [loading, setLoading] = useState(false);
   const [downloadReady, setDownloadReady] = useState(false);
 
-  useEffect(() => { if (!isOpen) { setDownloadReady(false); } }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) {
+      setDownloadReady(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -28,7 +31,10 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
     e.preventDefault();
     const cleanPhone = phone.replace(/[^0-9]/g, "");
     setErrorMsg("");
-    if (!/^[6-9]\d{9}$/.test(cleanPhone) || name.trim().length < 2) { setErrorMsg("Enter your name and a valid 10-digit mobile number."); return; }
+    if (!/^[6-9]\d{9}$/.test(cleanPhone) || name.trim().length < 2) {
+      setErrorMsg("Enter your name and a valid 10-digit mobile number.");
+      return;
+    }
     setLoading(true);
 
     const trimmedName = name.trim();
@@ -49,11 +55,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
       });
 
       const result = await response.json();
-      if (!response.ok || !result.success) { setErrorMsg(result.error || "We could not save your request. Please try again."); return; }
+      if (!response.ok || !result.success) {
+        setErrorMsg(result.error || "We could not save your request. Please try again.");
+        return;
+      }
       trackBrochureRequest();
       setDownloadReady(true);
-      confetti({ particleCount: 60, spread: 70 });
-
     } catch {
       setErrorMsg("Your request could not be sent. Please try again or call our team.");
     } finally {
@@ -72,15 +79,13 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-3 mb-4 pr-10">
           <div className="p-3 rounded-2xl neu-inset text-emerald-700">
             <FileText className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold font-sans text-forest-950">
-              The Aurora Hills Brochure
-            </h3>
-            <span className="text-xs sm:text-sm text-charcoal-700 font-medium">Official Project PDF (5 Pages)</span>
+            <h3 className="text-lg font-semibold font-sans text-forest-950">The Aurora Hills Brochure</h3>
+            <span className="text-xs sm:text-sm text-charcoal-700 font-medium">Project PDF</span>
           </div>
         </div>
 
@@ -89,11 +94,10 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
             <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center mx-auto shadow-md">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="text-lg font-semibold font-sans text-forest-950">
-              Your Brochure Is Ready
-            </h4>
+            <h4 className="text-lg font-semibold font-sans text-forest-950">Your Brochure Is Ready</h4>
             <p className="text-sm text-charcoal-700 font-medium">
-              Your enquiry has been received. Choose Download PDF below to open the brochure. Our team can help with current pricing.
+              Your enquiry has been received. Choose Download PDF below to open the brochure. Our team can
+              help with current pricing.
             </p>
             <a
               href="/brochure/the-aurora-hills-brochure.pdf"
@@ -105,9 +109,14 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
-            {errorMsg && <p role="alert" className="text-sm text-red-700">{errorMsg}</p>}
+            {errorMsg && (
+              <p role="alert" className="text-sm text-red-700">
+                {errorMsg}
+              </p>
+            )}
             <p className="text-xs sm:text-sm text-charcoal-700 leading-relaxed font-medium">
-              Enter your contact details to download the high-resolution digital brochure, and master plan. Our team will share current pricing separately.
+              Enter your name and number to download the brochure. Our team can share current plot prices by
+              phone.
             </p>
 
             <div>
@@ -115,8 +124,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
                 Your Name <span className="text-rose-600 font-bold">*</span>
               </label>
               <input
-                aria-label="Name" type="text" autoComplete="name" minLength={2}
-                required placeholder="e.g. Dr. Patil / Ramesh"
+                aria-label="Name"
+                type="text"
+                autoComplete="name"
+                minLength={2}
+                required
+                placeholder="Your name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full px-3.5 py-2.5 neu-input text-forest-950 placeholder-charcoal-400 text-base"
@@ -124,9 +137,16 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-charcoal-700 uppercase tracking-wider mb-1">Mobile Number *</label>
+              <label className="block text-xs font-bold text-charcoal-700 uppercase tracking-wider mb-1">
+                Mobile Number *
+              </label>
               <input
-                aria-label="Mobile number" type="tel" autoComplete="tel-national" inputMode="numeric" maxLength={18} pattern="[6-9][0-9]{9}"
+                aria-label="Mobile number"
+                type="tel"
+                autoComplete="tel-national"
+                inputMode="numeric"
+                maxLength={18}
+                pattern="[6-9][0-9]{9}"
                 required
                 placeholder="10-digit mobile"
                 value={phone}

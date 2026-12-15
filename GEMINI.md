@@ -1,5 +1,15 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 16, 2026 — Premium landing page redesign
+
+The homepage now uses forest green, ivory and champagne accents, Playfair Display and the existing Plus Jakarta Sans. One header replaces the extra ad banner. Attribution persists via getStoredUtm on arrival. The sunset visual is marked as an artist’s impression. The ₹42 lakh starting price covers the plot, with construction separate. A compact facts strip leads to real photographs and the 24-item gallery, including the plan. All five tours wait for a visitor to request playback.
+
+Added home and investment considerations, proportional 30×40, 30×50 and 40×60 diagrams, a full-screen zoomable plan with download, grouped planned amenities, directions and indicative distances, a developer section and shorter footer. Removed promotional pre-launch wording and the public visitor count. No unsupported reviews, entrance pins, individual prices, project acreage or new completion promises. Check with the developer before adding those. Original SEO URLs and structured FAQ retained.
+
+Hero, price, visit and brochure forms request only name and mobile. Choosing a size passes dimensions as the existing enquiry requirement. Primary conversion tracking still requires successful lead capture. No customer upload, campaign edits or changes to enhanced conversion settings. Local page view events use the analytics endpoint’s event_name field in production and omit query strings. Attribution still accompanies the lead separately.
+
+Local checks covered widths 320–1440. At 390×844, page height fell from 13,724 to 7,246 CSS pixels and the gallery section moved from 6,380 to 1,050. Mobile contact bar appears after the opening form. Tested menu, anchors, dialogs, zoom, gallery and video selection. Build passed with 22 static pages, 62 isolated lead checks passed and 40 referenced assets were tracked. No live test leads sent. Monitor real enquiries, site visits and attribution separately from page length.
+
 ## December 15, 2026 — Google Ads recommendation review
 
 Main Search campaign optimization score moved from 65.2% to 87.3% through dismissals only. The starting account-wide score was 66.3%. Declined a target CPA plus projected ₹10.3K extra weekly spend, Search Partners, Display Expansion, removal of two exact brand keywords and broad match expansion. Left Performance Max and Customer Match pending. No delivery, bidding, budget, keyword or website changes in this review. This score change provides no evidence of better leads or ranking. Keep the existing qualified-buyer review checkpoint.

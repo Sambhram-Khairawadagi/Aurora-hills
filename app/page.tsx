@@ -7,62 +7,47 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TrustBadges } from "@/components/TrustBadges";
 
-
 import { DevelopmentVideo } from "@/components/DevelopmentVideo";
 import { Amenities } from "@/components/Amenities";
 import { SanctionedLayout } from "@/components/SanctionedLayout";
 import { Partners } from "@/components/Partners";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
-import { AdsTopBar } from "@/components/AdsTopBar";
+import { getStoredUtm } from "@/lib/utm";
+import "./estate.css";
 import { BuyerInformation } from "@/components/BuyerInformation";
 
 // Dynamically load heavy below-the-fold components
 
-const Gallery = dynamic(
-  () => import("@/components/Gallery").then((mod) => mod.Gallery),
-  { ssr: true }
-);
+const Gallery = dynamic(() => import("@/components/Gallery").then((mod) => mod.Gallery), { ssr: true });
 
 const LocationConnectivity = dynamic(
   () => import("@/components/LocationConnectivity").then((mod) => mod.LocationConnectivity),
-  { ssr: true }
+  { ssr: true },
 );
-
-
-
-
 
 const DirectAnswerHub = dynamic(
   () => import("@/components/DirectAnswerHub").then((mod) => mod.DirectAnswerHub),
-  { ssr: true }
+  { ssr: true },
 );
 
 // Dynamically load modals on-demand (zero impact on initial bundle)
-const EnquiryModal = dynamic(
-  () => import("@/components/EnquiryModal").then((mod) => mod.EnquiryModal),
-  { ssr: false }
-);
+const EnquiryModal = dynamic(() => import("@/components/EnquiryModal").then((mod) => mod.EnquiryModal), {
+  ssr: false,
+});
 
 const SiteVisitModal = dynamic(
   () => import("@/components/SiteVisitModal").then((mod) => mod.SiteVisitModal),
-  { ssr: false }
+  { ssr: false },
 );
 
-const BrochureModal = dynamic(
-  () => import("@/components/BrochureModal").then((mod) => mod.BrochureModal),
-  { ssr: false }
-);
+const BrochureModal = dynamic(() => import("@/components/BrochureModal").then((mod) => mod.BrochureModal), {
+  ssr: false,
+});
 
-const QRCodeModal = dynamic(
-  () => import("@/components/QRCodeModal").then((mod) => mod.QRCodeModal),
-  { ssr: false }
-);
-
-const VideoModal = dynamic(
-  () => import("@/components/VideoModal").then((mod) => mod.VideoModal),
-  { ssr: false }
-);
+const QRCodeModal = dynamic(() => import("@/components/QRCodeModal").then((mod) => mod.QRCodeModal), {
+  ssr: false,
+});
 
 export default function HomePage() {
   // Modal states
@@ -73,26 +58,17 @@ export default function HomePage() {
   const [isSiteVisitOpen, setIsSiteVisitOpen] = useState(false);
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const [isQROpen, setIsQROpen] = useState(false);
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
-
-  // Ad-specific header visibility
-  const [hasAdsTopBar, setHasAdsTopBar] = useState(false);
-
   useEffect(() => {
-    // Log page view analytics
+    getStoredUtm();
+    if (process.env.NODE_ENV !== "production") return;
     fetch("/api/analytics", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        event: "page_view",
-        metadata: {
-          path: "/",
-          referrer: typeof document !== "undefined" ? document.referrer : "",
-          url: typeof window !== "undefined" ? window.location.href : ""
-        }
-      })
+        event_name: "page_view",
+        metadata: { path: "/" },
+      }),
     }).catch(() => {});
-
   }, []);
 
   const handleOpenEnquiry = (source?: string, requirement?: string) => {
@@ -113,74 +89,36 @@ export default function HomePage() {
     setIsQROpen(true);
   };
 
-  const handleOpenVideo = () => {
-    setIsVideoOpen(true);
-  };
-
-  const handleScrollToLayout = () => {
-    const el = document.getElementById("layout");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#F7F9F6] text-[#14281D] selection:bg-emerald-600 selection:text-white font-sans antialiased relative">
-      {/* Google Ads Traffic Urgency Bar — visible only to CPC visitors */}
-      <AdsTopBar
-        onOpenEnquiry={handleOpenEnquiry}
-        onVisibilityChange={setHasAdsTopBar}
-      />
-
-      {/* Top Navbar with Prominent Big Logo */}
-      <Navbar
-        onOpenEnquiry={handleOpenEnquiry}
-        onOpenBrochure={handleOpenBrochure}
-        onOpenSiteVisit={handleOpenSiteVisit}
-        hasAdsTopBar={hasAdsTopBar}
-      />
-
-      <main className="relative z-10">
-        {/* Real Estate Hero Section with Sunset Layout & Family in Garden */}
-        <Hero
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenSiteVisit={handleOpenSiteVisit}
-        />
-
+    <div className="estate font-sans">
+      <Navbar onOpenEnquiry={handleOpenEnquiry} />
+      <main>
+        <Hero onOpenSiteVisit={handleOpenSiteVisit} />
         <TrustBadges />
-        <BuyerInformation onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
+        <Gallery />
+        <BuyerInformation onOpenEnquiry={handleOpenEnquiry} />
         <SanctionedLayout onOpenEnquiry={handleOpenEnquiry} onOpenBrochure={handleOpenBrochure} />
-        <LocationConnectivity onOpenEnquiry={handleOpenEnquiry} onOpenQR={handleOpenQR} />
-        <Gallery onOpenVideo={handleOpenVideo} onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
         <DevelopmentVideo onOpenSiteVisit={handleOpenSiteVisit} />
-        <Amenities onOpenEnquiry={handleOpenEnquiry} />
-        <DirectAnswerHub onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
-        <section id="about" className="py-12 sm:py-16 px-4 bg-emerald-950 text-white text-center">
-          <p className="text-sm text-emerald-100 mb-3">Sai Smruti Developers · The Aurora Hills</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold">See your future address in person</h2>
-          <p className="max-w-xl mx-auto mt-4 text-base text-emerald-50 leading-relaxed">Walk the site, review the approved layout and discuss available plots with our team. Complimentary pickup across Dharwad and Hubli.</p>
-          <div className="flex flex-wrap justify-center gap-3 mt-6">
-            <button className="primary-button" onClick={handleOpenSiteVisit}>Book a Free Site Visit</button>
-            <button className="secondary-button" onClick={() => handleOpenEnquiry("Final Price Sheet CTA")}>Get Layout &amp; Price Sheet</button>
+        <Amenities />
+        <LocationConnectivity onOpenQR={handleOpenQR} />
+        <Partners />
+        <DirectAnswerHub />
+        <section id="about" className="estate-band why-hills text-center">
+          <div className="estate-wrap">
+            <h2>Walk the plots at Sunset Viewpoint</h2>
+            <p>Choose a time with our team. Pickup is complimentary in Dharwad and Hubli.</p>
+            <div className="estate-links justify-center">
+              <button className="estate-btn" onClick={handleOpenSiteVisit}>
+                Book a private site visit
+              </button>
+              <button onClick={() => handleOpenEnquiry("Final Price Sheet CTA")}>Get plot prices</button>
+            </div>
           </div>
         </section>
-        <Partners />
       </main>
+      <Footer onOpenBrochure={handleOpenBrochure} onOpenQR={handleOpenQR} />
+      <FloatingActions onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
 
-      {/* Corporate Footer with Big Logo */}
-      <Footer
-        onOpenBrochure={handleOpenBrochure}
-        onOpenQR={handleOpenQR}
-      />
-
-      {/* Floating Action Bar on Mobile/Desktop */}
-      <FloatingActions
-        onOpenEnquiry={handleOpenEnquiry}
-        onOpenSiteVisit={handleOpenSiteVisit}
-        onOpenBrochure={handleOpenBrochure}
-      />
-
-      {/* Interactive Modals */}
       <EnquiryModal
         isOpen={isEnquiryOpen}
         onClose={() => setIsEnquiryOpen(false)}
@@ -188,25 +126,11 @@ export default function HomePage() {
         defaultRequirement={enquiryRequirement}
       />
 
-      <SiteVisitModal
-        isOpen={isSiteVisitOpen}
-        onClose={() => setIsSiteVisitOpen(false)}
-      />
+      <SiteVisitModal isOpen={isSiteVisitOpen} onClose={() => setIsSiteVisitOpen(false)} />
 
-      <BrochureModal
-        isOpen={isBrochureOpen}
-        onClose={() => setIsBrochureOpen(false)}
-      />
+      <BrochureModal isOpen={isBrochureOpen} onClose={() => setIsBrochureOpen(false)} />
 
-      <QRCodeModal
-        isOpen={isQROpen}
-        onClose={() => setIsQROpen(false)}
-      />
-
-      <VideoModal
-        isOpen={isVideoOpen}
-        onClose={() => setIsVideoOpen(false)}
-      />
+      <QRCodeModal isOpen={isQROpen} onClose={() => setIsQROpen(false)} />
     </div>
   );
 }

@@ -1,65 +1,23 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import { Handshake, Award, Sparkles, Building } from "lucide-react";
 
-export const Partners: React.FC = () => {
+export function Partners() {
   return (
-    <section className="py-20 bg-[#F8F7F3] text-forest-950 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full neu-glass border border-white/80 text-gold-600 text-xs font-bold uppercase tracking-widest shadow-sm">
-            <Handshake className="w-3.5 h-3.5 text-gold-500" />
-            Strategic Marketing Partners
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-semibold font-serif text-forest-950">
-            Promoted &amp; Marketed By
-          </h2>
+    <section id="developer" className="estate-band stone">
+      <div className="estate-wrap estate-pair">
+        <div>
+          <p className="eyebrow">The developer</p>
+          <h2>Sai Smruti Developers</h2>
+          <p>
+            Ask to review the HDUDA layout, NA conversion, KJP and title documents for your plot. Confirm
+            current financing options directly with your bank.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Partner 1: Property Basket */}
-          <div className="p-8 rounded-3xl neu-glass border border-white/90 shadow-xl flex flex-col items-center text-center space-y-4 hover:-translate-y-1 transition-all">
-            <div className="relative w-48 h-20 neu-inset p-3 flex items-center justify-center rounded-2xl">
-              <Image
-                src="/images/property-basket-logo.png"
-                alt="Property Basket - Powered by SAMSO"
-                width={160}
-                height={60}
-                className="object-contain"
-              />
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold font-sans text-forest-950">Property Basket</h3>
-              <p className="text-xs sm:text-sm text-gold-700 font-bold">“Carry the Reality” • Powered by SAMSO</p>
-              <p className="text-sm text-charcoal-700 mt-2 max-w-xs leading-relaxed font-medium">
-                Official strategic real estate marketing and project execution advisory partner.
-              </p>
-            </div>
-          </div>
-
-          {/* Partner 2: Reachmaxx */}
-          <div className="p-8 rounded-3xl neu-glass border border-white/90 shadow-xl flex flex-col items-center text-center space-y-4 hover:-translate-y-1 transition-all">
-            <div className="relative w-48 h-20 neu-inset p-3 flex items-center justify-center rounded-2xl">
-              <Image
-                src="/images/reachmax-logo.png"
-                alt="Reachmaxx - Idea Rules the World"
-                width={160}
-                height={60}
-                className="object-contain"
-              />
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold font-sans text-forest-950">Reachmaxx</h3>
-              <p className="text-xs sm:text-sm text-gold-700 font-bold">“Idea Rules the World”</p>
-              <p className="text-sm text-charcoal-700 mt-2 max-w-xs leading-relaxed font-medium">
-                Creative brand ideation, campaign strategy, and digital outreach specialists.
-              </p>
-            </div>
-          </div>
+        <div className="partner-marks">
+          <p>Marketing partners</p>
+          <Image src="/images/property-basket-logo.png" alt="Property Basket" width={120} height={70} />
+          <Image src="/images/reachmax-logo.png" alt="Reachmaxx" width={78} height={78} />
         </div>
       </div>
     </section>
   );
-};
+}

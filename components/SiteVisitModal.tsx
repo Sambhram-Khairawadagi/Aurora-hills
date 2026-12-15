@@ -2,8 +2,7 @@
 
 import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
-import { X, Calendar, CheckCircle2, ShieldCheck, Sparkles, Clock, Car } from "lucide-react";
-import confetti from "canvas-confetti";
+import { X, Calendar, CheckCircle2 } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit } from "@/lib/gtag";
@@ -64,7 +63,6 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
       const submissionId = data.lead_id;
       if (res.ok && data.success && submissionId) {
         setSubmitted(true);
-        confetti({ particleCount: 70, spread: 80 });
         trackLeadSubmit(finalSource, "Site Visit Request", { submissionId });
         return true;
       } else {
@@ -89,14 +87,12 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-3 mb-5">
+        <div className="flex items-center gap-3 mb-5 pr-10">
           <div className="p-3 rounded-2xl neu-inset text-emerald-700">
             <Calendar className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-semibold font-sans text-forest-950">
-              Arrange a Guided Site Visit
-            </h3>
+            <h3 className="text-xl font-semibold font-sans text-forest-950">Private site visit</h3>
             <span className="text-sm text-charcoal-700 font-medium">Dharwad villa plots from ₹42 lakh</span>
           </div>
         </div>
@@ -106,11 +102,11 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center mx-auto shadow-md">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h4 className="text-xl font-bold font-sans text-forest-950">
-              Visit Request Received!
-            </h4>
+            <h4 className="text-xl font-bold font-sans text-forest-950">Visit Request Received!</h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
-              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to arrange your visit date, time and pickup.
+              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will
+              contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to arrange your
+              visit date, time and pickup.
             </p>
             <button
               onClick={onClose}
@@ -121,12 +117,16 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
           </div>
         ) : (
           <>
-
-            <EnquiryForm placement="visit" name={formData.name} phone={formData.phone}
-              setName={name => setFormData(prev => ({ ...prev, name }))}
-              setPhone={phone => setFormData(prev => ({ ...prev, phone }))}
-              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
-
+            <EnquiryForm
+              placement="visit"
+              name={formData.name}
+              phone={formData.phone}
+              setName={(name) => setFormData((prev) => ({ ...prev, name }))}
+              setPhone={(phone) => setFormData((prev) => ({ ...prev, phone }))}
+              loading={loading}
+              error={errorMsg}
+              onSubmit={handleSubmit}
+            />
           </>
         )}
       </div>

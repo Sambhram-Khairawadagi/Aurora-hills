@@ -1,22 +1,104 @@
-"use client";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-export function BuyerInformation({ onOpenEnquiry, onOpenSiteVisit }: { onOpenEnquiry: (source: string) => void; onOpenSiteVisit: () => void }) {
-  return <section id="buyer-information" className="px-4 py-12 sm:py-16 bg-white text-forest-950">
-    <div className="max-w-6xl mx-auto">
-      <p className="text-sm font-semibold text-emerald-800">Your plot purchase, explained</p>
-      <h2 className="font-serif text-3xl sm:text-4xl mt-2">Explore the details before you visit</h2>
-      <p className="mt-4 max-w-3xl text-gray-700">Aurora Hills offers villa plots in Dharwad, with a project starting price of ₹42 lakh. Ask for a written quote for your chosen plot, including the full cost and payment schedule.</p>
-      <div className="grid sm:grid-cols-3 gap-4 mt-7">
-        {[["30 × 40 ft", "1,200 sq. ft"], ["30 × 50 ft", "1,500 sq. ft"], ["40 × 60 ft", "2,400 sq. ft"]].map(([size, area]) => <div key={size} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5"><h3 className="text-xl font-semibold">{size}</h3><p className="mt-1 text-gray-700">{area}</p><p className="mt-3 text-sm text-gray-600">Ask for current plot numbers, facing and price.</p></div>)}
-      </div>
-      <p className="mt-3 text-sm text-gray-600">Sizes confirmed by the sales team. Availability and individual prices are confirmed when you enquire. ₹42 lakh is the project starting price, not a quote for every size.</p>
-      <div className="grid md:grid-cols-2 gap-6 mt-8">
-        <div className="rounded-2xl border border-gray-200 p-5"><h3 className="font-semibold text-lg">Get the full cost in writing</h3><p className="mt-2 text-gray-700">Request the plot price and an itemised explanation of registration, statutory charges, development or maintenance charges, and any other applicable costs. Confirm what is included before paying.</p><p className="mt-3 text-sm text-gray-600">This enquiry is for a villa plot. Confirm any separate home-construction scope and cost with the team.</p></div>
-        <div className="rounded-2xl border border-gray-200 p-5"><h3 className="font-semibold text-lg">See the project and check the documents</h3><p className="mt-2 text-gray-700">Review the layout, available plot documents and on-site development. Ask the team to identify completed amenities, work in progress and planned facilities, with their delivery timelines.</p><div className="flex flex-wrap gap-4 mt-4 text-sm text-emerald-800 underline"><a href="#gallery">Project photos</a><a href="#development">Site videos</a><a href="#layout">Layout plan</a><a href="#location">Dharwad location</a></div></div>
-      </div>
-      <div className="flex flex-wrap gap-3 mt-7"><button className="primary-button" onClick={() => onOpenEnquiry("Buyer Information Pack")}>Request Available Plots &amp; Prices</button><button className="secondary-button" onClick={onOpenSiteVisit}>Arrange a Guided Site Visit</button></div>
-      <p className="mt-3 text-sm text-gray-600">The team will confirm the visit time and any pickup arrangements with you.</p>
-      <a href="/plots-in-dharwad" className="inline-block mt-5 text-emerald-800 underline font-semibold">Read the villa plot buying guide</a>
-    </div>
-  </section>;
+const sizes = [
+  [30, 40],
+  [30, 50],
+  [40, 60],
+];
+
+export function BuyerInformation({
+  onOpenEnquiry,
+}: {
+  onOpenEnquiry: (source: string, requirement: string) => void;
+}) {
+  return (
+    <>
+      <section className="estate-band why-hills" id="why-aurora">
+        <div className="estate-wrap estate-pair">
+          <div className="estate-photo">
+            <Image
+              src="/images/gallery/oct-panoramic-terraced-layout-vista.webp"
+              fill
+              sizes="(max-width: 760px) 95vw, 540px"
+              alt="Terraced residential plots and roads in Dharwad"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Why Aurora Hills</p>
+            <h2>A hillside plot for your future home</h2>
+            <p>
+              Walk the avenues at Sunset Viewpoint. Compare the slope, road access and outlook of each plot
+              before choosing where to build.
+            </p>
+            <details>
+              <summary>Planning a home</summary>
+              <p>
+                Bring your floor plan to the site visit. Check the frontage, setbacks and permitted
+                construction with the team and your architect.
+              </p>
+            </details>
+            <details>
+              <summary>Buying for long-term ownership</summary>
+              <p>
+                Compare the price per square foot, registration costs, ongoing maintenance and payment
+                schedule. Ask for an itemised quote and review the title documents before booking.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section className="estate-band" id="buyer-information">
+        <div className="estate-wrap">
+          <p className="eyebrow">Plot sizes</p>
+          <h2>Compare your options</h2>
+          <p>Plots start at ₹42 lakh. Prices vary by size, facing and availability.</p>
+          <div className="plot-grid">
+            {sizes.map(([w, d]) => {
+              const size = w + " × " + d + " ft";
+              return (
+                <button
+                  key={size}
+                  aria-label={"Get prices for " + size}
+                  onClick={() => onOpenEnquiry("Plot size", "Villa plot " + w + "x" + d + " ft")}
+                >
+                  <svg width="68" height="80" viewBox="0 0 68 80" aria-hidden="true">
+                    <rect
+                      x={(68 - w) / 2}
+                      y={66 - d}
+                      width={w}
+                      height={d}
+                      stroke="currentColor"
+                      fill="#dfe7dc"
+                    />
+                    <rect
+                      x={(68 - w) / 2 + 4}
+                      y={70 - d}
+                      width={w - 8}
+                      height={d - 8}
+                      stroke="currentColor"
+                      strokeDasharray="2 3"
+                      fill="none"
+                    />
+                    <path d="M4 70H64M4 76H64" stroke="#b89a62" />
+                  </svg>
+                  <span>
+                    <strong>{size}</strong>
+                    {(w * d).toLocaleString("en-IN")} sq ft
+                  </span>
+                  <span className="plot-link">
+                    Get prices <ArrowUpRight size={17} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="fine">
+            Request available plot numbers and a written quotation covering registration, taxes, development
+            fees and maintenance. Construction costs are separate.
+          </p>
+        </div>
+      </section>
+    </>
+  );
 }

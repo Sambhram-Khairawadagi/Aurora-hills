@@ -1,154 +1,82 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Menu, X, ArrowRight, Phone } from "lucide-react";
+import { useState, useRef } from "react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { CONTACT_NUMBERS } from "@/lib/projectData";
+import { trackPhoneClick } from "@/lib/gtag";
 
-interface NavbarProps {
-  onOpenEnquiry: (source?: string, requirement?: string) => void;
-  onOpenBrochure: () => void;
-  onOpenSiteVisit: () => void;
-  hasAdsTopBar?: boolean;
-}
+const links = [
+  ["gallery", "Site photos"],
+  ["buyer-information", "Plot sizes"],
+  ["layout", "Layout"],
+  ["amenities", "Amenities"],
+  ["location", "Location"],
+  ["faq", "FAQ"],
+];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenEnquiry,
-  onOpenBrochure,
-  onOpenSiteVisit,
-  hasAdsTopBar = false,
-}) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: "Overview", href: "#hero" },
-    { label: "Site Photos", href: "#gallery" },
-    { label: "Plot Details", href: "#buyer-information" },
-    { label: "Location", href: "#location" },
-    { label: "Amenities", href: "#amenities" },
-    { label: "Layout", href: "#layout" },
-  ];
-
+export function Navbar({ onOpenEnquiry }: { onOpenEnquiry: (source: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const phone = CONTACT_NUMBERS[0];
   return (
     <header
-      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
-        hasAdsTopBar ? "top-[44px]" : "top-0"
-      }`}
+      className="estate-nav"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
     >
-      {!hasAdsTopBar && <div className="bg-emerald-950 text-white text-center text-xs sm:text-sm px-4 py-2">Premium villa plots in Dharwad from ₹42 lakh</div>}
-      <div className="py-1 px-4 sm:px-6 lg:px-8">
-        <div
-          className={`max-w-6xl mx-auto rounded-full transition-all duration-500 px-5 sm:px-7 flex items-center justify-between ${isScrolled
-              ? "bg-white/95 backdrop-blur-xl border border-white/60 shadow-xl shadow-emerald-950/10 py-2 mt-0.5"
-              : "bg-white/85 backdrop-blur-md border border-white/50 shadow-lg py-2 mt-0.5"
-            }`}
-        >
-        {/* Brand Logo - Compact */}
-        <Link href="/" className="flex items-center group flex-shrink-0">
+      <div className="estate-wrap">
+        <a href="#hero" onClick={() => setOpen(false)}>
           <Image
+            priority
             src="/images/aurora-hills-logo-transparent.png"
             alt="The Aurora Hills"
-            width={160}
-            height={50}
-            className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105"
-            priority
+            width={130}
+            height={62}
+            className="brand-mark"
           />
-        </Link>
-
-        {/* Desktop Navigation Links - Animated */}
-        <nav className="hidden lg:flex items-center gap-2 lg:gap-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="relative px-2.5 py-1 text-sm font-bold transition-all whitespace-nowrap group text-gray-700 hover:text-emerald-700"
-            >
-              {link.label}
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-emerald-500 rounded-full transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <button
+          ref={trigger}
+          className="nav-switch"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="estate-links"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav aria-label="Project" id="estate-links" data-open={open}>
+          {links.map(([id, label]) => (
+            <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
+              {label}
             </a>
           ))}
         </nav>
-
-        {/* CTA Button & Contact - More Prominent */}
-        <div className="hidden sm:flex items-center gap-4 lg:gap-6 flex-shrink-0">
-          <button
-            onClick={() => onOpenEnquiry("Navbar CTA")}
-            className="px-6 py-3 rounded-full bg-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-sm hover:shadow-emerald-500/50 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap flex items-center gap-2"
-          >
-            <span>Get Plot Prices</span>
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-        </div>
-
-        {/* Mobile Menu Trigger */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={() => onOpenEnquiry("Mobile Quick CTA")}
-            className="sm:hidden px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold uppercase tracking-wider shadow-md shadow-emerald-500/30 whitespace-nowrap"
-          >
-            Enquire
-          </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
-            aria-label="Toggle Navigation"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        <a
+          className="nav-phone"
+          href={"tel:+91" + phone.replace(/\s/g, "")}
+          onClick={() => trackPhoneClick(phone)}
+        >
+          <Phone size={16} /> {phone}
+        </a>
+        <button
+          className="estate-btn"
+          onClick={() => {
+            setOpen(false);
+            onOpenEnquiry("Header prices");
+          }}
+        >
+          Get plot prices <ArrowUpRight size={17} />
+        </button>
       </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 mx-3.5 sm:mx-auto max-w-lg bg-white/95 backdrop-blur-2xl rounded-3xl p-4 border border-white/60 shadow-2xl animate-fade-in space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-            <Image
-              src="/images/aurora-hills-logo-transparent.png"
-              alt="The Aurora Hills"
-              width={100}
-              height={36}
-              className="h-8 w-auto object-contain"
-            />
-            <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              Pre-Launch Phase
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1.5">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-xl text-sm font-bold text-center transition-all text-gray-700 hover:text-emerald-700 hover:bg-emerald-50"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenEnquiry("Mobile Menu CTA");
-            }}
-            className="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide shadow-sm flex items-center justify-center gap-2"
-          >
-            <span>Enquire for Plot Booking</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
     </header>
   );
-};
+}

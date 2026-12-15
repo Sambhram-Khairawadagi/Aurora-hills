@@ -1,0 +1,972 @@
+/* Aurora Hills landing page */
+html:has(.estate)::-webkit-scrollbar-thumb {
+  background: #718378;
+}
+.aurora-dialog .neu-card button.bg-gradient-to-r,
+.aurora-dialog .neu-card a.bg-gradient-to-r {
+  background: #102d25;
+  border-radius: 6px;
+}
+.estate {
+  --pine: #102d25;
+  --gold: #b89a62;
+  --paper: #faf8f3;
+  --stone: #efeae0;
+  --line: #d8d8ca;
+  color: var(--pine);
+  background: var(--paper);
+  font-size: 16px;
+}
+.estate-wrap {
+  width: min(1180px, 90%);
+  margin-inline: auto;
+}
+.estate h1,
+.estate h2,
+.estate-footer strong,
+.lead-panel h3,
+.plot-grid strong {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+}
+.estate h2 {
+  font-size: clamp(32px, 3.3vw, 48px);
+  text-wrap: balance;
+}
+.estate h2 + p {
+  margin-top: 18px;
+  max-width: 64ch;
+  color: #40534b;
+  font-size: 17px;
+}
+.estate .fine {
+  font-size: 14px;
+  color: #52615a;
+  margin-top: 16px;
+}
+.estate-band {
+  padding-block: clamp(48px, 5.3vw, 84px);
+}
+.estate section[id],
+.estate #faq,
+.estate #contact {
+  scroll-margin-top: 80px;
+}
+.estate .eyebrow,
+.project-facts dt,
+.partner-marks p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #75572a;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.eyebrow:before {
+  content: "";
+  height: 1px;
+  background: var(--gold);
+  width: 36px;
+}
+.estate .estate-btn,
+.estate .secondary-button,
+.lead-panel form button,
+.aurora-dialog form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  min-height: 46px;
+  border-radius: 6px;
+  color: white;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  background: var(--pine, #102d25);
+  box-shadow: none;
+  border: none;
+  transition: background-color 0.2s;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.estate .estate-btn:hover,
+.estate .secondary-button:hover,
+.lead-panel form button:hover,
+.aurora-dialog form button:hover {
+  background: #255344;
+}
+.estate-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  background: var(--paper);
+  z-index: 40;
+  border-bottom: 1px solid #102d2515;
+}
+.estate-nav .estate-wrap,
+.estate-nav nav,
+.nav-phone,
+.hero-links,
+.hero-links > *,
+.estate-links,
+.estate-links > *,
+.plot-link,
+.plan-view span,
+.viewer-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.estate-nav .estate-wrap {
+  height: 80px;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.brand-mark {
+  height: 58px;
+  width: 120px;
+  object-fit: contain;
+}
+.estate-nav nav {
+  gap: clamp(16px, 2vw, 34px);
+}
+.estate-nav nav a,
+.nav-phone {
+  padding-block: 13px;
+}
+.estate-nav nav a:hover,
+.estate-footer a:hover,
+.estate-footer button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.nav-switch,
+.panel-links,
+.estate-actions > :not(.chat-link) {
+  display: none;
+}
+.estate-actions {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 35;
+}
+.chat-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 17px;
+  font-size: 14px;
+  background: white;
+  color: var(--pine);
+  border-radius: 30px;
+  box-shadow: 0 3px 20px #102d2525;
+}
+.estate #hero {
+  position: relative;
+  padding-top: 80px;
+  background: var(--pine);
+  color: white;
+}
+.hero-scene,
+.hero-scene:after {
+  position: absolute;
+  inset: 0;
+}
+.hero-scene:after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(8, 30, 24, 0.88), rgba(9, 31, 24, 0.54) 39%, rgba(15, 29, 24, 0.04) 71%),
+    linear-gradient(0deg, #102d2544, transparent 55%);
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(350px, 36%);
+  align-items: center;
+  gap: 5%;
+  padding-block: 68px;
+  min-height: clamp(550px, 72vh, 740px);
+}
+.hero-copy .eyebrow,
+.why-hills .eyebrow {
+  color: #efd39b;
+}
+.estate h1 {
+  font-size: clamp(50px, 5.6vw, 76px);
+  margin: 18px 0;
+  color: var(--paper);
+}
+.estate h1 span {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  line-height: 1.25;
+}
+.estate .hero-price {
+  margin-top: 30px;
+  line-height: 1.3;
+}
+.hero-price strong {
+  font-size: 36px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  color: #f9dea6;
+  padding-left: 5px;
+}
+.estate .hero-note {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.hero-links,
+.estate-links {
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hero-links > *,
+.estate-links > * {
+  min-height: 44px;
+  border-bottom: 1px solid var(--gold);
+}
+.hero-links > *:hover,
+.estate-links > *:hover {
+  border-bottom-color: currentColor;
+}
+.hero-caption,
+.estate-photo figcaption {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  padding: 4px 8px;
+  background: #102d25b8;
+  color: white;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.lead-panel {
+  padding: 32px;
+  background: var(--paper);
+  border-radius: 12px;
+  color: var(--pine);
+  box-shadow: 0 16px 48px #12291d22;
+}
+.lead-panel h3 {
+  font-size: 32px;
+}
+.lead-panel h3 + p {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+.lead-panel .fine {
+  font-size: 13px;
+  justify-content: center;
+}
+.lead-panel form label > input,
+.lead-panel form label > span,
+.aurora-dialog form label > input,
+.aurora-dialog form label > span.flex,
+.aurora-dialog .neu-input {
+  background: white;
+  border: 1px solid #bcc5be;
+  border-radius: 6px;
+  box-shadow: none;
+}
+.lead-panel input::placeholder,
+.aurora-dialog input::placeholder {
+  color: #65746d;
+}
+.lead-panel form label > span:focus-within,
+.aurora-dialog form label > span:focus-within {
+  outline: 2px solid #806432;
+}
+.aurora-dialog:has(form) {
+  width: min(480px, 100% - 32px);
+}
+.aurora-dialog .neu-card {
+  background: #faf8f3;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.aurora-dialog .neu-inset,
+.aurora-dialog .neu-button {
+  background: #efeae0;
+  box-shadow: none;
+  color: #102d25;
+}
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.project-facts div {
+  padding-inline: 8%;
+  border-left: 1px solid var(--line);
+}
+.project-facts div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.project-facts dt,
+.partner-marks p {
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.project-facts dd {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 500;
+}
+.gallery-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.estate-tabs {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.estate .estate-tabs button {
+  color: #475b52;
+  padding: 10px 0;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.estate-tabs button[aria-pressed="true"],
+.estate-tabs button:hover {
+  border-bottom-color: var(--gold);
+  color: var(--pine);
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-rows: repeat(2, clamp(180px, 17vw, 256px));
+  gap: 12px;
+}
+.photo-grid button,
+.estate-photo,
+.plan-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9e7df;
+}
+.photo-grid button:first-child,
+.photo-grid button:nth-child(2):last-child {
+  grid-row: span 2;
+}
+.photo-grid button:only-child {
+  grid-column: span 2;
+}
+.photo-grid img,
+.estate-photo img:not(.object-contain) {
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.photo-grid button:hover img {
+  transform: scale(1.04);
+}
+.estate-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.estate-photo {
+  aspect-ratio: 1.4;
+}
+.why-hills,
+.estate-footer,
+.photo-dialog {
+  background: var(--pine, #102d25);
+  color: var(--paper, #faf8f3);
+}
+.estate .why-hills h2 + p,
+.why-hills details {
+  color: #e0e8e2;
+}
+.estate details {
+  border-bottom: 1px solid #909d935e;
+}
+.estate details p {
+  padding-bottom: 18px;
+  font-weight: 400;
+}
+.estate summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding-block: 16px;
+  font-weight: 500;
+  list-style: none;
+}
+.estate summary::-webkit-details-marker {
+  display: none;
+}
+.estate summary:after {
+  content: "+";
+  margin-left: auto;
+  font-size: 22px;
+  line-height: 1;
+}
+.estate details[open] > summary:after {
+  content: "−";
+}
+.why-hills summary svg {
+  color: #ebcf99;
+}
+.plot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.plot-grid button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 18px;
+  align-items: center;
+  padding: 24px;
+  text-align: left;
+  border: 1px solid #d9d7c9;
+  background: #fff;
+  border-radius: 8px;
+}
+.plot-grid button:hover {
+  border-color: var(--gold);
+  background: #fcf8ed;
+}
+.plot-grid strong {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 26px;
+}
+.plot-link {
+  grid-column: span 2;
+  justify-content: space-between;
+  padding-top: 15px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+.stone {
+  background: var(--stone);
+}
+#layout .estate-tabs {
+  margin-top: 20px;
+}
+.plan-view {
+  background: white;
+  height: 420px;
+}
+.plan-view span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 10px;
+  background: var(--pine);
+  color: white;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.aurora-dialog:has(.viewer-tools) {
+  width: 100vw;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+.aurora-dialog .plan-dialog,
+.aurora-dialog .photo-dialog {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: none;
+  background: #102d25;
+  color: white;
+}
+.viewer-tools {
+  padding: 8px 16px;
+  gap: 4px;
+}
+.viewer-tools h3 {
+  margin-right: auto;
+}
+.viewer-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.viewer-tools button:disabled {
+  opacity: 0.45;
+}
+.plan-scroll {
+  flex: 1;
+  overflow: auto;
+  background: white;
+}
+.photo-dialog p {
+  padding: 18px;
+  text-align: center;
+}
+.distances {
+  margin-top: 18px;
+}
+.distances div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  gap: 10px;
+}
+.distances dd {
+  white-space: nowrap;
+  font-weight: 600;
+}
+#location .estate-photo {
+  aspect-ratio: 1.8;
+}
+.partner-marks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.partner-marks p {
+  width: 100%;
+  justify-content: center;
+  margin: 0;
+}
+.partner-marks img {
+  max-height: 74px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.estate #faq details {
+  padding: 0;
+}
+#about h2 + p {
+  margin-inline: auto;
+}
+.why-hills .estate-btn,
+.why-hills .estate-btn:hover {
+  background: #efd39b;
+  color: var(--pine);
+}
+.estate-footer {
+  border-top: 1px solid #ffffff30;
+  font-size: 14px;
+  padding: 34px 0 72px;
+  color: #e7ebe8;
+}
+.footer-info,
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.estate-footer strong {
+  font-size: 28px;
+}
+.estate-footer summary {
+  padding: 8px 0;
+}
+.estate-footer details a {
+  display: block;
+  padding-block: 6px;
+}
+.footer-legal {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff30;
+  font-size: 13px;
+  gap: 16px;
+}
+.footer-legal span {
+  margin-right: auto;
+}
+
+@media (max-width: 1100px) {
+  .nav-phone {
+    display: none;
+  }
+  .estate-wrap {
+    width: 92%;
+  }
+  .hero-inner {
+    gap: 3%;
+  }
+  .plot-grid button {
+    padding: 14px;
+    column-gap: 8px;
+  }
+}
+@media (max-width: 930px) {
+  .estate-nav .estate-wrap {
+    height: 68px;
+    gap: 14px;
+  }
+  .nav-switch {
+    display: grid;
+    place-items: center;
+    order: 3;
+    width: 44px;
+    height: 44px;
+  }
+  .estate-nav .estate-btn {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 10px 14px;
+    min-height: 44px;
+  }
+  .estate-nav nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 16px 5%;
+    background: var(--paper);
+    box-shadow: 0 18px 20px #102d2522;
+  }
+  .estate-nav nav[data-open="true"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .estate #hero {
+    padding-top: 68px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr 330px;
+    padding-block: 42px;
+    min-height: 0;
+  }
+  .hero-links {
+    gap: 10px;
+  }
+  .lead-panel {
+    padding: 20px;
+  }
+  .plot-grid strong {
+    font-size: 20px;
+  }
+  .estate-pair {
+    gap: 5%;
+  }
+  .project-facts div {
+    padding-inline: 5%;
+  }
+  .brand-mark {
+    width: 100px;
+    height: 52px;
+  }
+  .estate h1 {
+    font-size: 46px;
+  }
+}
+@media (max-width: 760px) {
+  .estate #hero {
+    background: var(--paper);
+  }
+  .hero-inner,
+  .estate-pair,
+  .plot-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .hero-inner {
+    padding: 0;
+  }
+  .hero-scene {
+    inset: 68px 0 auto;
+    height: 362px;
+  }
+  .hero-scene img {
+    object-position: 40% center;
+  }
+  .hero-scene:after {
+    background: linear-gradient(0deg, rgba(7, 29, 23, 0.97), rgba(7, 29, 23, 0.65) 72%, #102d2505 100%);
+  }
+  .hero-copy {
+    min-height: 362px;
+    padding: 48px 4px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .panel-links {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 6px;
+  }
+  .panel-links a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .estate-actions[data-past-hero="false"] {
+    display: none;
+  }
+  .hero-caption {
+    top: 76px;
+    right: 8px;
+    bottom: auto;
+    font-size: 11px;
+  }
+  .estate .eyebrow {
+    font-size: 11px;
+    margin-bottom: 10px;
+    letter-spacing: 0.12em;
+  }
+  .estate h1 {
+    font-size: clamp(36px, 10.6vw, 46px);
+    margin: 0 0 10px;
+  }
+  .estate h1 span {
+    font-size: clamp(18px, 5vw, 22px);
+    margin-top: 8px;
+  }
+  .hero-copy p {
+    font-size: 14px;
+  }
+  .estate .hero-price {
+    margin-top: 12px;
+  }
+  .hero-price strong {
+    font-size: 28px;
+  }
+  .estate .hero-note {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .hero-links {
+    margin-top: 12px;
+    font-size: 14px;
+    gap: 16px;
+  }
+  .hero-links > * {
+    gap: 6px;
+  }
+  .lead-panel {
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .lead-panel h3 {
+    font-size: 27px;
+  }
+  .lead-panel h3 + p {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .lead-panel form {
+    padding-top: 10px;
+  }
+  .lead-panel form > * + * {
+    margin-top: 12px;
+  }
+  .lead-panel .fine {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .project-facts {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 22px;
+    padding-block: 26px;
+  }
+  .project-facts div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .project-facts div:nth-child(even) {
+    padding-right: 0;
+  }
+  .project-facts dt {
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+  .project-facts dd {
+    font-size: 14px;
+  }
+  .estate-band,
+  .estate #development,
+  .estate #aeo-direct-answer {
+    padding-block: 40px;
+  }
+  .estate h2 {
+    font-size: 32px;
+  }
+  .estate h2 + p {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .gallery-heading {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .estate-tabs {
+    gap: 4px 14px;
+  }
+  .estate .estate-tabs button {
+    font-size: 14px;
+  }
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 190px 114px;
+    gap: 8px;
+  }
+  .photo-grid button:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .photo-grid button:nth-child(2):last-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .estate-links {
+    font-size: 14px;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .estate-photo {
+    aspect-ratio: 1.85;
+  }
+  .plot-grid {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .plot-grid button {
+    grid-template-columns: 46px 1fr auto;
+    font-size: 14px;
+    padding: 12px 10px;
+  }
+  .plot-grid button > svg {
+    width: 46px;
+    height: 64px;
+  }
+  .plot-link {
+    grid-column: auto;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    gap: 4px;
+    border: 0;
+  }
+  .plan-view {
+    height: 310px;
+  }
+  .viewer-tools {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .footer-info {
+    flex-direction: column;
+  }
+  .footer-legal span {
+    width: 100%;
+  }
+  .estate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 6px;
+    inset: auto 0 0;
+    padding: 9px 8px max(9px, env(safe-area-inset-bottom));
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+  .estate-actions > :not(.estate-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 4px;
+    padding: 0;
+    min-height: 46px;
+    min-width: 44px;
+    box-shadow: none;
+  }
+  .estate-actions .estate-btn {
+    display: flex;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .estate-footer {
+    padding-bottom: 100px;
+  }
+  body:has(.estate) {
+    padding-bottom: 0;
+  }
+  .estate input {
+    scroll-margin-block: 110px;
+  }
+}
+@media (max-width: 370px) {
+  .estate-nav .estate-wrap {
+    gap: 5px;
+  }
+  .hero-links {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .hero-links button svg,
+  .estate-nav .estate-btn svg {
+    display: none;
+  }
+  .estate .estate-tabs button {
+    font-size: 13px;
+  }
+  .estate-tabs {
+    column-gap: 10px;
+  }
+  .plot-grid strong {
+    font-size: 18px;
+  }
+  .estate .eyebrow {
+    font-size: 10px;
+  }
+}

@@ -2,8 +2,7 @@
 
 import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
-import { X, Send, CheckCircle2, ShieldCheck, Sparkles, Phone, Mail, User } from "lucide-react";
-import confetti from "canvas-confetti";
+import { X, CheckCircle2, Sparkles, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 import { getStoredUtm } from "@/lib/utm";
@@ -76,7 +75,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       const data = await res.json();
       if (res.ok && data.success && data.lead_id) {
         setSubmitted(true);
-        confetti({ particleCount: 70, spread: 80 });
         trackLeadSubmit(finalSource, formData.requirement, { submissionId: data.lead_id });
         return true;
       } else {
@@ -107,14 +105,18 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
           </div>
           <div>
             <h3 className="text-xl font-semibold font-sans text-forest-950">
-              {submitted ? "Request received" : "Get Available Plots & Prices"}
+              {submitted ? "Request received" : "Get plot prices"}
             </h3>
-            <span className="text-xs sm:text-sm text-charcoal-700 font-medium">The Aurora Hills • Dharwad</span>
+            <span className="text-xs sm:text-sm text-charcoal-700 font-medium">
+              The Aurora Hills • Dharwad
+            </span>
           </div>
         </div>
 
         {!submitted && (
-          <p className="text-sm text-gray-600 mb-5">Villa plots start at ₹42 lakh.</p>
+          <p className="text-sm text-gray-600 mb-5">
+            {defaultRequirement || "Villa plots in Dharwad"} · Project from ₹42 lakh
+          </p>
         )}
 
         {submitted ? (
@@ -126,7 +128,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               Thank You{formData.name.trim() ? `, ${formData.name.trim()}` : ""}!
             </h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
-              We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact you on the number you provided with current prices and availability.
+              We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact
+              you on the number you provided with current prices and availability.
             </p>
             <button
               onClick={onClose}
@@ -137,26 +140,31 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
           </div>
         ) : (
           <>
-
-            <EnquiryForm placement="enquiry" name={formData.name} phone={formData.phone}
-              setName={name => setFormData(prev => ({ ...prev, name }))}
-              setPhone={phone => setFormData(prev => ({ ...prev, phone }))}
-              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
+            <EnquiryForm
+              placement="enquiry"
+              name={formData.name}
+              phone={formData.phone}
+              setName={(name) => setFormData((prev) => ({ ...prev, name }))}
+              setPhone={(phone) => setFormData((prev) => ({ ...prev, phone }))}
+              loading={loading}
+              error={errorMsg}
+              onSubmit={handleSubmit}
+            />
             {/* WhatsApp Alternative CTA */}
-                        <a
-                          href={`https://wa.me/918970198701?text=${encodeURIComponent("Hi, I am interested in The Aurora Hills plots in Dharwad. Please share pricing and layout plan details.")}`}
-                          onClick={trackWhatsAppClick}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full py-3 rounded-full border-2 border-[#25D366] text-[#128C5E] font-semibold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#25D366] hover:text-white transition-all duration-200"
-                        >
-                          <span>💬</span>
-                          <span>WhatsApp Instead</span>
-                        </a>
+            <a
+              href={`https://wa.me/918970198701?text=${encodeURIComponent("Hi, I am interested in The Aurora Hills plots in Dharwad. Please share pricing and layout plan details.")}`}
+              onClick={trackWhatsAppClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-auto flex items-center justify-center gap-2 py-4 text-sm text-emerald-900"
+            >
+              <MessageCircle size={16} />
+              <span>Chat on WhatsApp</span>
+            </a>
 
-                        <p className="text-center text-xs text-charcoal-600 font-medium">
-                          🔒 Your number is safe. Our team will contact you about this enquiry.
-                        </p>
+            <p className="text-center text-xs text-charcoal-600 font-medium">
+              Our team will contact you about this enquiry.
+            </p>
           </>
         )}
       </div>
