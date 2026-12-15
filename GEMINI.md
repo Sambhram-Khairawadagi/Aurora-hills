@@ -1,5 +1,13 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 15, 2026 — Four-day main campaign audit and one-step form
+
+Main Google Ads campaign, December 12–15 IST (15th partial). Daily impressions / clicks / INR cost / conversions were 99 / 18 / 1150.60 / 0, 85 / 11 / 915.09 / 0, 106 / 18 / 1496.58 / 0 and 40 / 7 / 493.26 / 0. Total 330 impressions, 54 clicks, INR 4055.53 and zero conversions. December 14–15 alone 25 clicks, INR 1989.84. Billing showed INR 2751.80 available. No budget, bid or campaign edits.
+
+Property Basket Gmail last Aurora Search tagged submission December 10 at 12:05 IST. December 14 at 12:13 IST hero form was a repeat of October 14 by phone and name, no ad tags or click ID. One repeat enquiry, no incremental unique lead from this window. Sales to follow up. Directions ad accounted for 15 clicks and INR 1244.23 on December 14–15. Review post-event routing to lead form. November 15–December 14 phrase keywords "sites in hubli" and "sites in hubli for sale" together cost INR 2717.27 for 32 clicks, zero conversions. Keep distinct from "residential plots for sale in hubli" with 5.20 conversions.
+
+Release 867061c verified live. Name and mobile only, no second step. Site visits now reach the leads endpoint as callback requests without a fabricated appointment. Brochure remains separate. Existing UTM and click tracking retained. No email or optional matching consent collected, no manual enhanced customer matching on these forms. Production build and 62 isolated checks passed. No synthetic live lead submitted.
+
 ## December 14, 2026 — Brand and directions follow-up
 
 Main campaign only. INR 1,500/day and Maximize conversions unchanged. Added phrase matches "aurora hills" and "aurora hills location". Both phrases and both corresponding exact matches now eligible. Added ten gaming negatives after the short query showed a game. Second responsive ad eligible alongside original, with Aurora Hills Dharwad or Aurora Hills Location in headline one, pointing to the tracked #location section. The ad group also serves general plot queries.

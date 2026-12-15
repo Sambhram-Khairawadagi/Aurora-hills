@@ -1,5 +1,21 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 15, 2026 — Four-day main campaign audit and one-step form
+
+Main Google Ads campaign, December 12–15 IST (15th partial). Daily impressions / clicks / INR cost / conversions were 99 / 18 / 1150.60 / 0, 85 / 11 / 915.09 / 0, 106 / 18 / 1496.58 / 0 and 40 / 7 / 493.26 / 0. Total 330 impressions, 54 clicks, INR 4055.53 and zero conversions. December 14–15 alone 25 clicks, INR 1989.84. Billing showed INR 2751.80 available. No budget, bid or campaign edits.
+
+Property Basket Gmail last Aurora Search tagged submission December 10 at 12:05 IST. December 14 at 12:13 IST hero form was a repeat of October 14 by phone and name, no ad tags or click ID. One repeat enquiry, no incremental unique lead from this window. Sales to follow up. Directions ad accounted for 15 clicks and INR 1244.23 on December 14–15. Review post-event routing to lead form. November 15–December 14 phrase keywords "sites in hubli" and "sites in hubli for sale" together cost INR 2717.27 for 32 clicks, zero conversions. Keep distinct from "residential plots for sale in hubli" with 5.20 conversions.
+
+Release 867061c verified live. Name and mobile only, no second step. Site visits now reach the leads endpoint as callback requests without a fabricated appointment. Brochure remains separate. Existing UTM and click tracking retained. No email or optional matching consent collected, no manual enhanced customer matching on these forms. Production build and 62 isolated checks passed. No synthetic live lead submitted.
+
+## December 15, 2026 — November feedback and Property Basket Gmail reconciled
+
+Live signed-in browser review succeeded despite both connectors requiring reauthentication. November receipt timestamps and normalized phones used instead of edited worksheet dates. The November 13 baseline remains 18 distinct contacts from November 5–12, 16 campaign tracked and two without verified tracking. Across November the exact submission subject and phone search returned 75 results, 55 distinct phones. The explicit aurora_hills_search search returned 57 results across 42 distinct phones. These are mailbox results, not additional leads to append or conversions reported by Ads.
+
+The November tab now has 66 Google-labelled rows and 64 distinct phone entries versus 67 and 65 on December 1. Three web rows remain separate. Of 55 mailbox phones, 54 matched Google-labelled entries, including 41 campaign-tracked and 13 without verified campaign tags. One multi-phone entry matched two numbers. Nine Google-labelled rows had no matching November submission in this search. One tracked contact also appears under Housing.com, so avoid double counting. One tracked submission already in the register was absent by phone from the November tab. Check CRM ownership before adding or calling. The prior December 3 follow-up at row 228 could not be located.
+
+Six explicit visits remain in the notes, including three campaign-linked contacts, one with an ambiguous project. No additional closure verified. Keep one owner-confirmed November booking, with loan approval and advance recorded, counted once. Three explicit no-requirement notes. At least 39 rows have unsuccessful contact attempts, overlapping other outcomes. Respect duplicate do-not-call notes. Reconfirm the December 15 intention and overdue second-week plan, and follow up the interested self-visitor. No evidence supporting new keyword exclusions. Preserve the branded term associated with the booking. No ads, budget, bidding or source data changed.
+
 ## December 14, 2026 — Brand and directions follow-up
 
 Main campaign only. INR 1,500/day and Maximize conversions unchanged. Added phrase matches "aurora hills" and "aurora hills location". Both phrases and both corresponding exact matches now eligible. Added ten gaming negatives after the short query showed a game. Second responsive ad eligible alongside original, with Aurora Hills Dharwad or Aurora Hills Location in headline one, pointing to the tracked #location section. The ad group also serves general plot queries.
