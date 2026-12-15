@@ -1,5 +1,9 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 15, 2026 — Google Ads recommendation review
+
+Main Search campaign optimization score moved from 65.2% to 87.3% through dismissals only. The starting account-wide score was 66.3%. Declined a target CPA plus projected ₹10.3K extra weekly spend, Search Partners, Display Expansion, removal of two exact brand keywords and broad match expansion. Left Performance Max and Customer Match pending. No delivery, bidding, budget, keyword or website changes in this review. This score change provides no evidence of better leads or ranking. Keep the existing qualified-buyer review checkpoint.
+
 ## December 15, 2026 — Buyer quality review and verified changes after the audit
 
 Main campaign only. Paused the event directions ad (15 clicks, ₹1,244.23 of ₹1,989.84 on Dec 14–15 partial, zero conversions). The original ₹42 lakh property ad remains enabled. Kept Maximize Conversions and ₹1,500 average daily budget. Form stays name and phone only.
