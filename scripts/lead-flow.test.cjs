@@ -44,6 +44,17 @@ async function checkRoute(route, options = {}) {
       result = await checkRoute(route, { body, email: true }); assert.equal(result.status, 400); checks++;
     }
   }
+  for (const requirement of ['Plot enquiry', 'Site Visit Request']) {
+    const result = await checkRoute('leads', { email: true, body: {
+      email: undefined, preferred_date: undefined, requirement, phone: '+91 99999 99999'
+    } });
+    assert.equal(result.status, 200);
+    assert.ok(result.body.lead_id);
+    assert.equal(result.captured[0].phone, '9999999999');
+    assert.equal(result.captured[0].requirement, requirement);
+    assert.equal(result.confirmationSent, false);
+    assert.equal(JSON.parse(result.captured[0].notes).measurement_consent, false); checks++;
+  }
   const events = [];
   const dated = await checkRoute('leads', { durable: true, body: { visit_preference: '2099-09-10' } });
   assert.match(dated.captured[0].message, /unconfirmed.*2099-09-10/); checks++;
@@ -134,7 +145,7 @@ async function checkRoute(route, options = {}) {
   assert.equal(await successfulDelivery.sendLeadWebhook({ test: true }), true); checks++;
   // Exercise the brochure submit handler with rejected and accepted responses.
   for (const success of [false, true]) {
-    const seeds = ['Audit Test', '9999999999', '', '', false, false];
+    const seeds = ['Audit Test', '9999999999', '', false, false];
     let cursor = 0;
     const updates = [];
     const conversions = [];
@@ -147,6 +158,7 @@ async function checkRoute(route, options = {}) {
       react: { ...react, default: react },
       'lucide-react': new Proxy({}, { get: (_, key) => key }),
       '@/components/Modal': { Modal: 'dialog' },
+      '@/components/EnquiryForm': { mobileDigits: value => value },
       'canvas-confetti': { default() {} },
       '@/lib/utm': { getStoredUtm: () => ({ gclid: 'test-click' }) },
       '@/lib/gtag': { trackBrochureRequest: (...args) => conversions.push(args) },
@@ -154,7 +166,7 @@ async function checkRoute(route, options = {}) {
     const tree = component.BrochureModal({ isOpen: true, onClose() {} });
     function findForm(node) { if (!node || typeof node !== 'object') return; if (node.type === 'form') return node; return node.children?.flat(Infinity).map(findForm).find(Boolean); }
     await findForm(tree).props.onSubmit({ preventDefault() {} });
-    assert.equal(updates.some(u => u.index === 5 && u.value === true), success);
+    assert.equal(updates.some(u => u.index === 4 && u.value === true), success);
     assert.equal(conversions.length, success ? 1 : 0); checks++;
   }
   console.log(`Passed ${checks} isolated lead delivery, validation, attribution and conversion checks.`);

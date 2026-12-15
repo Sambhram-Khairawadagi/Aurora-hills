@@ -4,8 +4,7 @@ import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
 import { X, Send, CheckCircle2, ShieldCheck, Sparkles, Phone, Mail, User } from "lucide-react";
 import confetti from "canvas-confetti";
-import { EnquirySteps, mobileDigits } from "@/components/EnquirySteps";
-import { BuyerDetails, emptyBuyerDetails } from "@/components/BuyerDetails";
+import { EnquiryForm } from "@/components/EnquiryForm";
 
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit, trackWhatsAppClick } from "@/lib/gtag";
@@ -26,27 +25,23 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    email: "",
-    requirement: defaultRequirement || "Not decided yet",
-    purpose: "Build a Home",
+    requirement: defaultRequirement || "Plot enquiry",
     preferred_contact: "Phone",
     message: "",
   });
 
-  const [buyerDetails, setBuyerDetails] = useState(emptyBuyerDetails);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
-    setFormData((prev) => ({ ...prev, requirement: defaultRequirement || "Not decided yet" }));
+    setFormData((prev) => ({ ...prev, requirement: defaultRequirement || "Plot enquiry" }));
   }, [defaultRequirement]);
 
   useEffect(() => {
     if (!isOpen) {
       setSubmitted(false);
       setErrorMsg("");
-      setBuyerDetails(emptyBuyerDetails);
     }
   }, [isOpen]);
 
@@ -75,8 +70,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
           phone: cleanPhone,
           source: finalSource,
           ...utmParams,
-          ...buyerDetails,
-          email: buyerDetails.measurement_email.trim(),
         }),
       });
 
@@ -84,7 +77,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
       if (res.ok && data.success && data.lead_id) {
         setSubmitted(true);
         confetti({ particleCount: 70, spread: 80 });
-        trackLeadSubmit(finalSource, formData.requirement, { submissionId: data.lead_id, email: buyerDetails.measurement_email, phone: cleanPhone, consent: buyerDetails.measurement_consent });
+        trackLeadSubmit(finalSource, formData.requirement, { submissionId: data.lead_id });
         return true;
       } else {
         setErrorMsg(data.error || "Submission failed. Please try again.");
@@ -145,79 +138,10 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         ) : (
           <>
 
-            <EnquirySteps placement="enquiry" name={formData.name} phone={formData.phone}
-              loading={loading} onSubmit={handleSubmit} contact={<>
-                {/* Field 1: Name */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                    Full Name <span className="text-rose-600 font-bold">*</span>
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal-400 pointer-events-none" />
-                    <input
-                      type="text" autoComplete="name" minLength={2}
-                      required placeholder="e.g. Dr. Patil / Ramesh"
-                      aria-label="Full name" value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full pl-9 pr-3.5 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-base font-medium"
-                    />
-                  </div>
-                </div>
-
-                {/* Field 2: Phone */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                    Mobile Number *
-                  </label>
-                  <div className="relative">
-                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal-400 pointer-events-none" />
-                    <input
-                      type="tel" autoComplete="tel-national" inputMode="numeric"  pattern="[6-9][0-9]{9}"
-                      required
-                      placeholder="10-digit mobile number"
-                      aria-label="Mobile number" value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: mobileDigits(e.target.value) })}
-                      className="w-full pl-9 pr-3.5 py-3 neu-input text-forest-950 placeholder-charcoal-400 text-base font-medium"
-                    />
-                  </div>
-                </div>
-
-                {/* Field 3: Plot Size */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                    Plot Interested In
-                  </label>
-                  <select
-                    aria-label="Plot size" value={formData.requirement}
-                    onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
-                    className="w-full px-3.5 py-3 neu-input text-forest-950 text-base bg-[#F0F4ED] font-semibold"
-                  >
-                    {formData.requirement && !["40x60 Plot", "30x50 Plot", "30x40 Plot", "Corner / Odd Size Plot", "Not decided yet"].includes(formData.requirement) && <option aria-label="Plot size" value={formData.requirement}>{formData.requirement}</option>}
-                    <option value="40x60 Plot">40 × 60 · 2,400 sq.ft</option>
-                    <option value="30x50 Plot">30 × 50 · 1,500 sq.ft</option>
-                    <option value="30x40 Plot">30 × 40 · 1,200 sq.ft</option>
-                    <option value="Corner / Odd Size Plot">Corner / Odd Size Plot</option>
-                    <option value="Not decided yet">Not decided yet</option>
-                  </select>
-                </div>
-              </>}>
-              <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} />
-
-              {errorMsg && (
-                <div role="alert" className="p-2.5 bg-red-100 border border-red-300 rounded-xl text-red-700 text-xs font-semibold">
-                  {errorMsg}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-4 rounded-full bg-emerald-700 hover:from-emerald-500 hover:to-green-600 text-white font-semibold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99]"
-              >
-                <Send className="w-4 h-4" />
-                <span>{loading ? "Submitting..." : "Get Pricing & Layout Plan"}</span>
-              </button>
-            </EnquirySteps>
+            <EnquiryForm placement="enquiry" name={formData.name} phone={formData.phone}
+              setName={name => setFormData(prev => ({ ...prev, name }))}
+              setPhone={phone => setFormData(prev => ({ ...prev, phone }))}
+              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
             {/* WhatsApp Alternative CTA */}
                         <a
                           href={`https://wa.me/918970198701?text=${encodeURIComponent("Hi, I am interested in The Aurora Hills plots in Dharwad. Please share pricing and layout plan details.")}`}

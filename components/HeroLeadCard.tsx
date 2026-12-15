@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import { Phone, CheckCircle2, ShieldCheck, Sparkles, Send, Download } from "lucide-react";
 import confetti from "canvas-confetti";
-import { EnquirySteps, mobileDigits } from "@/components/EnquirySteps";
-import { BuyerDetails, emptyBuyerDetails } from "@/components/BuyerDetails";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/gtag";
 import { WHATSAPP_NUMBER, CONTACT_NUMBERS } from "@/lib/projectData";
@@ -14,12 +13,6 @@ interface HeroLeadCardProps {
   className?: string;
 }
 
-const PLOT_OPTIONS = [
-  { label: "30×40", sub: "1,200 sq.ft" },
-  { label: "30×50", sub: "1,500 sq.ft" },
-  { label: "40×60", sub: "2,400 sq.ft" },
-  { label: "Odd Size", sub: "Custom" },
-];
 
 export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
   sourceTag = "Hero Instant Form",
@@ -27,8 +20,6 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
 }) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [selectedPlot, setSelectedPlot] = useState("30×40");
-  const [buyerDetails, setBuyerDetails] = useState(emptyBuyerDetails);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -45,7 +36,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         ? `${utmParams.utm_source} (${utmParams.utm_campaign || sourceTag})`
         : sourceTag;
 
-      const requirementStr = `${selectedPlot} Plot Enquiry`;
+      const requirementStr = "Plot enquiry";
 
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -55,12 +46,10 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
           phone: cleanPhone,
           requirement: requirementStr,
           purpose: "Plot Purchase / Investment",
-          preferred_contact: "WhatsApp",
-          message: `Requested plot details via Hero Card for ${selectedPlot}. Sales follow-up requested on WhatsApp.`,
+          preferred_contact: "Phone",
+          message: "Requested available plots and pricing.",
           source: finalSource,
           ...utmParams,
-          ...buyerDetails,
-          email: buyerDetails.measurement_email.trim(),
         }),
       });
 
@@ -69,7 +58,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
       if (res.ok && data.success && data.lead_id) {
         setSubmitted(true);
         confetti({ particleCount: 80, spread: 90 });
-        trackLeadSubmit(finalSource, requirementStr, { submissionId: data.lead_id, email: buyerDetails.measurement_email, phone: cleanPhone, consent: buyerDetails.measurement_consent });
+        trackLeadSubmit(finalSource, requirementStr, { submissionId: data.lead_id });
 
         return true;
       } else {
@@ -97,109 +86,11 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
               Get Available Plots &amp; Prices
             </h3>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              Get the approved layout and prices for available plots.
+              Dharwad villa plots from ₹42 lakh. Request the layout and current prices.
             </p>
           </div>
-          <EnquirySteps placement="hero" name={name} phone={phone}
-            loading={loading} onSubmit={handleSubmit} contact={<>
-              {/* Plot Size Selector */}
-              <div className="pt-1">
-                <label className="text-xs font-semibold uppercase tracking-wider text-forest-950 block mb-2">
-                  Preferred plot size
-                </label>
-                <div className="grid grid-cols-4 gap-2">
-                  {PLOT_OPTIONS.map((opt) => (
-                    <button
-                      type="button"
-                      key={opt.label}
-                      aria-pressed={selectedPlot === opt.label}
-                      onClick={() => setSelectedPlot(opt.label)}
-                      className={`py-2.5 px-1.5 rounded-xl text-center border transition-all flex flex-col items-center justify-center min-h-[44px] ${
-                        selectedPlot === opt.label
-                          ? "bg-emerald-800 text-white border-emerald-900 shadow-md font-semibold"
-                          : "bg-emerald-50/50 hover:bg-emerald-100/60 text-forest-950 border-emerald-200/90 font-bold"
-                      }`}
-                    >
-                      <span className="block text-xs sm:text-sm leading-tight whitespace-nowrap">{opt.label}</span>
-                      {opt.sub ? (
-                        <span
-                          className={`hidden sm:block text-xs mt-0.5 leading-tight ${
-                            selectedPlot === opt.label ? "text-emerald-100 font-bold" : "text-forest-900/80 font-bold"
-                          }`}
-                        >
-                          {opt.sub}
-                        </span>
-                      ) : null}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Inputs */}
-              <div className="space-y-3 pt-1">
-                <div>
-                  <label htmlFor="hero-name" className="text-xs font-semibold text-forest-950 block mb-1">
-                    Your Full Name <span className="text-rose-600 font-black">*</span>
-                  </label>
-                  <input
-                    id="hero-name" autoComplete="name" minLength={2}
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your full name"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-emerald-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-500/30 text-base text-forest-950 bg-white shadow-xs outline-none transition-all placeholder:text-gray-400 font-bold"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="hero-phone" className="text-xs font-semibold text-forest-950 block mb-1">
-                    WhatsApp Mobile Number <span className="text-rose-600 font-black">*</span>
-                  </label>
-                  <div className="relative flex items-center">
-                    <span className="absolute left-3.5 text-xs sm:text-sm font-semibold text-gray-600 border-r border-gray-200 pr-2">
-                      +91
-                    </span>
-                    <input
-                      id="hero-phone" autoComplete="tel-national" inputMode="numeric" pattern="[6-9][0-9]{9}"
-                      type="tel"
-                      required
-
-                      value={phone}
-                      onChange={(e) => setPhone(mobileDigits(e.target.value))}
-                      placeholder="Enter 10-digit number"
-                      className="w-full pl-16 pr-4 py-3 rounded-xl border-2 border-emerald-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-500/30 text-base font-semibold text-forest-950 bg-white shadow-xs outline-none transition-all placeholder:text-gray-400 placeholder:font-normal"
-                    />
-                  </div>
-                </div>
-              </div>
-            </>}>
-            <BuyerDetails value={buyerDetails} onChange={setBuyerDetails} />
-              {errorMsg && (
-              <p role="alert" className="text-sm text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200 font-medium">
-                {errorMsg}
-              </p>
-            )}
-
-            {/* Sleek, High-Converting Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3.5 sm:py-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm tracking-wide shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
-            >
-              {loading ? (
-                <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Sending Details...
-                </span>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  <span>Request Available Plots &amp; Prices</span>
-                </>
-              )}
-            </button>
-          </EnquirySteps>
+          <EnquiryForm placement="hero" name={name} phone={phone} setName={setName} setPhone={setPhone}
+              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
           {/* Trust Guarantees */}
           <div className="pt-2 text-center space-y-1.5">
             <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-gray-600 font-normal">

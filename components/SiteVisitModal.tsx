@@ -4,8 +4,7 @@ import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
 import { X, Calendar, CheckCircle2, ShieldCheck, Sparkles, Clock, Car } from "lucide-react";
 import confetti from "canvas-confetti";
-import { EnquirySteps, mobileDigits } from "@/components/EnquirySteps";
-import { BuyerDetails, emptyBuyerDetails } from "@/components/BuyerDetails";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit } from "@/lib/gtag";
 
@@ -18,16 +17,9 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    email: "",
-    preferred_date: "",
-    preferred_time: "10:00 AM",
-    visitors: 2,
-    requirement: "Not decided yet",
-    transport_required: "Yes",
-    message: "",
+    requirement: "Site Visit Request",
   });
 
-  const [buyerDetails, setBuyerDetails] = useState(emptyBuyerDetails);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -36,7 +28,6 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
     if (!isOpen) {
       setSubmitted(false);
       setErrorMsg("");
-      setBuyerDetails(emptyBuyerDetails);
     }
   }, [isOpen]);
 
@@ -56,30 +47,28 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
         ? `${utmParams.utm_source} Site Visit (${utmParams.utm_campaign || "Website"})`
         : "Site Visit Modal";
 
-      const res = await fetch("/api/site-visits", {
+      const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          message: "Plot preference: " + formData.requirement,
+          message: "Call to arrange a site visit. Date, time and pickup are unconfirmed.",
           name: finalName,
           phone: cleanPhone,
           source: finalSource,
           ...utmParams,
-          ...buyerDetails,
-          email: buyerDetails.measurement_email.trim(),
         }),
       });
 
       const data = await res.json();
-      const submissionId = data.lead_id || data.visit_id;
+      const submissionId = data.lead_id;
       if (res.ok && data.success && submissionId) {
         setSubmitted(true);
         confetti({ particleCount: 70, spread: 80 });
-        trackLeadSubmit(finalSource, "Site Visit Request", { submissionId, email: buyerDetails.measurement_email, phone: cleanPhone, consent: buyerDetails.measurement_consent });
+        trackLeadSubmit(finalSource, "Site Visit Request", { submissionId });
         return true;
       } else {
-        setErrorMsg(data.error || "Failed to schedule. Please call us.");
+        setErrorMsg(data.error || "Could not send your request. Please call us.");
       }
     } catch {
       setErrorMsg("Network error. Please try again.");
@@ -121,7 +110,7 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
               Visit Request Received!
             </h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
-              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to confirm availability, your visit time and pickup arrangements for <strong>{formData.preferred_date}</strong>.
+              Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to arrange your visit date, time and pickup.
             </p>
             <button
               onClick={onClose}
@@ -133,115 +122,10 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
         ) : (
           <>
 
-            <EnquirySteps placement="visit" name={formData.name} phone={formData.phone}
-              loading={loading} onSubmit={handleSubmit} contact={<>
-                {/* Free Cab Pickup Highlight */}
-                <div className="p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold flex items-center gap-2">
-                  <span className="text-base flex-shrink-0">🚗</span>
-                  <span><strong>Complimentary Cab Pickup &amp; Drop:</strong> Available across Hubli or Dharwad for your family site visit.</span>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                    Full Name <span className="text-rose-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text" autoComplete="name" minLength={2}
-                    required placeholder="e.g. Dr. Patil / Ramesh"
-                    aria-label="Full name" value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 neu-input text-forest-950 placeholder-charcoal-400 text-base"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                      Mobile Number *
-                    </label>
-                    <input
-                      type="tel" autoComplete="tel-national" inputMode="numeric"  pattern="[6-9][0-9]{9}"
-                      required
-                      placeholder="10-digit mobile"
-                      aria-label="Mobile number" value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: mobileDigits(e.target.value) })}
-                      className="w-full px-3.5 py-2.5 neu-input text-forest-950 placeholder-charcoal-400 text-base"
-                    />
-                  </div>
-
-                  <label className="text-sm font-semibold">Plot size
-                    <select className="mt-1 w-full rounded-xl border p-3 text-base" aria-label="Plot size" value={formData.requirement}
-                      onChange={e => setFormData({ ...formData, requirement: e.target.value })}>
-                      {["Not decided yet", "30x40", "30x50", "40x60"].map(size => <option key={size}>{size}</option>)}
-                    </select>
-                  </label>
-                </div>
-              </>}>
-              <div className="grid gap-3">
-                            <div>
-                              <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                                Preferred Date *
-                              </label>
-                              <input
-                                type="date"
-                                min={new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })}
-                                required
-                                aria-label="Preferred visit date" value={formData.preferred_date}
-                                onChange={(e) => setFormData({ ...formData, preferred_date: e.target.value })}
-                                className="w-full px-3.5 py-2.5 neu-input text-forest-950 text-base"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                              <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                                Time Slot
-                              </label>
-                              <select
-                                aria-label="Visit time" value={formData.preferred_time}
-                                onChange={(e) => setFormData({ ...formData, preferred_time: e.target.value })}
-                                className="w-full px-3.5 py-2.5 neu-input text-forest-950 text-base bg-[#F0F4ED]"
-                              >
-                                <option value="10:00 AM">Morning (10:00 AM)</option>
-                                <option value="11:30 AM">Morning (11:30 AM)</option>
-                                <option value="02:30 PM">Afternoon (02:30 PM)</option>
-                                <option value="04:30 PM">Evening (04:30 PM)</option>
-                              </select>
-                            </div>
-
-                            <div>
-                              <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
-                                Pickup Needed?
-                              </label>
-                              <select
-                                aria-label="Pickup needed" value={formData.transport_required}
-                                onChange={(e) => setFormData({ ...formData, transport_required: e.target.value })}
-                                className="w-full px-3.5 py-2.5 neu-input text-forest-950 text-base bg-[#F0F4ED]"
-                              >
-                                <option value="Yes">Yes (Complimentary Pickup)</option>
-                                <option value="No">No (Own Vehicle)</option>
-                              </select>
-                            </div>
-                          </div>
-
-                          <BuyerDetails visit value={buyerDetails} onChange={setBuyerDetails} />
-
-                          {errorMsg && (
-                            <div role="alert" className="p-2.5 bg-red-100 border border-red-300 rounded-xl text-red-700 text-xs font-semibold">
-                              {errorMsg}
-                            </div>
-                          )}
-
-                          <button
-                            type="submit"
-                            disabled={loading}
-                            className="w-full py-3.5 rounded-full bg-emerald-700 hover:from-emerald-500 hover:to-green-600 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99]"
-                          >
-                            <Calendar className="w-4 h-4" />
-                            <span>{loading ? "Booking..." : "Request Site Visit"}</span>
-                          </button>
-            </EnquirySteps>
+            <EnquiryForm placement="visit" name={formData.name} phone={formData.phone}
+              setName={name => setFormData(prev => ({ ...prev, name }))}
+              setPhone={phone => setFormData(prev => ({ ...prev, phone }))}
+              loading={loading} error={errorMsg} onSubmit={handleSubmit} />
 
           </>
         )}

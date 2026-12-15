@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { X, Download, FileText, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { getStoredUtm } from "@/lib/utm";
 import { trackBrochureRequest } from "@/lib/gtag";
+import { mobileDigits } from "@/components/EnquiryForm";
 import confetti from "canvas-confetti";
 
 interface BrochureModalProps {
@@ -15,7 +16,6 @@ interface BrochureModalProps {
 export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose }) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
   const [downloadReady, setDownloadReady] = useState(false);
@@ -32,11 +32,6 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
     setLoading(true);
 
     const trimmedName = name.trim();
-    if (trimmedName.length < 2) {
-      setLoading(false);
-      setLoading(false);
-      return;
-    }
     const finalName = trimmedName;
 
     try {
@@ -46,7 +41,6 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
         body: JSON.stringify({
           name: finalName,
           phone: cleanPhone,
-          email,
           requirement: "Digital Brochure Download",
           purpose: "Both",
           source: "Brochure Modal Form",
@@ -121,7 +115,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
                 Your Name <span className="text-rose-600 font-bold">*</span>
               </label>
               <input
-                type="text" autoComplete="name" minLength={2}
+                aria-label="Name" type="text" autoComplete="name" minLength={2}
                 required placeholder="e.g. Dr. Patil / Ramesh"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -132,22 +126,11 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
             <div>
               <label className="block text-xs font-bold text-charcoal-700 uppercase tracking-wider mb-1">Mobile Number *</label>
               <input
-                type="tel" autoComplete="tel-national" inputMode="numeric" maxLength={10} pattern="[6-9][0-9]{9}"
+                aria-label="Mobile number" type="tel" autoComplete="tel-national" inputMode="numeric" maxLength={18} pattern="[6-9][0-9]{9}"
                 required
                 placeholder="10-digit mobile"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 neu-input text-forest-950 placeholder-charcoal-400 text-base"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-charcoal-700 uppercase tracking-wider mb-1">Email Address</label>
-              <input
-                type="email"
-                placeholder="Optional email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setPhone(mobileDigits(e.target.value))}
                 className="w-full px-3.5 py-2.5 neu-input text-forest-950 placeholder-charcoal-400 text-base"
               />
             </div>
