@@ -1,5 +1,15 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 15, 2026 — Buyer quality review and verified changes after the audit
+
+Main campaign only. Paused the event directions ad (15 clicks, ₹1,244.23 of ₹1,989.84 on Dec 14–15 partial, zero conversions). The original ₹42 lakh property ad remains enabled. Kept Maximize Conversions and ₹1,500 average daily budget. Form stays name and phone only.
+
+Nov 15–Dec 14 data. Paused phrase keywords "sites in hubli" and "sites in hubli for sale" (32 clicks combined, ₹2,717.27, zero conversions). Added campaign exact negatives [shristi hill view hubli] and [aishwarya nano city dharwad] (9 clicks, ₹824.88, zero conversions). Google showed both excluded. Keyword, query and ad costs can overlap. Retained "aurora hills dharwad" and "residential plots for sale in hubli".
+
+Equal 11-day comparisons, omitting Nov 16 transition. Nov 5–15 Maximize Clicks with ₹60 cap spent ₹17,178.68 on 384 clicks, 27.60 Ads conversions and 25 distinct campaign-tagged phone contacts (₹687.15 each). Nov 17–27 Maximize Conversions spent ₹15,983.61 on 262 clicks, 12 Ads conversions and 11 such contacts (₹1,453.06 each). One owner-confirmed November booking in the earlier group, no explicit visits found in later matched notes. Feedback is incomplete and tracking and funding changed, so causation is uncertain.
+
+Suggested manual review after another ₹1,500 spend. Record confirmed ₹42 lakh budget fit, Dharwad interest, timing, completed visits and bookings on follow-up. If no qualified enquiries, consider testing the previous capped clicks strategy in the main campaign. No automatic switch.
+
 ## December 15, 2026 — Four-day main campaign audit and one-step form
 
 Main Google Ads campaign, December 12–15 IST (15th partial). Daily impressions / clicks / INR cost / conversions were 99 / 18 / 1150.60 / 0, 85 / 11 / 915.09 / 0, 106 / 18 / 1496.58 / 0 and 40 / 7 / 493.26 / 0. Total 330 impressions, 54 clicks, INR 4055.53 and zero conversions. December 14–15 alone 25 clicks, INR 1989.84. Billing showed INR 2751.80 available. No budget, bid or campaign edits.
