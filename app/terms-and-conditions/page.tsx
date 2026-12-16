@@ -1,10 +1,12 @@
-"use client";
+import { pageMetadata } from "@/lib/seo";
 
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Scale, AlertCircle, Building2, CheckCircle2, ShieldCheck, MapPin, Phone, Mail } from "lucide-react";
 import { CONTACT_NUMBERS, EMAIL_ADDRESS } from "@/lib/projectData";
+
+export const metadata = pageMetadata("/terms-and-conditions", "Terms and Conditions | The Aurora Hills Dharwad", "Review Aurora Hills plot pricing, availability, financing, site visits and booking terms for the Dharwad project.");
 
 export default function TermsAndConditionsPage() {
   return (
@@ -44,7 +46,7 @@ export default function TermsAndConditionsPage() {
               Terms & Conditions
             </h1>
             <p className="text-sm sm:text-base text-charcoal-600 font-medium">
-              Last Updated: September 2026 • The Aurora Hills (Marketed by Property Basket)
+              Last Updated: 16 December 2026 • The Aurora Hills (Marketed by Property Basket)
             </p>
           </div>
 
@@ -55,7 +57,7 @@ export default function TermsAndConditionsPage() {
                 1. Project & Marketing Representation
               </h2>
               <p>
-                The Aurora Hills is a premium plotted residential township development located at Sunset Viewpoint, Karnatak University, Dharwad City, Karnataka, developed by Sai Smruti Developers and exclusively marketed by Property Basket (&quot;Marketing Partner&quot;).
+                The Aurora Hills is a premium plotted residential township development located at Sunset Viewpoint, Kelgeri, near Karnatak University, Dharwad, Karnataka, developed by Sai Smruti Developers and exclusively marketed by Property Basket (&quot;Marketing Partner&quot;).
               </p>
             </section>
 
@@ -84,7 +86,7 @@ export default function TermsAndConditionsPage() {
                 4. Pricing, Taxes & Availability
               </h2>
               <ul className="list-disc pl-6 space-y-1.5 text-charcoal-700">
-                <li>Prices displayed (e.g., &quot;Starting from ₹42 Lakhs*&quot;) represent promotional pre-launch baseline figures and are subject to revision without prior notice at developer discretion.</li>
+                <li>The ₹42 lakh starting price covers the plot only. Villa construction is separate. Prices depend on plot selection and availability and may change without prior notice at the developer’s discretion. Request a current written quotation before booking.</li>
                 <li>Statutory government levies including Stamp Duty, Registration Fees, GST (if applicable), HDUDA betterment/khata transfer fees, and legal documentation costs are payable extra as per prevailing government rates.</li>
                 <li>Plot allotment is confirmed strictly on a first-come, first-served basis upon receipt of standard token advance and execution of the formal booking agreement.</li>
               </ul>
@@ -95,7 +97,7 @@ export default function TermsAndConditionsPage() {
                 5. Bank Loan Approvals
               </h2>
               <p>
-                The project is pre-approved for residential land and home loans by financial institutions including State Bank of India (SBI), HDFC Bank, ICICI Bank, and IDFC First Bank. However, individual loan eligibility, interest rates, and sanction limits remain at the sole discretion of the respective lending bank.
+                Confirm current financing options for your chosen plot directly with the lender. Each lender decides eligibility, loan amount, interest rate and approval. A project listing does not guarantee an individual loan.
               </p>
             </section>
 
@@ -141,7 +143,7 @@ export default function TermsAndConditionsPage() {
                 </div>
                 <div className="flex items-center gap-2 text-forest-950">
                   <MapPin className="w-4 h-4 text-emerald-600" />
-                  <span>Site Office: Sunset Viewpoint, Karnatak University, Dharwad City, Karnataka (Near NH-4)</span>
+                  <span>Site Office: Sunset Viewpoint, Kelgeri, near Karnatak University, Dharwad, Karnataka (Near NH-4)</span>
                 </div>
               </div>
             </section>

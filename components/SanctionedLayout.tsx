@@ -59,7 +59,7 @@ export function SanctionedLayout({
             </button>
           </div>
         </div>
-        <button className="plan-view" onClick={() => setLarge(true)} aria-label={"Expand " + view.label}>
+        <button className="plan-view" onClick={() => setLarge(true)}>
           <Image
             src={view.src}
             alt={view.label}

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { projectMap } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
 import { GOOGLE_TAG_ID } from "@/lib/gtag";
@@ -41,7 +42,7 @@ const kannada = localFont({
   weight: "400 900",
 });
 
-const siteTitle = "Villa Plots in Dharwad From ₹42 Lakh | The Aurora Hills";
+const siteTitle = "Aurora Hills Dharwad | Premium Villa Plots From ₹42 Lakh";
 const siteDescription = "Explore premium township villa plots in Dharwad from ₹42 lakh. Compare 30x40, 30x50 and 40x60 ft sizes, review project details and arrange a guided site visit.";
 
 export const metadata: Metadata = {
@@ -89,7 +90,7 @@ export default function RootLayout({
       "@id": "https://www.theaurorahills.com/#place",
       "name": "The Aurora Hills, Dharwad",
       "description": "Premium township villa plots in Dharwad. Plot sizes include 30x40, 30x50 and 40x60 ft. Project starting price is INR 42 lakh; individual availability and quotations require confirmation.",
-      "hasMap": "https://maps.app.goo.gl/3EnF93gjmTueXy667",
+      "hasMap": projectMap,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sunset Viewpoint, Kelgeri",
@@ -106,6 +107,7 @@ export default function RootLayout({
       "publisher": {
         "@id": "https://www.theaurorahills.com/#organization"
       },
+      "about": { "@id": "https://www.theaurorahills.com/#place" },
       "inLanguage": "en-IN"
     }
   ]

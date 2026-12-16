@@ -1,32 +1,14 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { guides, origin } from "@/lib/seo";
 
+// Update on meaningful revisions, not on every build.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.theaurorahills.com';
-
+  const revised = "2026-12-16";
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/plots-in-dharwad`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/terms-and-conditions`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
+    { url: origin + "/", lastModified: revised },
+    { url: origin + "/plots-in-dharwad", lastModified: revised },
+    ...Object.values(guides).map(({ path }) => ({ url: origin + path, lastModified: revised })),
+    { url: origin + "/privacy-policy", lastModified: revised },
+    { url: origin + "/terms-and-conditions", lastModified: revised },
   ];
 }

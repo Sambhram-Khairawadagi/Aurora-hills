@@ -30,6 +30,9 @@ export function Footer({ onOpenBrochure, onOpenQR }: { onOpenBrochure: () => voi
             <button onClick={onOpenBrochure}>Download brochure</button>
             <button onClick={onOpenQR}>Location QR</button>
             <a href="/plots-in-dharwad">Dharwad plot guide</a>
+            <a href="/plot-prices-in-dharwad">Plot prices and costs</a>
+            <a href="/plot-sizes-in-dharwad">Compare plot sizes</a>
+            <a href="/aurora-hills-location">Location and directions</a>
           </div>
         </div>
         <div className="footer-legal">

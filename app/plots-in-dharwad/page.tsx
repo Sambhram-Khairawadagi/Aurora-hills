@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+import { guideSchema, pageMetadata, projectMap } from "@/lib/seo";
+import { GuideLinks } from "@/components/GuideLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { BUYER_FAQS } from "@/lib/buyer-faq";
 
-const title = "Premium Villa Plots in Dharwad From ₹42 Lakh | Aurora Hills";
+const title = "Plots for Sale in Dharwad | Prices, Sizes & Buying Guide";
 const description = "Compare 30x40, 30x50 and 40x60 ft villa plots at Aurora Hills, Dharwad. Explore the township, review plot documents and arrange a guided site visit.";
-const url = "https://www.theaurorahills.com/plots-in-dharwad";
-export const metadata: Metadata = {
-  title, description, alternates: { canonical: url },
-  openGraph: { title, description, url, type: "website", images: ["/images/gallery/oct-main-boulevard-water-tank.webp"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/gallery/oct-main-boulevard-water-tank.webp"] },
-};
+const path = "/plots-in-dharwad";
+export const metadata = pageMetadata(path, title, description);
 const steps = [
   ["Shortlist the right plot", "Share your budget, preferred size, intended use and buying timeline. Ask for current plot numbers, facing and a written quotation."],
   ["See the township in person", "Walk the site and compare the plot with the sanctioned layout. Ask which infrastructure and amenities are completed, underway or planned."],
@@ -19,16 +16,7 @@ const steps = [
 
 export default function PlotsInDharwadPage() {
   return <main className="min-h-screen bg-[#FAFBF7] text-forest-950">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-      "@context": "https://schema.org", "@graph": [
-        { "@type": "WebPage", "@id": url, url, name: title, description, isPartOf: { "@id": "https://www.theaurorahills.com/#website" } },
-        { "@type": "BreadcrumbList", itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.theaurorahills.com/" },
-          { "@type": "ListItem", position: 2, name: "Villa plots in Dharwad", item: url },
-        ] },
-        { "@type": "FAQPage", mainEntity: BUYER_FAQS.map(faq => ({ "@type": "Question", name: faq.query, acceptedAnswer: { "@type": "Answer", text: faq.capsule } })) },
-      ],
-    }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema(path, title, description)) }} />
     <header className="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between gap-4">
       <Link href="/" className="font-serif font-semibold text-xl">The Aurora Hills</Link>
       <a href="tel:+918970198701" className="font-semibold text-sm text-emerald-800">Call 89701 98701</a>
@@ -37,12 +25,12 @@ export default function PlotsInDharwadPage() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <p className="text-sm uppercase tracking-widest text-emerald-200">Premium township · Dharwad</p>
-          <h1 className="font-serif text-4xl sm:text-5xl leading-tight mt-4">Villa plots in Dharwad.<br /><span className="text-amber-200">From ₹42 lakh.</span></h1>
+          <h1 className="font-serif text-4xl sm:text-5xl leading-tight mt-4">Plots for sale in Dharwad<br /><span className="text-amber-200">A buyer’s guide</span></h1>
           <p className="mt-6 text-lg leading-relaxed text-emerald-50">Space for the home you want to build, within a planned township at Sunset Viewpoint, Kelgeri, Dharwad. Explore the setting, compare plot sizes and see the project before deciding.</p>
-          <p className="mt-4 text-sm text-emerald-200">30×40 · 30×50 · 40×60 ft. Plot purchase only; villa construction is separate. Availability and individual quotations require confirmation.</p>
+          <p className="mt-4 text-sm text-emerald-200">From ₹42 lakh for the plot. Villa construction is separate. Availability and individual quotations require confirmation.</p>
           <div className="flex flex-wrap gap-3 mt-7">
             <Link href="/#contact" className="rounded-xl bg-amber-200 text-emerald-950 px-6 py-4 font-semibold">Request Available Plots &amp; Prices</Link>
-            <Link href="/#buyer-information" className="rounded-xl border border-emerald-300 px-6 py-4 font-semibold">Plan Your Site Visit</Link>
+            <Link href="/#site-visit" className="rounded-xl border border-emerald-300 px-6 py-4 font-semibold">Plan Your Site Visit</Link>
           </div>
         </div>
         <figure>
@@ -51,6 +39,7 @@ export default function PlotsInDharwadPage() {
         </figure>
       </div>
     </section>
+    <div className="max-w-6xl mx-auto px-5 pt-8"><GuideLinks /></div>
     <section className="max-w-6xl mx-auto px-5 py-14 sm:py-20">
       <h2 className="font-serif text-3xl sm:text-4xl">Compare your villa plot options</h2>
       <p className="max-w-3xl mt-4 text-gray-700">Choose a size around your requirements and total budget. Confirm permitted construction with your architect and the relevant approvals before planning your villa.</p>
@@ -83,7 +72,7 @@ export default function PlotsInDharwadPage() {
       <div className="max-w-4xl mx-auto"><h2 className="font-serif text-3xl sm:text-4xl">Based in Hubli, Bengaluru or North Karnataka?</h2>
         <p className="mt-5 text-emerald-50 text-lg leading-relaxed">Explore a Dharwad property before planning your journey. Request plot details, shortlist your requirements and agree a guided site visit with the sales team. The project itself is at Sunset Viewpoint, Kelgeri, Dharwad.</p>
         <p className="mt-4 text-emerald-100">Complimentary local pickup in Hubli-Dharwad is subject to confirmation. Check your route and travel time before departure.</p>
-        <div className="flex flex-wrap gap-4 mt-7"><a href="https://maps.app.goo.gl/3EnF93gjmTueXy667" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-emerald-300 px-6 py-4 font-semibold">See the Dharwad Location</a><Link href="/#contact" className="rounded-xl bg-white text-emerald-950 px-6 py-4 font-semibold">Discuss Your Plot Requirements</Link></div>
+        <div className="flex flex-wrap gap-4 mt-7"><a href={projectMap} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-emerald-300 px-6 py-4 font-semibold">See the Dharwad Location</a><Link href="/#contact" className="rounded-xl bg-white text-emerald-950 px-6 py-4 font-semibold">Discuss Your Plot Requirements</Link></div>
       </div>
     </section>
     <section className="max-w-4xl mx-auto px-5 py-14 sm:py-20">

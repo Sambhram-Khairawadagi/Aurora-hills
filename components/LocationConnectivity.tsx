@@ -1,3 +1,4 @@
+import { projectMap } from "@/lib/seo";
 import Image from "next/image";
 import { Navigation, QrCode } from "lucide-react";
 import { CONNECTIVITY_CATEGORIES as stops } from "@/lib/projectData";
@@ -22,7 +23,7 @@ export function LocationConnectivity({ onOpenQR }: { onOpenQR: () => void }) {
           <div className="estate-links">
             <a
               className="estate-btn"
-              href="https://maps.app.goo.gl/3EnF93gjmTueXy667"
+              href={projectMap}
               rel="noopener noreferrer"
               target="_blank"
             >

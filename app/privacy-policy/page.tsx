@@ -1,10 +1,12 @@
-"use client";
+import { pageMetadata } from "@/lib/seo";
 
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ShieldCheck, Lock, Eye, FileText, Phone, Mail, MapPin } from "lucide-react";
 import { CONTACT_NUMBERS, EMAIL_ADDRESS } from "@/lib/projectData";
+
+export const metadata = pageMetadata("/privacy-policy", "Privacy Policy | The Aurora Hills Dharwad", "How The Aurora Hills and Property Basket collect and use enquiry information, handle cookies and respond to privacy requests.");
 
 export default function PrivacyPolicyPage() {
   return (
@@ -44,7 +46,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm sm:text-base text-charcoal-600 font-medium">
-              Last Updated: November 2026 • The Aurora Hills (Marketed by Property Basket)
+              Last Updated: 16 December 2026 • The Aurora Hills (Marketed by Property Basket)
             </p>
           </div>
 
@@ -82,7 +84,7 @@ export default function PrivacyPolicyPage() {
               <ul className="list-disc pl-6 space-y-1.5 text-charcoal-700">
                 <li>To contact you regarding layout plans, price quotes, availability of plots, and project brochures.</li>
                 <li>To coordinate and confirm guided site visits to The Aurora Hills at Sunset Viewpoint, Dharwad.</li>
-                <li>To assist with pre-approved bank loan eligibility (SBI, HDFC, ICICI, IDFC First).</li>
+                <li>To help you enquire about financing options and eligibility, subject to lender assessment.</li>
                 <li>To improve user experience, website security, and analyze marketing performance.</li>
               </ul>
               <p className="font-bold text-forest-950 pt-1">

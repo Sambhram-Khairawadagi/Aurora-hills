@@ -59,7 +59,6 @@ export function BuyerInformation({
               return (
                 <button
                   key={size}
-                  aria-label={"Get prices for " + size}
                   onClick={() => onOpenEnquiry("Plot size", "Villa plot " + w + "x" + d + " ft")}
                 >
                   <svg width="68" height="80" viewBox="0 0 68 80" aria-hidden="true">

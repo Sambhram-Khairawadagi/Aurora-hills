@@ -60,6 +60,10 @@ export default function HomePage() {
   const [isQROpen, setIsQROpen] = useState(false);
   useEffect(() => {
     getStoredUtm();
+    if (window.location.hash === "#site-visit") {
+      setIsSiteVisitOpen(true);
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
     if (process.env.NODE_ENV !== "production") return;
     fetch("/api/analytics", {
       method: "POST",

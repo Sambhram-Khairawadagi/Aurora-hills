@@ -74,9 +74,9 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
       {!submitted ? (
         <>
           <div>
-            <h3 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
               Get plot prices
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
               Request the layout and current availability.
             </p>
