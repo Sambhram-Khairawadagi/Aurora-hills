@@ -132,6 +132,12 @@ export async function POST(req: NextRequest) {
       Source: source || "Website Form",
     };
 
+    if (typeof body.form_origin === "string" && body.form_origin.length <= 120) {
+      leadPayload['Enquiry Form'] = body.form_origin;
+    }
+    if (!utm_source && !utm_campaign && !body.gclid) {
+      leadPayload['Campaign tracking'] = 'No campaign or click ID captured';
+    }
     if (utm_source || utm_campaign) {
       leadPayload['Google Ads Channel'] = utm_source || 'direct';
       leadPayload['Ad Campaign'] = utm_campaign || 'N/A';

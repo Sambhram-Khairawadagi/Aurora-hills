@@ -11,6 +11,7 @@ function load(file, mocks, globals = {}) {
 }
 async function checkRoute(route, options = {}) {
   const captured = [];
+  let notification;
   let webhookFinished = false;
   let confirmationSent = false;
   const create = async ({ data }) => { if (options.dbFails) throw Error('DB unavailable'); captured.push(data); return { id: 'test-record', ...data }; };
@@ -19,14 +20,56 @@ async function checkRoute(route, options = {}) {
     'node:crypto': require('node:crypto'),
     'next/server': { NextResponse: { json: (body, init) => ({ body, status: init?.status || 200 }) } },
     '@/lib/db': { db: { lead: { create }, siteVisit: { create }, analyticsEvent: { create: async () => ({}) } } },
-    '@/lib/email': { sendAdminNotification: async () => Boolean(options.email), sendUserConfirmation: async () => { confirmationSent = true; } },
+    '@/lib/email': { sendAdminNotification: async (_, payload) => { notification = payload; return Boolean(options.email); }, sendUserConfirmation: async () => { confirmationSent = true; } },
     '@/lib/lead-delivery': { hasDurableDatabase: () => Boolean(options.durable), sendLeadWebhook: async () => { await Promise.resolve(); webhookFinished = true; return Boolean(options.webhook); } },
   });
   const response = await api.POST({ json: async () => ({ name: 'Audit Test', phone: '9999999999', email: 'audit@example.invalid', preferred_date: '2026-12-01', gclid: 'test-click', utm_campaign: 'test-campaign', ...options.body }), headers: { get: () => '' } });
-  return { ...response, captured, webhookFinished, confirmationSent };
+  return { ...response, captured, webhookFinished, confirmationSent, notification };
 }
 (async () => {
   let checks = 0;
+  for (const mode of ['normal', 'blocked', 'malformed', 'quota', 'untagged']) {
+    const location = { search: mode === 'untagged' ? '' : '?utm_campaign=aurora_hills_search&gclid=mobile-click&utm_term=plots' };
+    let stored = mode === 'malformed' ? '{' : null;
+    const sessionStorage = {
+      getItem() { if (mode === 'blocked') throw Error('blocked'); return stored; },
+      setItem(_, value) { if (['quota', 'blocked'].includes(mode)) throw Error('blocked'); stored = value; },
+    };
+    const utm = load('lib/utm.ts', {}, { window: { location }, URLSearchParams, sessionStorage });
+    utm.getStoredUtm();
+    location.search = '';
+    let result;
+    const react = {
+      createElement(type, props, ...children) { return { type, props, children }; },
+      useState(initial) { return [typeof initial === 'object' ? { ...initial, name: 'Audit Test', phone: '9999999999' } : initial, () => {}]; },
+      useEffect() {},
+    };
+    const modal = load('components/EnquiryModal.tsx', {
+      react: { ...react, default: react }, 'lucide-react': {},
+      '@/components/Modal': { Modal: 'dialog' }, '@/components/EnquiryForm': { EnquiryForm: 'form' },
+      '@/lib/utm': utm, '@/lib/gtag': { trackLeadSubmit() {} },
+    }, { fetch: async (_, req) => {
+      result = await checkRoute('leads', { email: true, body: { gclid: undefined, utm_campaign: undefined, ...JSON.parse(req.body) } });
+      return { ok: result.status === 200, json: async () => result.body };
+    } });
+    function form(node) { return node?.type === 'form' ? node : node?.children?.map(form).find(Boolean); }
+    const tree = modal.EnquiryModal({ isOpen: true, source: 'Floating Mobile CTA' });
+    assert.equal(await form(tree).props.onSubmit(), true);
+    assert.equal(result.notification['Enquiry Form'], 'Floating Mobile CTA');
+    if (mode === 'untagged') {
+      assert.ok(result.notification['Campaign tracking']);
+      assert.equal(result.notification['Google Click ID'], undefined);
+    } else {
+      assert.equal(result.notification['Google Click ID'], 'mobile-click');
+      assert.equal(result.notification['Ad Campaign'], 'aurora_hills_search');
+      assert.equal(result.notification['Search Keyword'], 'plots');
+      assert.equal(result.captured[0].utm_campaign, 'aurora_hills_search');
+    }
+    location.search = '?utm_source=newsletter&utm_campaign=other';
+    assert.equal(utm.getStoredUtm().gclid, undefined);
+    assert.equal(utm.getStoredUtm().utm_term, undefined);
+    checks++;
+  }
   for (const route of ['leads', 'site-visits']) {
     let result = await checkRoute(route, { dbFails: true });
     assert.equal(result.status, 503); assert.equal(result.body.success, false); assert.equal(result.confirmationSent, false); checks++;

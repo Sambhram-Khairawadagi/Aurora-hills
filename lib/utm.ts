@@ -7,37 +7,48 @@ export interface UtmParams {
   gclid?: string;
 }
 
+const storageKey = "aurora_utm_params";
+const fields = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const;
+let sessionFallback: UtmParams | undefined;
+
 export function getStoredUtm(): UtmParams {
   if (typeof window === "undefined") return {};
 
-  try {
-    const stored = sessionStorage.getItem("aurora_utm_params");
-    const parsedStored: UtmParams = stored ? JSON.parse(stored) : {};
-
-    const params = new URLSearchParams(window.location.search);
-    const current: UtmParams = {};
-
-    if (params.get("utm_source")) current.utm_source = params.get("utm_source")!;
-    if (params.get("utm_medium")) current.utm_medium = params.get("utm_medium")!;
-    if (params.get("utm_campaign")) current.utm_campaign = params.get("utm_campaign")!;
-    if (params.get("utm_term")) current.utm_term = params.get("utm_term")!;
-    if (params.get("utm_content")) current.utm_content = params.get("utm_content")!;
-    if (params.get("gclid")) {
-      current.gclid = params.get("gclid")!;
-      if (!current.utm_source) current.utm_source = "google_ads";
-      if (!current.utm_medium) current.utm_medium = "cpc";
-    }
-
-    const merged: UtmParams = { ...parsedStored, ...current };
-
-    if (Object.keys(merged).length > 0) {
-      sessionStorage.setItem("aurora_utm_params", JSON.stringify(merged));
-    }
-
-    return merged;
-  } catch {
-    return {};
+  const params = new URLSearchParams(window.location.search);
+  const current: UtmParams = {};
+  for (const field of fields) {
+    const value = params.get(field)?.trim();
+    if (value && value.length <= 4000) current[field] = value;
   }
+  if (current.gclid) {
+    current.utm_source ||= "google_ads";
+    current.utm_medium ||= "cpc";
+  }
+
+  // A new tagged arrival must not inherit another campaign's click ID or keyword.
+  if (current.gclid || current.utm_source || current.utm_campaign || current.utm_medium) {
+    sessionFallback = current;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(current));
+    } catch {
+      // Storage can be blocked in mobile browsers. The URL is still usable.
+    }
+    return { ...current };
+  }
+  if (!sessionFallback) {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
+      const previous: UtmParams = {};
+      for (const field of fields) {
+        const value = stored?.[field];
+        if (typeof value === "string" && value.length <= 4000) previous[field] = value;
+      }
+      sessionFallback = previous;
+    } catch {
+      sessionFallback = {};
+    }
+  }
+  return { ...sessionFallback, ...current };
 }
 
 export const getUtmParams = getStoredUtm;
