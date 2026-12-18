@@ -75,10 +75,10 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         <>
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Get plot prices
+              Get Available Plots &amp; Prices
             </h2>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              Request the layout and current availability.
+              Dharwad villa plots from ₹42 lakh. Request the layout and current prices.
             </p>
           </div>
           <EnquiryForm
