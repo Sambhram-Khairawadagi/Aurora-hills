@@ -1,5 +1,12 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 16–19, 2026 — Search visibility and enquiry checks
+
+- Verified the www Search Console property, submitted the seven-page sitemap and requested indexing. Checked page titles, canonical links, structured data and links to the price, size and location guides.
+- Preserved campaign attribution when browser storage is unavailable. Restored the opening name and mobile enquiry card and verified the submit button fits on a 360 × 740 screen.
+- Reviewed search traffic and prepared two exact-match exclusions for the main campaign. They remain pending approval.
+- Passed 67 isolated checks plus desktop and mobile browser tests. The live endpoint rejected an invalid number. Valid submissions were simulated, so mailbox delivery still needs separate verification.
+
 ## December 16, 2026 — Premium landing page redesign
 
 The homepage now uses forest green, ivory and champagne accents, Playfair Display and the existing Plus Jakarta Sans. One header replaces the extra ad banner. Attribution persists via getStoredUtm on arrival. The sunset visual is marked as an artist’s impression. The ₹42 lakh starting price covers the plot, with construction separate. A compact facts strip leads to real photographs and the 24-item gallery, including the plan. All five tours wait for a visitor to request playback.

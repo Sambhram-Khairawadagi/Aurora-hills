@@ -1,5 +1,11 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 19, 2026 — Enquiry regression checks
+
+Run `node scripts/lead-flow.test.cjs` for isolated delivery and attribution checks. With Playwright and Chromium available, run `node scripts/enquiry-browser.test.cjs` to check the deployed homepage at mobile and desktop sizes. Set CHROMIUM_EXECUTABLE_PATH for a custom Chromium installation.
+
+The browser test blocks third-party requests and simulates a failed submission followed by a successful retry. Expect one queued conversion for the successful response. Verify real email delivery separately with an approved test record. Keep buyer records and detailed advertising reports outside the public repository.
+
 ## December 16, 2026 — Premium landing page redesign
 
 The homepage now uses forest green, ivory and champagne accents, Playfair Display and the existing Plus Jakarta Sans. One header replaces the extra ad banner. Attribution persists via getStoredUtm on arrival. The sunset visual is marked as an artist’s impression. The ₹42 lakh starting price covers the plot, with construction separate. A compact facts strip leads to real photographs and the 24-item gallery, including the plan. All five tours wait for a visitor to request playback.
