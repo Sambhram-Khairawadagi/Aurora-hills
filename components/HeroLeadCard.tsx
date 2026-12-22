@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Phone, CheckCircle2, ShieldCheck, MessageCircle, Download } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
-import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/gtag";
+import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick, trackBrochureDownload } from "@/lib/gtag";
 import { WHATSAPP_NUMBER, CONTACT_NUMBERS } from "@/lib/projectData";
 
 interface HeroLeadCardProps {
@@ -75,10 +75,10 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         <>
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Get Available Plots &amp; Prices
+              Get Plot Prices &amp; Availability
             </h2>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              Dharwad villa plots from ₹42 lakh. Request the layout and current prices.
+              30×40 ft · 30×50 ft · 40×60 ft
             </p>
           </div>
           <EnquiryForm
@@ -92,7 +92,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             onSubmit={handleSubmit}
           />
           <p className="fine flex gap-2 items-center">
-            <ShieldCheck size={16} /> Our team will call about your enquiry.
+            <ShieldCheck size={16} className="shrink-0" /> We’ll call with a price breakdown, available plots and site visit options.
           </p>
           <div className="panel-links">
             <a
@@ -109,7 +109,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MessageCircle size={16} /> WhatsApp
+              <MessageCircle size={16} /> Prices on WhatsApp
             </a>
           </div>
         </>
@@ -140,6 +140,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             <a
               href="/brochure/the-aurora-hills-brochure.pdf"
               download="The-Aurora-Hills-Brochure.pdf"
+              onClick={() => trackBrochureDownload("hero")}
               className="px-5 py-2.5 rounded-full bg-emerald-50 text-emerald-900 text-xs font-semibold uppercase tracking-wider border border-emerald-200 hover:bg-emerald-100 transition-all flex items-center justify-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" /> Download Brochure

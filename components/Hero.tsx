@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Camera, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { HeroLeadCard } from "./HeroLeadCard";
 
 export function Hero({ onOpenSiteVisit }: { onOpenSiteVisit: () => void }) {
@@ -27,13 +27,14 @@ export function Hero({ onOpenSiteVisit }: { onOpenSiteVisit: () => void }) {
           <p className="hero-price">
             From <strong>₹42 lakh</strong>
           </p>
-          <p className="hero-note">Plot only. Villa construction is separate.</p>
+          <p className="hero-note">Land only. Construction costs extra.</p>
           <div className="hero-links">
             <button onClick={onOpenSiteVisit}>
               Book a private site visit <ArrowRight size={17} />
             </button>
             <a href="#gallery">
-              <Camera size={18} /> Site photos
+              <Image src="/images/gallery/oct-panoramic-terraced-layout-vista.webp" width={40} height={28}
+                className="h-7 w-10 rounded-md object-cover ring-1 ring-white/50" alt="" /> Site photos
             </a>
           </div>
         </div>

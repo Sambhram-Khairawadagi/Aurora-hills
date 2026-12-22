@@ -106,7 +106,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
           </div>
           <div>
             <h3 className="text-xl font-semibold font-sans text-forest-950">
-              {submitted ? "Request received" : "Get plot prices"}
+              {submitted ? "Request received" : "Plot prices & availability"}
             </h3>
             <span className="text-xs sm:text-sm text-charcoal-700 font-medium">
               The Aurora Hills • Dharwad
@@ -116,7 +116,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
         {!submitted && (
           <p className="text-sm text-gray-600 mb-5">
-            {defaultRequirement || "Villa plots in Dharwad"} · Project from ₹42 lakh
+            {defaultRequirement || "Dharwad · 30×40, 30×50 & 40×60 ft"} · Land from ₹42 lakh
           </p>
         )}
 
@@ -164,7 +164,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             </a>
 
             <p className="text-center text-xs text-charcoal-600 font-medium">
-              Our team will contact you about this enquiry.
+              We’ll call with a price breakdown, available plots and site visit options.
             </p>
           </>
         )}

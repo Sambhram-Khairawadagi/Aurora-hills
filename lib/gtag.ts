@@ -56,6 +56,10 @@ export const trackConversion = (sendTo?: string, value: number = 0, currency: st
   });
 };
 
+export const trackBrochureDownload = (placement: "hero" | "footer" | "brochure") => {
+  safeGtag("event", "brochure_download_click", { form_placement: placement });
+};
+
 export const trackBrochureRequest = () => {
   safeGtag("event", "brochure_request", {
     event_label: "Brochure Modal Form",

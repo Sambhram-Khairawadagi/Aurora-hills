@@ -4,7 +4,7 @@ import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
 import { X, Download, FileText, CheckCircle2 } from "lucide-react";
 import { getStoredUtm } from "@/lib/utm";
-import { trackBrochureRequest } from "@/lib/gtag";
+import { trackBrochureRequest, trackBrochureDownload } from "@/lib/gtag";
 import { mobileDigits } from "@/components/EnquiryForm";
 
 interface BrochureModalProps {
@@ -101,6 +101,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose })
             </p>
             <a
               href="/brochure/the-aurora-hills-brochure.pdf"
+              onClick={() => trackBrochureDownload("brochure")}
               download
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-500 text-white text-xs font-bold uppercase tracking-wider shadow-md"
             >

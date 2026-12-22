@@ -6,7 +6,7 @@ import confetti from "canvas-confetti";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CONTACT_NUMBERS, WHATSAPP_NUMBER } from "@/lib/projectData";
 import { getStoredUtm } from "@/lib/utm";
-import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick } from "@/lib/gtag";
+import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick, trackBrochureDownload } from "@/lib/gtag";
 
 interface EnquirySectionProps {
   onSuccess?: () => void;
@@ -143,7 +143,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
                     Enquiry Received!
                   </h3>
                   <p className="text-sm text-charcoal-700 max-w-md mx-auto">
-                    Thank you, <strong className="text-emerald-700">{formData.name}</strong>. Our senior consultant will call you at <strong>{formData.phone}</strong> within 15 minutes with complete pricing and layout details.
+                    Thank you, <strong className="text-emerald-700">{formData.name}</strong>. We’ll call you at <strong>{formData.phone}</strong> with current prices, available plots and site visit options.
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
@@ -160,6 +160,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ onSuccess }) => 
                     </a>
                     <a
                       href="/brochure/the-aurora-hills-brochure.pdf"
+                      onClick={() => trackBrochureDownload("footer")}
                       download
                       className="px-5 py-2.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold uppercase tracking-wider hover:bg-emerald-200 transition-all flex items-center justify-center gap-1.5"
                     >

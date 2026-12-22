@@ -2,7 +2,7 @@
 // Only static GET requests reach the site. Lead delivery and ad requests stay isolated.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const origin = 'https://www.theaurorahills.com';
+const origin = process.env.TEST_ORIGIN || 'https://www.theaurorahills.com';
 
 async function checkForm(browser, width, height) {
   const page = await browser.newPage({
@@ -34,6 +34,8 @@ async function checkForm(browser, width, height) {
   const phone = form.locator('input[name=phone]');
   const submit = form.locator('button[type=submit]');
   await submit.waitFor();
+  assert.deepEqual(await form.locator('input, select, textarea').evaluateAll(fields => fields.map(field => field.name)), ['name', 'phone']);
+  assert.ok(await page.locator('body').evaluate(body => body.scrollWidth <= window.innerWidth), 'Horizontal overflow');
   const bounds = await submit.boundingBox();
   assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= height, 'Submit button outside viewport');
   const conversions = () => page.evaluate(() => Array.from(window.dataLayer || [])
@@ -57,6 +59,12 @@ async function checkForm(browser, width, height) {
   assert.equal(attempts[1].gclid, 'mock-click');
   assert.equal(attempts[1].utm_campaign, 'form_test');
   assert.deepEqual(await conversions(), ['mock-audit']);
+  const brochure = page.locator('#contact a[download]');
+  await brochure.evaluate(link => link.addEventListener('click', event => event.preventDefault(), { once: true }));
+  await brochure.click();
+  assert.equal(await page.evaluate(() => Array.from(window.dataLayer || [])
+    .filter(event => event[1] === 'brochure_download_click').length), 1);
+  assert.deepEqual(await conversions(), ['mock-audit']);
   assert.deepEqual(errors, []);
   await page.close();
   console.log('Passed enquiry checks at ' + width + 'x' + height);
@@ -65,7 +73,9 @@ async function checkForm(browser, width, height) {
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
   try {
+    await checkForm(browser, 360, 680);
     await checkForm(browser, 360, 740);
+    await checkForm(browser, 390, 844);
     await checkForm(browser, 1440, 900);
   } finally {
     await browser.close();
