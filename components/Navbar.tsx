@@ -7,7 +7,7 @@ import { CONTACT_NUMBERS } from "@/lib/projectData";
 import { trackPhoneClick } from "@/lib/gtag";
 
 const links = [
-  ["layout", "Plot explorer"],
+  ["layout", "Plot sizes"],
   ["gallery", "Gallery"],
   ["amenities", "Amenities"],
   ["location", "Location"],

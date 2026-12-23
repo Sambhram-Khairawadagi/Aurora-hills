@@ -31,7 +31,7 @@ export function Hero({ onTour }: { onTour: () => void }) {
           </p>
           <div className="vista-links">
             <a href="#layout">
-              Explore plots <ArrowDownRight size={19} />
+              View plot sizes <ArrowDownRight size={19} />
             </a>
             <button onClick={onTour}>
               <span>

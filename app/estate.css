@@ -327,7 +327,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   max-height: none;
   border-radius: 0;
 }
-.aurora-dialog .plan-dialog,
 .aurora-dialog .photo-dialog {
   display: flex;
   flex-direction: column;
@@ -352,11 +351,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 }
 .viewer-tools button:disabled {
   opacity: 0.45;
-}
-.plan-scroll {
-  flex: 1;
-  overflow: auto;
-  background: white;
 }
 .photo-dialog p {
   padding: 18px;
@@ -661,12 +655,8 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   display: none;
 }
 .estate a,
-.estate button,
-.atlas button {
+.estate button {
   touch-action: manipulation;
-}
-.aurora-dialog:has(.atlas) .viewer-tools {
-  padding-top: max(8px, env(safe-area-inset-top));
 }
 @media (max-height: 600px) and (max-width: 760px) {
   .estate .vista {
@@ -729,11 +719,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 .vista-links,
 .vista-links > *,
 .vista-links button span,
-.brochure-link,
-.atlas-preview span,
-.plot-search,
-.plot-result,
-.plot-result button {
+.brochure-link {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -914,66 +900,15 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-size: 14px;
   font-weight: 600;
 }
-.atlas-preview {
-  position: relative;
+.layout-sheet {
   display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 4px;
-  aspect-ratio: 1.2;
-  background:
-    repeating-radial-gradient(
-      ellipse 80% 115% at 95% 116%,
-      transparent 0 14px,
-      #68847424 15px,
-      transparent 16px
-    ),
-    #e4e8de;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
 }
-.atlas-preview img {
-  position: absolute;
-  width: 110%;
-  max-width: none;
-  top: -33%;
-  left: -11%;
-  mix-blend-mode: multiply;
-  clip-path: polygon(
-    32% 13%,
-    42% 13%,
-    42% 6%,
-    98% 9%,
-    89% 97%,
-    68% 94%,
-    67% 76%,
-    51% 72%,
-    51% 83%,
-    43% 83%,
-    43% 70%,
-    10% 63%,
-    17% 36%,
-    25% 36%,
-    25% 26%,
-    32% 26%
-  );
-  transform: perspective(900px) rotateX(36deg) rotateZ(-20deg) scale(1.12);
-  transform-origin: 50% 45%;
-  transition: transform 0.6s;
-}
-@media (hover: hover) {
-  .atlas-preview:hover img {
-    transform: perspective(900px) rotateX(22deg) rotateZ(-10deg) scale(1.1);
-  }
-}
-.atlas-preview span {
-  position: absolute;
-  bottom: 8%;
-  background: var(--pine);
-  color: white;
-  border-radius: 40px;
-  padding: 15px 22px;
-  font-weight: 600;
-  font-size: 14px;
-  box-shadow: 0 6px 20px #14281d33;
+.layout-sheet img {
+  width: min(100%, 380px);
+  height: auto;
 }
 #gallery {
   background: #ece8df;
@@ -1016,74 +951,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   color: #f4d9a4;
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-.aurora-dialog:has(.atlas) {
-  --pine: #102d25;
-  height: 100dvh;
-  margin: auto;
-  padding: 0;
-}
-.atlas .plan-scroll {
-  display: flex;
-  container-type: size;
-  overscroll-behavior: contain;
-  min-height: 0;
-  background: #ebe9e2;
-}
-.atlas-map {
-  flex-shrink: 0;
-  position: relative;
-  margin: auto;
-  max-width: none;
-}
-.atlas-map img {
-  width: 100%;
-  height: auto;
-  cursor: crosshair;
-  user-select: none;
-}
-.plot-pin {
-  position: absolute;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  border: 3px solid #972e1a;
-  width: 34px;
-  height: 34px;
-  box-shadow: 0 0 0 4px #fffb;
-  pointer-events: none;
-}
-.plot-result,
-.plot-search {
-  background: #f9f6ef;
-  color: var(--pine);
-  padding: 12px 4%;
-  justify-content: center;
-}
-.plot-search input {
-  min-width: 0;
-  width: min(42vw, 240px);
-  border: 1px solid #ccc4b3;
-  border-radius: 5px;
-  padding: 9px;
-  font-size: 16px;
-}
-.plot-search button,
-.plot-result button {
-  background: var(--pine);
-  color: #fff;
-  min-height: 44px;
-  padding: 9px 16px;
-  border-radius: 24px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.plot-search a {
-  padding: 10px;
-}
-.plot-result {
-  font-size: 14px;
-  min-height: 70px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 @media (max-width: 1050px) {
   .lead-panel {
@@ -1231,11 +1098,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   }
   .lead-panel form label span span {
     font-size: 12px;
-  }
-  .plot-search button,
-  .plot-result button {
-    padding-inline: 12px;
-    font-size: 13px;
   }
   .estate-nav .estate-wrap {
     gap: 4px;

@@ -93,7 +93,7 @@ async function checkForm(browser, width, height) {
   console.log("Passed enquiry checks at " + width + "x" + height);
 }
 
-async function checkExplorer(browser, width, height) {
+async function checkLayout(browser, width, height) {
   const page = await browser.newPage({
     viewport: { width, height },
     isMobile: true,
@@ -110,11 +110,11 @@ async function checkExplorer(browser, width, height) {
     if (u.origin !== origin) return route.abort();
     if (r.method() === "POST" && u.pathname === "/api/leads") {
       attempts.push(r.postDataJSON());
-      return route.fulfill({ json: { success: true, lead_id: "mock-map-check" } });
+      return route.fulfill({ json: { success: true, lead_id: "mock-layout-check" } });
     }
     return r.method() === "GET" && !u.pathname.startsWith("/api/") ? route.continue() : route.abort();
   });
-  await page.goto(origin + "/?utm_source=google&utm_campaign=map_test&gclid=test-only");
+  await page.goto(origin + "/?utm_source=google&utm_campaign=layout_test&gclid=test-only");
   await page.locator(".vista img").evaluate((img) => img.decode());
   assert.equal(await page.locator("video").count(), 0);
   assert.equal(
@@ -125,35 +125,21 @@ async function checkExplorer(browser, width, height) {
   );
   await page.locator(".nav-switch").tap();
   await page.locator('#estate-links a[href="#layout"]').tap();
-  await page.locator(".atlas-preview").tap();
-  const finder = page.getByLabel("Plot number");
-  await finder.fill("99");
-  await page.locator(".plot-search button").tap();
-  await page.getByText(/common areas/).waitFor();
-  assert.equal(await page.locator(".plot-result button").count(), 0);
-  for (const number of [1, 391, 184]) {
-    await finder.fill(String(number));
-    await page.locator(".plot-search button").tap();
-    await page.getByText("Plot " + number + " · Availability to confirm").waitFor();
-    await page.waitForFunction(() => {
-      const pin = document.querySelector(".plot-pin").getBoundingClientRect();
-      const pane = document.querySelector(".plan-scroll").getBoundingClientRect();
-      return pin.top >= pane.top && pin.bottom <= pane.bottom && pin.left >= 0 && pin.right <= innerWidth;
-    });
-  }
-  const pin = await page.locator(".plot-pin").boundingBox();
-  // Tap the neighbouring printed plot 185 at the 2050 px zoom level.
-  await page.touchscreen.tap(pin.x + pin.width / 2 + 47, pin.y + pin.height / 2 + 4);
-  await page.getByText("Plot 185 · Availability to confirm").waitFor();
-  await page.locator(".plot-result button").tap();
+  assert.equal(await page.locator(".atlas-preview, .atlas, .plot-search").count(), 0);
+  const plan = page.locator("#layout .layout-sheet img");
+  await plan.scrollIntoViewIfNeeded();
+  await plan.evaluate((img) => img.decode());
+  assert.equal(await plan.evaluate((img) => getComputedStyle(img).transform), "none");
+  assert.equal(await page.locator("#layout a[download]").getAttribute("href"), "/images/master-plan-2d.jpg");
+  await page.locator(".dimensions button").last().tap();
   const form = page.locator("dialog form");
   await form.locator("input[name=name]").fill("QA TEST DO NOT CALL");
   await form.locator("input[name=phone]").fill("9999999999");
   await form.locator("button[type=submit]").tap();
   await page.locator("dialog").getByText("Request received", { exact: true }).first().waitFor();
   assert.equal(attempts.length, 1);
-  assert.match(attempts[0].requirement, /Plot no. 185/);
-  assert.equal(attempts[0].utm_campaign, "map_test");
+  assert.match(attempts[0].requirement, /40x60/);
+  assert.equal(attempts[0].utm_campaign, "layout_test");
   await page.keyboard.press("Escape");
   await page.locator(".photo-grid button").first().tap();
   await page.getByLabel("Next photo").tap();
@@ -165,13 +151,13 @@ async function checkExplorer(browser, width, height) {
   await page.getByLabel("Close film").tap();
   assert.deepEqual(errors, []);
   await page.close();
-  console.log("Passed mobile map, enquiry, gallery and film controls at " + width);
+  console.log("Passed static layout, enquiry, gallery and film controls at " + width);
 }
 
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
   try {
-    await checkExplorer(browser, 390, 844);
+    await checkLayout(browser, 390, 844);
     await checkForm(browser, 320, 640);
     await checkForm(browser, 360, 680);
     await checkForm(browser, 360, 740);
