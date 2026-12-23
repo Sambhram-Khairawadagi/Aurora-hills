@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CONTACT_NUMBERS, EMAIL_ADDRESS } from "@/lib/projectData";
 import { trackPhoneClick } from "@/lib/gtag";
 
@@ -16,8 +17,14 @@ export function Footer({ onOpenBrochure, onOpenQR }: { onOpenBrochure: () => voi
         <div className="footer-info" id="about">
           <div>
             <strong>The Aurora Hills</strong>
-            <p id="developer">By Sai Smruti Developers</p>
-            <p>Marketing by Property Basket &amp; Reachmaxx</p>
+            <p id="developer">Developed by Sai Smruti Developers</p>
+            <div className="footer-partners">
+              <p>Marketed &amp; handled by</p>
+              <div>
+                <Image src="/images/reachmax-logo.png" width={84} height={74} alt="Reachmaxx" />
+                <Image src="/images/property-basket-logo-transparent.png" width={132} height={57} alt="Property Basket" />
+              </div>
+            </div>
           </div>
           <div>
             {numberLink(CONTACT_NUMBERS[0])}
