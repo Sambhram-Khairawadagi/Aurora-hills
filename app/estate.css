@@ -356,23 +356,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   padding: 18px;
   text-align: center;
 }
-.distances {
-  margin-top: 18px;
-}
-.distances div {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-  gap: 10px;
-}
-.distances dd {
-  white-space: nowrap;
-  font-weight: 600;
-}
-#location .estate-photo {
-  aspect-ratio: 1.8;
-}
 .estate #faq details {
   padding: 0;
 }
@@ -647,12 +630,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 }
 .estate .estate-tabs button[aria-pressed="true"] {
   border-bottom-color: var(--gold);
-}
-#location .estate-photo {
-  aspect-ratio: 2.65;
-}
-#location .estate-photo figcaption {
-  display: none;
 }
 .estate a,
 .estate button {
@@ -975,8 +952,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 #gallery {
   background: #ece8df;
 }
-#gallery .photo-grid button,
-#location .estate-photo {
+#gallery .photo-grid button {
   border-radius: 3px;
 }
 .why-hills .eyebrow {

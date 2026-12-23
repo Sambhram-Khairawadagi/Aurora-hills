@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: origin + "/plots-in-dharwad", lastModified: revised },
     ...Object.values(guides).map(({ path }) => ({
       url: origin + path,
-      lastModified: path === guides.sizes.path ? "2026-12-23" : revised,
+      lastModified: path === guides.sizes.path || path === guides.location.path ? "2026-12-23" : revised,
     })),
     { url: origin + "/privacy-policy", lastModified: revised },
     { url: origin + "/terms-and-conditions", lastModified: revised },

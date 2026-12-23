@@ -321,9 +321,17 @@ export const INFRASTRUCTURE_HIGHLIGHTS = [
   }
 ];
 
+// Driving routes to the project pin, checked in Google Maps on 23 December 2026.
+// These are planning estimates. Open the route to check current traffic.
+export const SITE_DRIVES = [
+  { name: "Karnatak University Dharwad", origin: "Karnatak University Dharwad", time: "10 min", distance: "4.3 km" },
+  { name: "Dharwad Railway Station", origin: "Dharwad Railway Station, Karnataka", time: "17 min", distance: "7 km" },
+  { name: "Hubballi Airport", origin: "Hubballi Airport, Karnataka", time: "25 min", distance: "16.9 km" },
+] as const;
+
 export const CONNECTIVITY_CATEGORIES = {
   education: [
-    { name: "Karnatak University Dharwad", time: "5 Mins", distance: "3 km" },
+    SITE_DRIVES[0],
     { name: "SDM Medical & Dental College", time: "10 Mins", distance: "6 km" },
     { name: "Podar International School", time: "8 Mins", distance: "5 km" },
     { name: "KIMS & Engineering Colleges", time: "18 Mins", distance: "14 km" },
@@ -336,9 +344,9 @@ export const CONNECTIVITY_CATEGORIES = {
   ],
   transit: [
     { name: "NH-4 Highway Bypass", time: "1 Min", distance: "Adjacent" },
-    { name: "Dharwad Railway Station", time: "10 Mins", distance: "7 km" },
+    SITE_DRIVES[1],
     { name: "Hubli-Dharwad Twin City Center", time: "15–20 Mins", distance: "12 km" },
-    { name: "Hubli Airport (Flights to BLR/BOM/DEL)", time: "20 Mins", distance: "~20 km" },
+    SITE_DRIVES[2],
   ],
   nature: [
     { name: "Sunset View Point & Hill Deck", time: "2 Mins", distance: "At Site" },

@@ -1,0 +1,109 @@
+.drives {
+  margin-top: 18px;
+}
+.drives a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+  min-height: 48px;
+  border-bottom: 1px solid #d8d8ca;
+}
+.drives a:hover span,
+.drives a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.drives strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.drives svg {
+  color: #846030;
+}
+.drives p,
+.map figcaption {
+  color: #52615a;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.map {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.map a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  color: #102d25;
+  font-size: clamp(11px, 3.05cqw, 16px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.map img {
+  width: 100%;
+  height: auto;
+}
+.map span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.43em 0.7em;
+  background: #fffcf1;
+  box-shadow: 0 2px 8px #1e2c1640;
+  border-radius: 4px;
+}
+.university {
+  top: 28%;
+  left: 42%;
+}
+.station {
+  top: 28%;
+  left: 81%;
+}
+.airport {
+  top: 59%;
+  left: 80%;
+}
+.map .site {
+  top: 37%;
+  left: 21%;
+  font-size: 1.08em;
+  background: #103a30;
+  color: #fff9ec;
+  padding: 0.55em 0.75em;
+  box-shadow: 0 3px 12px #122f2770;
+}
+.site svg {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.15em;
+  height: 2.15em;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 3px 2px #142c2355);
+}
+.map figcaption {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 12px;
+}
+@container (max-width: 335px) {
+  .map span {
+    padding-inline: 0.45em;
+  }
+  .university {
+    left: 40%;
+  }
+  .station {
+    left: 80%;
+  }
+  .map .site {
+    top: 40%;
+  }
+}
