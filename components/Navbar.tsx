@@ -1,27 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { CONTACT_NUMBERS } from "@/lib/projectData";
 import { trackPhoneClick } from "@/lib/gtag";
 
 const links = [
-  ["gallery", "Site photos"],
-  ["buyer-information", "Plot sizes"],
-  ["layout", "Layout"],
+  ["layout", "Plot explorer"],
+  ["gallery", "Gallery"],
   ["amenities", "Amenities"],
   ["location", "Location"],
-  ["faq", "FAQ"],
+  ["faq", "FAQs"],
 ];
 
 export function Navbar({ onOpenEnquiry }: { onOpenEnquiry: (source: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector(".vista");
+    if (!el || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setSolid(!entry.isIntersecting), {
+      rootMargin: "-90px 0px 0px",
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const trigger = useRef<HTMLButtonElement>(null);
   const phone = CONTACT_NUMBERS[0];
   return (
     <header
       className="estate-nav"
+      data-solid={solid || open}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
           setOpen(false);
@@ -74,7 +84,7 @@ export function Navbar({ onOpenEnquiry }: { onOpenEnquiry: (source: string) => v
             onOpenEnquiry("Header prices");
           }}
         >
-          Get plot prices <ArrowUpRight size={17} />
+          Enquire <ArrowUpRight size={17} />
         </button>
       </div>
     </header>

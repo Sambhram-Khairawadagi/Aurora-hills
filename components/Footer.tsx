@@ -13,10 +13,11 @@ export function Footer({ onOpenBrochure, onOpenQR }: { onOpenBrochure: () => voi
   return (
     <footer className="estate-footer">
       <div className="estate-wrap">
-        <div className="footer-info">
+        <div className="footer-info" id="about">
           <div>
             <strong>The Aurora Hills</strong>
-            <p>Sunset Viewpoint, Dharwad, Karnataka</p>
+            <p id="developer">By Sai Smruti Developers</p>
+            <p>Marketing by Property Basket &amp; Reachmaxx</p>
           </div>
           <div>
             {numberLink(CONTACT_NUMBERS[0])}
@@ -29,10 +30,13 @@ export function Footer({ onOpenBrochure, onOpenQR }: { onOpenBrochure: () => voi
           <div>
             <button onClick={onOpenBrochure}>Download brochure</button>
             <button onClick={onOpenQR}>Location QR</button>
-            <a href="/plots-in-dharwad">Dharwad plot guide</a>
-            <a href="/plot-prices-in-dharwad">Plot prices and costs</a>
-            <a href="/plot-sizes-in-dharwad">Compare plot sizes</a>
-            <a href="/aurora-hills-location">Location and directions</a>
+            <details>
+              <summary>Buyer guides</summary>
+              <a href="/plots-in-dharwad">Dharwad plot guide</a>
+              <a href="/plot-prices-in-dharwad">Plot prices and costs</a>
+              <a href="/plot-sizes-in-dharwad">Compare plot sizes</a>
+              <a href="/aurora-hills-location">Location and directions</a>
+            </details>
           </div>
         </div>
         <div className="footer-legal">

@@ -1,46 +1,49 @@
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowDownRight, MapPin, Play } from "lucide-react";
 import { HeroLeadCard } from "./HeroLeadCard";
 
-export function Hero({ onOpenSiteVisit }: { onOpenSiteVisit: () => void }) {
+export function Hero({ onTour }: { onTour: () => void }) {
   return (
-    <section id="hero" className="estate-hero">
-      <div className="hero-scene">
-        <Image
-          src="/images/aurora-hills-real-site-hero.webp"
-          alt="Illustrated view of a landscaped avenue and hillside plots at sunset"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="estate-wrap hero-inner">
-        <div className="hero-copy">
-          <div className="eyebrow">Sai Smruti Developers presents</div>
+    <section id="hero">
+      <div className="vista">
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/images/aurora-avenue-mobile.webp" />
+          <Image
+            src="/images/aurora-avenue-dusk.webp"
+            alt="Sunset illustration based on the main avenue at Aurora Hills"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            className="object-cover"
+          />
+        </picture>
+        <div className="estate-wrap vista-content">
+          <a href="#location" className="vista-location">
+            <MapPin size={16} /> Sunset Viewpoint, Dharwad
+          </a>
           <h1>
-            The Aurora Hills<span>Premium villa plots in Dharwad</span>
+            <span className="sr-only">The Aurora Hills · Villa plots in Dharwad. </span>A hillside to{" "}
+            <em>call home.</em>
           </h1>
-          <p className="flex gap-2 items-center">
-            <MapPin size={18} /> Sunset Viewpoint, Dharwad
+          <p>
+            Villa plots from <strong>₹42 lakh</strong> <span>Land only</span>
           </p>
-          <p className="hero-price">
-            From <strong>₹42 lakh</strong>
-          </p>
-          <p className="hero-note">Land only. Construction costs extra.</p>
-          <div className="hero-links">
-            <button onClick={onOpenSiteVisit}>
-              Book a private site visit <ArrowRight size={17} />
-            </button>
-            <a href="#gallery">
-              <Image src="/images/gallery/oct-panoramic-terraced-layout-vista.webp" width={40} height={28}
-                className="h-7 w-10 rounded-md object-cover ring-1 ring-white/50" alt="" /> Site photos
+          <div className="vista-links">
+            <a href="#layout">
+              Explore plots <ArrowDownRight size={19} />
             </a>
+            <button onClick={onTour}>
+              <span>
+                <Play size={13} fill="currentColor" />
+              </span>{" "}
+              Watch film
+            </button>
           </div>
         </div>
-        <HeroLeadCard sourceTag="Hero Instant Card" />
+        <small>Artist’s impression</small>
       </div>
-      <small className="hero-caption">Artist’s impression</small>
+      <HeroLeadCard sourceTag="Hero Instant Card" />
     </section>
   );
 }

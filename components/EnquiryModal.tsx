@@ -2,7 +2,7 @@
 
 import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
-import { X, CheckCircle2, Sparkles, MessageCircle } from "lucide-react";
+import { X, CheckCircle2, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 
 import { getStoredUtm } from "@/lib/utm";
@@ -101,12 +101,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         </button>
 
         <div className="flex items-center gap-3 mb-5 pr-10">
-          <div className="p-3 rounded-2xl neu-inset text-emerald-700">
-            <Sparkles className="w-6 h-6" />
-          </div>
           <div>
             <h3 className="text-xl font-semibold font-sans text-forest-950">
-              {submitted ? "Request received" : "Plot prices & availability"}
+              {submitted ? "Request received" : "Request a quote"}
             </h3>
             <span className="text-xs sm:text-sm text-charcoal-700 font-medium">
               The Aurora Hills • Dharwad
@@ -116,7 +113,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
         {!submitted && (
           <p className="text-sm text-gray-600 mb-5">
-            {defaultRequirement || "Dharwad · 30×40, 30×50 & 40×60 ft"} · Land from ₹42 lakh
+            {defaultRequirement || "30×40, 30×50 & 40×60 ft"} · Land from ₹42 lakh
           </p>
         )}
 

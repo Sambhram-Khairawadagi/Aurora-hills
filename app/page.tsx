@@ -5,19 +5,27 @@ import dynamic from "next/dynamic";
 
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { TrustBadges } from "@/components/TrustBadges";
 
-import { DevelopmentVideo } from "@/components/DevelopmentVideo";
+import { Modal } from "@/components/Modal";
+
 import { Amenities } from "@/components/Amenities";
 import { SanctionedLayout } from "@/components/SanctionedLayout";
-import { Partners } from "@/components/Partners";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { getStoredUtm } from "@/lib/utm";
 import "./estate.css";
-import { BuyerInformation } from "@/components/BuyerInformation";
 
-// Dynamically load heavy below-the-fold components
+const DevelopmentVideo = dynamic(
+  () => import("@/components/DevelopmentVideo").then((m) => m.DevelopmentVideo),
+  {
+    ssr: false,
+    loading: () => (
+      <p className="bg-white p-6" role="status">
+        Loading film…
+      </p>
+    ),
+  },
+);
 
 const Gallery = dynamic(() => import("@/components/Gallery").then((mod) => mod.Gallery), { ssr: true });
 
@@ -50,7 +58,7 @@ const QRCodeModal = dynamic(() => import("@/components/QRCodeModal").then((mod) 
 });
 
 export default function HomePage() {
-  // Modal states
+  const [tour, setTour] = useState(false);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [enquirySource, setEnquirySource] = useState("Direct CTA");
   const [enquiryRequirement, setEnquiryRequirement] = useState("");
@@ -60,9 +68,14 @@ export default function HomePage() {
   const [isQROpen, setIsQROpen] = useState(false);
   useEffect(() => {
     getStoredUtm();
+    if (window.location.hash === "#development") setTour(true);
     if (window.location.hash === "#site-visit") {
       setIsSiteVisitOpen(true);
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search,
+      );
     }
     if (process.env.NODE_ENV !== "production") return;
     fetch("/api/analytics", {
@@ -97,28 +110,17 @@ export default function HomePage() {
     <div className="estate font-sans">
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
       <main>
-        <Hero onOpenSiteVisit={handleOpenSiteVisit} />
-        <TrustBadges />
-        <Gallery />
-        <BuyerInformation onOpenEnquiry={handleOpenEnquiry} />
+        <Hero onTour={() => setTour(true)} />
         <SanctionedLayout onOpenEnquiry={handleOpenEnquiry} onOpenBrochure={handleOpenBrochure} />
-        <DevelopmentVideo onOpenSiteVisit={handleOpenSiteVisit} />
+        <Gallery onTour={() => setTour(true)} />
         <Amenities />
-        <LocationConnectivity onOpenQR={handleOpenQR} />
-        <Partners />
+        <LocationConnectivity onVisit={handleOpenSiteVisit} />
         <DirectAnswerHub />
-        <section id="about" className="estate-band why-hills text-center">
-          <div className="estate-wrap">
-            <h2>Walk the plots at Sunset Viewpoint</h2>
-            <p>Choose a time with our team. Pickup is complimentary in Dharwad and Hubli.</p>
-            <div className="estate-links justify-center">
-              <button className="estate-btn" onClick={handleOpenSiteVisit}>
-                Book a private site visit
-              </button>
-              <button onClick={() => handleOpenEnquiry("Final Price Sheet CTA")}>Get plot prices</button>
-            </div>
-          </div>
-        </section>
+        {tour && (
+          <Modal open onClose={() => setTour(false)}>
+            <DevelopmentVideo onClose={() => setTour(false)} />
+          </Modal>
+        )}
       </main>
       <Footer onOpenBrochure={handleOpenBrochure} onOpenQR={handleOpenQR} />
       <FloatingActions onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />

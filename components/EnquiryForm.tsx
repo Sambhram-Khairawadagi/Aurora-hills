@@ -34,7 +34,10 @@ export function EnquiryForm({ placement, name, phone, setName, setPhone, loading
       }
     }
     window.addEventListener("pagehide", exit);
-    return () => { window.removeEventListener("pagehide", exit); exit(); };
+    return () => {
+      window.removeEventListener("pagehide", exit);
+      exit();
+    };
   }, [placement]);
 
   async function submit(event: React.FormEvent) {
@@ -54,22 +57,54 @@ export function EnquiryForm({ placement, name, phone, setName, setPhone, loading
 
   return (
     <form onSubmit={submit} onChange={start} className="space-y-4 pt-3 text-forest-950">
-      <label className="block text-sm font-semibold">Name
-        <input required name="name" autoComplete="name" placeholder="Your name"
+      <label className="block text-sm font-semibold">
+        Name
+        <input
+          required
+          name="name"
+          autoComplete="name"
+          placeholder="Your name"
           className="mt-1 block w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base font-normal focus:border-emerald-700"
-          value={name} onChange={e => setName(e.target.value)} />
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
       </label>
-      <label className="block text-sm font-semibold">Mobile number
+      <label className="block text-sm font-semibold">
+        Mobile number
         <span className="mt-1 flex items-center rounded-xl border border-gray-300 bg-white px-4 focus-within:border-emerald-700">
-          <span aria-hidden="true" className="mr-3 text-base text-gray-600">+91</span>
-          <input required type="tel" name="phone" inputMode="tel" autoComplete="tel-national"
-            placeholder="10-digit mobile number" className="min-w-0 flex-1 bg-transparent py-3 text-base font-normal outline-none"
-            value={phone} onChange={e => setPhone(mobileDigits(e.target.value))} />
+          <span aria-hidden="true" className="mr-3 text-base text-gray-600">
+            +91
+          </span>
+          <input
+            required
+            type="tel"
+            name="phone"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder={placement === "hero" ? "10 digits" : "10-digit mobile number"}
+            className="min-w-0 flex-1 bg-transparent py-3 text-base font-normal outline-none"
+            value={phone}
+            onChange={(e) => setPhone(mobileDigits(e.target.value))}
+          />
         </span>
       </label>
-      {(warning || error) && <p role="alert" className="text-sm text-rose-800">{warning || error}</p>}
-      <button type="submit" disabled={loading} className="w-full rounded-xl bg-emerald-800 p-3.5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-70">
-        {loading ? "Sending…" : placement === "visit" ? "Request a Site Visit" : "Get Prices & Availability"}
+      {(warning || error) && (
+        <p role="alert" className="text-sm text-rose-800">
+          {warning || error}
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full rounded-xl bg-emerald-800 p-3.5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-70"
+      >
+        {loading
+          ? "Sending…"
+          : placement === "visit"
+            ? "Request a Site Visit"
+            : placement === "hero"
+              ? "Get plot prices"
+              : "Get Prices & Availability"}
       </button>
     </form>
   );

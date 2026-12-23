@@ -11,28 +11,24 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   --pine: #102d25;
   --gold: #b89a62;
   --paper: #faf8f3;
-  --stone: #efeae0;
   --line: #d8d8ca;
   color: var(--pine);
   background: var(--paper);
   font-size: 16px;
 }
 .estate-wrap {
-  width: min(1180px, 90%);
+  width: min(1380px, 88%);
   margin-inline: auto;
 }
-.estate h1,
 .estate h2,
-.estate-footer strong,
-.estate .lead-panel h2,
-.plot-grid strong {
-  font-family: var(--font-serif), Georgia, serif;
+.estate-footer strong {
+  font-family: var(--font-vintage), Georgia, serif;
   font-weight: 500;
   letter-spacing: -0.032em;
   line-height: 1.12;
 }
 .estate h2 {
-  font-size: clamp(32px, 3.3vw, 48px);
+  font-size: clamp(40px, 4.6vw, 74px);
   text-wrap: balance;
 }
 .estate h2 + p {
@@ -47,16 +43,14 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   margin-top: 16px;
 }
 .estate-band {
-  padding-block: clamp(48px, 5.3vw, 84px);
+  padding-block: clamp(60px, 6vw, 106px);
 }
 .estate section[id],
 .estate #faq,
 .estate #contact {
   scroll-margin-top: 80px;
 }
-.estate .eyebrow,
-.project-facts dt,
-.partner-marks p {
+.estate .eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -76,7 +70,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 }
 .estate .estate-btn,
 .estate .secondary-button,
-.lead-panel form button,
 .aurora-dialog form button[type="submit"] {
   display: inline-flex;
   align-items: center;
@@ -98,26 +91,21 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 }
 .estate .estate-btn:hover,
 .estate .secondary-button:hover,
-.lead-panel form button:hover,
 .aurora-dialog form button:hover {
   background: #255344;
 }
 .estate-nav {
   position: fixed;
   inset: 0 0 auto;
-  background: var(--paper);
+  background: transparent;
   z-index: 40;
   border-bottom: 1px solid #102d2515;
 }
 .estate-nav .estate-wrap,
 .estate-nav nav,
 .nav-phone,
-.hero-links,
-.hero-links > *,
 .estate-links,
 .estate-links > *,
-.plot-link,
-.plan-view span,
 .viewer-tools {
   display: flex;
   align-items: center;
@@ -131,8 +119,8 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-weight: 500;
 }
 .brand-mark {
-  height: 58px;
-  width: 120px;
+  height: 68px;
+  width: 136px;
   object-fit: contain;
 }
 .estate-nav nav {
@@ -170,66 +158,9 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   border-radius: 30px;
   box-shadow: 0 3px 20px #102d2525;
 }
-.estate #hero {
-  position: relative;
-  padding-top: 80px;
-  background: var(--pine);
-  color: white;
-}
-.hero-scene,
-.hero-scene:after {
-  position: absolute;
-  inset: 0;
-}
-.hero-scene:after {
-  content: "";
-  background:
-    linear-gradient(90deg, rgba(8, 30, 24, 0.88), rgba(9, 31, 24, 0.54) 39%, rgba(15, 29, 24, 0.04) 71%),
-    linear-gradient(0deg, #102d2544, transparent 55%);
-}
-.hero-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(350px, 36%);
-  align-items: center;
-  gap: 5%;
-  padding-block: 68px;
-  min-height: clamp(550px, 72vh, 740px);
-}
-.hero-copy .eyebrow,
 .why-hills .eyebrow {
   color: #efd39b;
 }
-.estate h1 {
-  font-size: clamp(50px, 5.6vw, 76px);
-  margin: 18px 0;
-  color: var(--paper);
-}
-.estate h1 span {
-  display: block;
-  margin-top: 14px;
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(22px, 2vw, 29px);
-  font-weight: 400;
-  letter-spacing: -0.024em;
-  line-height: 1.25;
-}
-.estate .hero-price {
-  margin-top: 30px;
-  line-height: 1.3;
-}
-.hero-price strong {
-  font-size: 36px;
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 500;
-  color: #f9dea6;
-  padding-left: 5px;
-}
-.estate .hero-note {
-  font-size: 14px;
-  margin-top: 6px;
-}
-.hero-links,
 .estate-links {
   gap: 24px;
   flex-wrap: wrap;
@@ -237,16 +168,13 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-size: 15px;
   font-weight: 600;
 }
-.hero-links > *,
 .estate-links > * {
   min-height: 44px;
   border-bottom: 1px solid var(--gold);
 }
-.hero-links > *:hover,
 .estate-links > *:hover {
   border-bottom-color: currentColor;
 }
-.hero-caption,
 .estate-photo figcaption {
   position: absolute;
   right: 14px;
@@ -257,31 +185,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-size: 12px;
   border-radius: 3px;
 }
-.lead-panel {
-  padding: 32px;
-  background: var(--paper);
-  border-radius: 12px;
-  color: var(--pine);
-  box-shadow: 0 16px 48px #12291d22;
-}
-.estate .lead-panel h2 {
-  font-family: var(--font-sans), sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-.estate .lead-panel h2 + p {
-  font-size: 15px;
-  font-weight: 400;
-  margin: 8px 0;
-}
-.lead-panel .fine {
-  font-size: 13px;
-  justify-content: center;
-}
-.lead-panel form label > input,
-.lead-panel form label > span,
 .aurora-dialog form label > input,
 .aurora-dialog form label > span.flex,
 .aurora-dialog .neu-input {
@@ -290,11 +193,9 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   border-radius: 6px;
   box-shadow: none;
 }
-.lead-panel input::placeholder,
 .aurora-dialog input::placeholder {
   color: #65746d;
 }
-.lead-panel form label > span:focus-within,
 .aurora-dialog form label > span:focus-within {
   outline: 2px solid #806432;
 }
@@ -311,29 +212,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   background: #efeae0;
   box-shadow: none;
   color: #102d25;
-}
-.project-facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding-block: 32px;
-  border-bottom: 1px solid var(--line);
-}
-.project-facts div {
-  padding-inline: 8%;
-  border-left: 1px solid var(--line);
-}
-.project-facts div:first-child {
-  border: 0;
-  padding-left: 0;
-}
-.project-facts dt,
-.partner-marks p {
-  margin-bottom: 8px;
-  font-size: 11px;
-}
-.project-facts dd {
-  font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: 500;
 }
 .gallery-heading {
   display: flex;
@@ -372,8 +250,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   gap: 12px;
 }
 .photo-grid button,
-.estate-photo,
-.plan-view {
+.estate-photo {
   position: relative;
   overflow: hidden;
   border-radius: 8px;
@@ -444,61 +321,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 .why-hills summary svg {
   color: #ebcf99;
 }
-.plot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 28px;
-}
-.plot-grid button {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 18px;
-  align-items: center;
-  padding: 24px;
-  text-align: left;
-  border: 1px solid #d9d7c9;
-  background: #fff;
-  border-radius: 8px;
-}
-.plot-grid button:hover {
-  border-color: var(--gold);
-  background: #fcf8ed;
-}
-.plot-grid strong {
-  display: block;
-  margin: 0 0 5px;
-  font-size: 26px;
-}
-.plot-link {
-  grid-column: span 2;
-  justify-content: space-between;
-  padding-top: 15px;
-  margin-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  font-weight: 600;
-}
-.stone {
-  background: var(--stone);
-}
-#layout .estate-tabs {
-  margin-top: 20px;
-}
-.plan-view {
-  background: white;
-  height: 420px;
-}
-.plan-view span {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  padding: 10px;
-  background: var(--pine);
-  color: white;
-  border-radius: 5px;
-  font-size: 14px;
-}
 .aurora-dialog:has(.viewer-tools) {
   width: 100vw;
   max-width: none;
@@ -557,28 +379,8 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 #location .estate-photo {
   aspect-ratio: 1.8;
 }
-.partner-marks {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.partner-marks p {
-  width: 100%;
-  justify-content: center;
-  margin: 0;
-}
-.partner-marks img {
-  max-height: 74px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
 .estate #faq details {
   padding: 0;
-}
-#about h2 + p {
-  margin-inline: auto;
 }
 .why-hills .estate-btn,
 .why-hills .estate-btn:hover {
@@ -632,13 +434,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   .estate-wrap {
     width: 92%;
   }
-  .hero-inner {
-    gap: 3%;
-  }
-  .plot-grid button {
-    padding: 14px;
-    column-gap: 8px;
-  }
 }
 @media (max-width: 930px) {
   .estate-nav .estate-wrap {
@@ -673,70 +468,20 @@ html:has(.estate)::-webkit-scrollbar-thumb {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
-  .estate #hero {
-    padding-top: 68px;
-  }
-  .hero-inner {
-    grid-template-columns: 1fr 330px;
-    padding-block: 42px;
-    min-height: 0;
-  }
-  .hero-links {
-    gap: 10px;
-  }
-  .lead-panel {
-    padding: 20px;
-  }
-  .plot-grid strong {
-    font-size: 20px;
-  }
   .estate-pair {
     gap: 5%;
   }
-  .project-facts div {
-    padding-inline: 5%;
-  }
   .brand-mark {
-    width: 100px;
-    height: 52px;
-  }
-  .estate h1 {
-    font-size: 46px;
+    width: 110px;
+    height: 60px;
   }
 }
 @media (max-width: 760px) {
-  .estate #hero {
-    background: var(--pine);
-  }
-  .hero-inner,
-  .estate-pair,
-  .plot-grid {
+  .estate-pair {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
-  }
-  .hero-inner {
-    padding: 0;
-    gap: 0;
-  }
-  .hero-scene {
-    inset: 68px 0 auto;
-    height: 340px;
-  }
-  .hero-scene img {
-    object-position: 40% center;
-  }
-  .hero-scene:after {
-    background: linear-gradient(0deg, rgba(7, 29, 23, 0.97), rgba(7, 29, 23, 0.65) 72%, #102d2505 100%);
-  }
-  .hero-copy {
-    min-height: 312px;
-    padding: 40px 4px 16px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
   }
   .panel-links {
     display: flex;
@@ -755,88 +500,10 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   .estate-actions[data-past-hero="false"] {
     display: none;
   }
-  .hero-caption {
-    top: 76px;
-    right: 8px;
-    bottom: auto;
-    font-size: 11px;
-  }
   .estate .eyebrow {
     font-size: 11px;
     margin-bottom: 10px;
     letter-spacing: 0.12em;
-  }
-  .estate h1 {
-    font-size: clamp(36px, 10.6vw, 46px);
-    margin: 0 0 10px;
-  }
-  .estate h1 span {
-    font-size: clamp(18px, 5vw, 22px);
-    margin-top: 8px;
-  }
-  .hero-copy p {
-    font-size: 14px;
-  }
-  .estate .hero-price {
-    margin-top: 12px;
-  }
-  .hero-price strong {
-    font-size: 28px;
-  }
-  .estate .hero-note {
-    font-size: 13px;
-    margin-top: 3px;
-  }
-  .hero-links {
-    margin-top: 12px;
-    font-size: 14px;
-    gap: 16px;
-  }
-  .hero-links > * {
-    gap: 6px;
-  }
-  .lead-panel {
-    background: white;
-    border: 1px solid var(--line);
-    padding: 16px;
-    border-radius: 20px;
-    box-shadow: 0 10px 28px #102d251a;
-  }
-  .estate .lead-panel h2 {
-    font-size: clamp(18px, 5.4vw, 22px);
-  }
-  .estate .lead-panel h2 + p {
-    font-size: 14px;
-    margin-bottom: 0;
-  }
-  .lead-panel form {
-    padding-top: 10px;
-  }
-  .lead-panel form > * + * {
-    margin-top: 12px;
-  }
-  .lead-panel .fine {
-    font-size: 12px;
-    margin-top: 10px;
-  }
-  .project-facts {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 22px;
-    padding-block: 26px;
-  }
-  .project-facts div:nth-child(odd) {
-    padding-left: 0;
-    border: 0;
-  }
-  .project-facts div:nth-child(even) {
-    padding-right: 0;
-  }
-  .project-facts dt {
-    font-size: 10px;
-    margin-bottom: 5px;
-  }
-  .project-facts dd {
-    font-size: 14px;
   }
   .estate-band,
   .estate #development,
@@ -844,7 +511,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
     padding-block: 40px;
   }
   .estate h2 {
-    font-size: 32px;
+    font-size: 38px;
   }
   .estate h2 + p {
     font-size: 16px;
@@ -880,30 +547,6 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   }
   .estate-photo {
     aspect-ratio: 1.85;
-  }
-  .plot-grid {
-    margin-top: 18px;
-    gap: 10px;
-  }
-  .plot-grid button {
-    grid-template-columns: 46px 1fr auto;
-    font-size: 14px;
-    padding: 12px 10px;
-  }
-  .plot-grid button > svg {
-    width: 46px;
-    height: 64px;
-  }
-  .plot-link {
-    grid-column: auto;
-    padding: 0;
-    margin: 0;
-    font-size: 13px;
-    gap: 4px;
-    border: 0;
-  }
-  .plan-view {
-    height: 310px;
   }
   .viewer-tools {
     padding-inline: 8px;
@@ -952,34 +595,10 @@ html:has(.estate)::-webkit-scrollbar-thumb {
     scroll-margin-block: 110px;
   }
 }
-@media (max-width: 760px) and (max-height: 719px) {
-  .hero-copy {
-    min-height: 0;
-    padding-block: 36px 12px;
-  }
-  .hero-scene {
-    height: 282px;
-  }
-  .hero-copy .eyebrow {
-    display: none;
-  }
-  .estate .hero-price,
-  .hero-links {
-    margin-top: 6px;
-  }
-  .estate .lead-panel h2 + p {
-    display: none;
-  }
-}
 @media (max-width: 370px) {
   .estate-nav .estate-wrap {
     gap: 5px;
   }
-  .hero-links {
-    font-size: 13px;
-    gap: 10px;
-  }
-  .hero-links button svg,
   .estate-nav .estate-btn svg {
     display: none;
   }
@@ -989,10 +608,647 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   .estate-tabs {
     column-gap: 10px;
   }
-  .plot-grid strong {
-    font-size: 18px;
-  }
   .estate .eyebrow {
     font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes avenue-in {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .vista picture img {
+    animation: avenue-in 2.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .estate .vista picture img {
+    object-position: 60% center;
+  }
+}
+.estate-nav .nav-switch {
+  flex-shrink: 0;
+}
+.estate .estate-tabs button {
+  touch-action: manipulation;
+}
+.estate #gallery .estate-tabs {
+  gap: clamp(10px, 2.6vw, 24px);
+}
+@media (max-width: 370px) {
+  .estate #gallery .estate-tabs {
+    gap: 10px;
+  }
+}
+/* The approach to Sunset Viewpoint */
+.estate #hero {
+  padding: 0;
+}
+.lead-panel input::placeholder {
+  color: #566159;
+}
+.estate .estate-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+}
+#location .estate-photo {
+  aspect-ratio: 2.65;
+}
+#location .estate-photo figcaption {
+  display: none;
+}
+.estate a,
+.estate button,
+.atlas button {
+  touch-action: manipulation;
+}
+.aurora-dialog:has(.atlas) .viewer-tools {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+@media (max-height: 600px) and (max-width: 760px) {
+  .estate .vista {
+    padding-top: 74px;
+    padding-bottom: 26px;
+  }
+}
+.estate-nav {
+  color: white;
+  transition:
+    background 0.25s,
+    color 0.25s;
+  border-bottom: 1px solid #ffffff40;
+}
+.estate-nav[data-solid="true"] {
+  background: var(--paper);
+  color: var(--pine);
+  border-color: var(--line);
+}
+.estate-nav[data-solid="false"] .brand-mark {
+  filter: brightness(0) invert(1);
+}
+.estate-nav[data-solid="false"] .estate-btn {
+  background: transparent;
+  border: 1px solid #ffffffa1;
+  color: white;
+}
+.estate .estate-btn,
+.aurora-dialog form button[type="submit"] {
+  border-radius: 40px;
+}
+.estate-nav[data-solid="false"] .estate-btn:hover {
+  background: var(--paper);
+  color: var(--pine);
+}
+.estate .vista {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(490px, calc(100svh - 136px), 940px);
+  padding-top: 70px;
+  color: white;
+  background: #2b342c;
+  overflow: hidden;
+}
+.vista picture,
+.vista::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.vista::after {
+  content: "";
+  background:
+    linear-gradient(180deg, #0f1f29a1, transparent 32%, transparent 75%, #120e0844),
+    linear-gradient(90deg, #0c1918b3, #19241f69 36%, transparent 69%);
+}
+.vista-location,
+.vista-links,
+.vista-links > *,
+.vista-links button span,
+.brochure-link,
+.atlas-preview span,
+.plot-search,
+.plot-result,
+.plot-result button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vista-location {
+  width: fit-content;
+  font-size: 12px;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 1px 6px #0006;
+}
+.estate .vista h1 {
+  color: #fffdf6;
+  font:
+    500 clamp(82px, min(8.7vw, 14svh), 154px) / 0.89 var(--font-vintage),
+    Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  margin: 0.28em 0 0.29em;
+}
+.vista em {
+  display: block;
+  font-weight: 400;
+  color: #ffe3b7;
+}
+.vista-content p {
+  font-size: clamp(17px, 1.4vw, 24px);
+  text-shadow: 0 1px 5px #1118;
+}
+.vista-content p span {
+  font-size: 14px;
+  padding-left: 14px;
+  margin-left: 10px;
+  border-left: 1px solid #ffffff85;
+}
+.vista-links {
+  margin-top: 30px;
+  gap: 30px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.vista-links a {
+  border-radius: 40px;
+  padding: 16px 26px;
+  background: #fffaf0;
+  color: var(--pine);
+  transition: background 0.2s;
+}
+.vista-links a:hover {
+  background: #ffe3b7;
+}
+.vista-links button span {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  justify-content: center;
+}
+.vista-links button:hover span {
+  background: #ffffff35;
+}
+.vista small {
+  position: absolute;
+  bottom: 18px;
+  right: 4%;
+  font-size: 11px;
+  text-shadow: 0 1px 4px #000;
+}
+.lead-panel {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px max(6%, calc(50% - 690px));
+  border-bottom: 1px solid var(--line);
+  background: #f1ebdf;
+}
+.estate .lead-panel h2 {
+  font-size: clamp(30px, 2.6vw, 46px);
+  line-height: 1.05;
+}
+.estate .lead-panel h2 + p {
+  font: 400 14px/1.5 var(--font-sans);
+  margin: 6px 0 0;
+}
+.lead-panel > div:only-child {
+  grid-column: 1/-1;
+}
+.lead-panel form {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr auto;
+  align-items: end;
+  gap: 18px;
+  padding: 0;
+  min-width: 0;
+}
+.lead-panel form > * {
+  margin: 0 !important;
+  min-width: 0;
+}
+.lead-panel form [role="alert"] {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.lead-panel form label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.lead-panel form label > input,
+.lead-panel form label > span {
+  margin-top: 5px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #8e9285;
+  padding: 0;
+  height: 42px;
+  color: var(--pine);
+}
+.lead-panel form label input {
+  font-weight: 400;
+  padding: 0;
+  height: 42px;
+}
+.lead-panel form button {
+  height: 52px;
+  border-radius: 40px;
+  padding: 0 26px;
+  background: var(--pine);
+}
+.lead-panel form button:after {
+  content: "↗";
+  margin-left: 12px;
+  font-size: 18px;
+}
+.estate-actions[data-past-hero="false"] {
+  display: none;
+}
+.plot-spread {
+  display: grid;
+  grid-template-columns: 40% 52%;
+  gap: 8%;
+  align-items: center;
+}
+#buyer-information {
+  scroll-margin-top: 92px;
+}
+.dimensions {
+  margin: 28px 0 16px;
+  border-top: 1px solid var(--line);
+}
+.dimensions button {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.dimensions button span:first-child {
+  font: 500 clamp(26px, 2.5vw, 38px) / 1 var(--font-vintage);
+  font-variant-numeric: lining-nums;
+}
+.dimensions button small {
+  font-size: 18px;
+}
+.dimensions button svg {
+  transition: transform 0.2s;
+}
+.dimensions button:hover svg {
+  transform: translate(2px, -3px);
+}
+.brochure-link {
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.atlas-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 1.2;
+  background:
+    repeating-radial-gradient(
+      ellipse 80% 115% at 95% 116%,
+      transparent 0 14px,
+      #68847424 15px,
+      transparent 16px
+    ),
+    #e4e8de;
+}
+.atlas-preview img {
+  position: absolute;
+  width: 110%;
+  max-width: none;
+  top: -33%;
+  left: -11%;
+  mix-blend-mode: multiply;
+  clip-path: polygon(
+    32% 13%,
+    42% 13%,
+    42% 6%,
+    98% 9%,
+    89% 97%,
+    68% 94%,
+    67% 76%,
+    51% 72%,
+    51% 83%,
+    43% 83%,
+    43% 70%,
+    10% 63%,
+    17% 36%,
+    25% 36%,
+    25% 26%,
+    32% 26%
+  );
+  transform: perspective(900px) rotateX(36deg) rotateZ(-20deg) scale(1.12);
+  transform-origin: 50% 45%;
+  transition: transform 0.6s;
+}
+@media (hover: hover) {
+  .atlas-preview:hover img {
+    transform: perspective(900px) rotateX(22deg) rotateZ(-10deg) scale(1.1);
+  }
+}
+.atlas-preview span {
+  position: absolute;
+  bottom: 8%;
+  background: var(--pine);
+  color: white;
+  border-radius: 40px;
+  padding: 15px 22px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 20px #14281d33;
+}
+#gallery {
+  background: #ece8df;
+}
+#gallery .photo-grid button,
+#location .estate-photo {
+  border-radius: 3px;
+}
+.why-hills .eyebrow {
+  color: #ebcf99;
+}
+#aeo-direct-answer {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+#faq h2 {
+  font-weight: 500;
+}
+.aurora-dialog:has(.film) {
+  width: min(94vw, 1000px);
+  background: #112c25;
+  color: white;
+}
+.film video {
+  width: 100%;
+  max-height: 64dvh;
+  aspect-ratio: 16/9;
+  background: black;
+}
+.film .estate-tabs {
+  padding: 6px 16px;
+  gap: 8px 18px;
+  justify-content: center;
+}
+.film button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.film button[aria-pressed="true"] {
+  color: #f4d9a4;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.aurora-dialog:has(.atlas) {
+  --pine: #102d25;
+  height: 100dvh;
+  margin: auto;
+  padding: 0;
+}
+.atlas .plan-scroll {
+  display: flex;
+  container-type: size;
+  overscroll-behavior: contain;
+  min-height: 0;
+  background: #ebe9e2;
+}
+.atlas-map {
+  flex-shrink: 0;
+  position: relative;
+  margin: auto;
+  max-width: none;
+}
+.atlas-map img {
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  user-select: none;
+}
+.plot-pin {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid #972e1a;
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 0 4px #fffb;
+  pointer-events: none;
+}
+.plot-result,
+.plot-search {
+  background: #f9f6ef;
+  color: var(--pine);
+  padding: 12px 4%;
+  justify-content: center;
+}
+.plot-search input {
+  min-width: 0;
+  width: min(42vw, 240px);
+  border: 1px solid #ccc4b3;
+  border-radius: 5px;
+  padding: 9px;
+  font-size: 16px;
+}
+.plot-search button,
+.plot-result button {
+  background: var(--pine);
+  color: #fff;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.plot-search a {
+  padding: 10px;
+}
+.plot-result {
+  font-size: 14px;
+  min-height: 70px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+@media (max-width: 1050px) {
+  .lead-panel {
+    padding-inline: 4%;
+    gap: 14px;
+  }
+  .lead-panel form {
+    gap: 12px;
+  }
+  .lead-panel form button {
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+  .estate .vista h1 {
+    font-size: clamp(66px, 9vw, 92px);
+  }
+}
+@media (max-width: 760px) {
+  .estate .vista {
+    min-height: clamp(337px, calc(100svh - 278px), 655px);
+    padding-top: 56px;
+  }
+  .vista img {
+    object-position: 43% 52%;
+  }
+  .vista::after {
+    background:
+      linear-gradient(180deg, #101d25af, transparent 38%, #101611b8 100%),
+      linear-gradient(90deg, #142423a3, transparent 85%);
+  }
+  .vista-content {
+    padding-inline: 2%;
+  }
+  .vista-location {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+  }
+  .estate .vista h1 {
+    text-shadow: 0 2px 12px #131a195c;
+    font-size: clamp(51px, 15.1vw, 84px);
+    line-height: 0.94;
+    margin: 0.25em 0 0.32em;
+  }
+  .vista-content p span {
+    font-size: 12px;
+  }
+  .vista-links {
+    gap: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+  }
+  .vista-links a {
+    padding: 13px 17px;
+    gap: 6px;
+  }
+  .vista-links button {
+    gap: 7px;
+  }
+  .vista small {
+    bottom: 8px;
+    font-size: 10px;
+  }
+  .lead-panel {
+    padding: 19px 6% 10px;
+    display: block;
+  }
+  .estate .lead-panel h2 {
+    font-size: 30px;
+  }
+  .estate .lead-panel h2 + p {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .lead-panel form {
+    grid-template-columns: 1fr 1.38fr;
+    gap: 14px;
+    padding-top: 14px;
+  }
+  .lead-panel form button,
+  .lead-panel form [role="alert"] {
+    grid-column: 1/-1;
+  }
+  .lead-panel form label > input,
+  .lead-panel form label > span {
+    margin-top: 0;
+  }
+  .lead-panel form input::placeholder {
+    font-size: 13px;
+  }
+  .lead-panel form label span span {
+    font-size: 14px;
+    margin-right: 6px;
+  }
+  .lead-panel .panel-links {
+    font-size: 13px;
+    gap: 30px;
+    margin-top: 4px;
+  }
+  .lead-panel .panel-links a {
+    font-size: 13px;
+  }
+  .plot-spread {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .dimensions {
+    margin: 18px 0 8px;
+  }
+  .dimensions button {
+    padding-block: 15px;
+  }
+  .estate .estate-tabs {
+    gap: 12px;
+  }
+  .estate .estate-tabs button {
+    font-size: 13px;
+  }
+  .estate .gallery-heading {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .estate .estate-btn {
+    font-size: 14px;
+  }
+  .estate-actions .estate-btn {
+    padding-inline: 13px;
+  }
+  .estate .estate-pair {
+    gap: 20px;
+  }
+  .estate h2 + p {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .vista-links {
+    gap: 12px;
+  }
+  .vista-links a {
+    padding: 13px 12px;
+  }
+  .lead-panel form {
+    grid-template-columns: 1fr 1.48fr;
+  }
+  .lead-panel form label span span {
+    font-size: 12px;
+  }
+  .plot-search button,
+  .plot-result button {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .estate-nav .estate-wrap {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.estate) {
+    scroll-behavior: auto;
+  }
+  .estate *,
+  .estate *::before,
+  .estate *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

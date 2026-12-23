@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
-import { Play } from "lucide-react";
+
+import { X } from "lucide-react";
 const tours = [
   {
     title: "Project overview",
@@ -21,72 +21,33 @@ const tours = [
     poster: "/images/posters/drone-4-poster.jpg",
   },
 ];
-export function DevelopmentVideo({ onOpenSiteVisit }: { onOpenSiteVisit: () => void }) {
+export function DevelopmentVideo({ onClose }: { onClose: () => void }) {
   const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const tour = tours[selected];
   return (
-    <section id="development" className="py-12 lg:py-20 bg-white px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center">A tour of the township</h2>
-        <p className="text-base text-center text-gray-600 mt-3 mb-6">
-          Choose a view of the roads, plot boundaries and hillside. Footage shows different stages of
-          development.
-        </p>
-        <div className="relative aspect-video bg-emerald-950 rounded-2xl overflow-hidden">
-          {playing ? (
-            <video
-              key={tour.src}
-              src={tour.src}
-              poster={tour.poster}
-              autoPlay
-              controls
-              playsInline
-              preload="none"
-              className="w-full h-full"
-              aria-label={tour.title}
-            />
-          ) : (
-            <button
-              className="relative w-full h-full group"
-              onClick={() => setPlaying(true)}
-              aria-label={`Play ${tour.title}`}
-            >
-              <Image
-                src={tour.poster}
-                alt={tour.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
-              />
-              <span className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                <span className="rounded-full bg-white p-5 text-emerald-900">
-                  <Play className="w-7 h-7" />
-                </span>
-              </span>
-            </button>
-          )}
-        </div>
-        <div className="estate-tabs flex-wrap justify-center py-4" aria-label="Choose a site video">
-          {tours.map((item, index) => (
-            <button
-              key={item.src}
-              aria-pressed={selected === index}
-              onClick={() => {
-                setSelected(index);
-                setPlaying(false);
-              }}
-              className={`min-h-11 px-4 py-2 rounded-xl text-sm shrink-0 border ${selected === index ? "bg-emerald-800 text-white border-emerald-800" : "bg-white text-emerald-950 border-gray-300"}`}
-            >
-              {item.title}
-            </button>
-          ))}
-        </div>
-        <div className="text-center">
-          <button className="secondary-button" onClick={onOpenSiteVisit}>
-            Book a private site visit
+    <section id="development" className="film">
+      <div className="viewer-tools">
+        <h2 className="mr-auto">{tour.title}</h2>
+        <button onClick={onClose} aria-label="Close film">
+          <X />
+        </button>
+      </div>
+      <video
+        key={tour.src}
+        src={tour.src}
+        poster={tour.poster}
+        autoPlay
+        muted
+        controls
+        playsInline
+        aria-label={tour.title}
+      />
+      <div className="estate-tabs">
+        {tours.map((item, i) => (
+          <button key={item.src} aria-pressed={i === selected} onClick={() => setSelected(i)}>
+            {item.title}
           </button>
-        </div>
+        ))}
       </div>
     </section>
   );

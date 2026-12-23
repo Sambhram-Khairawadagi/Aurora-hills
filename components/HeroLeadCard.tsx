@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, CheckCircle2, ShieldCheck, MessageCircle, Download } from "lucide-react";
+import { Phone, CheckCircle2, MessageCircle, Download } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick, trackBrochureDownload } from "@/lib/gtag";
@@ -75,10 +75,10 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         <>
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Get Plot Prices &amp; Availability
+              Request a call
             </h2>
             <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              30×40 ft · 30×50 ft · 40×60 ft
+              Get prices and available plot numbers.
             </p>
           </div>
           <EnquiryForm
@@ -91,9 +91,6 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             error={errorMsg}
             onSubmit={handleSubmit}
           />
-          <p className="fine flex gap-2 items-center">
-            <ShieldCheck size={16} className="shrink-0" /> We’ll call with a price breakdown, available plots and site visit options.
-          </p>
           <div className="panel-links">
             <a
               href={"tel:+91" + CONTACT_NUMBERS[0].replace(/\s/g, "")}
@@ -109,7 +106,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MessageCircle size={16} /> Prices on WhatsApp
+              <MessageCircle size={16} /> WhatsApp
             </a>
           </div>
         </>

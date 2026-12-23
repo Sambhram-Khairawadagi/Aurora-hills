@@ -1,7 +1,26 @@
 "use client";
 
 import React from "react";
-import { BUYER_FAQS } from "@/lib/buyer-faq";
+const BUYER_FAQS = [
+  {
+    id: "charges",
+    query: "What does the price include?",
+    capsule:
+      "The quoted price covers the plot. Ask for a written breakdown of registration, taxes, development fees and maintenance. Villa construction is separate.",
+  },
+  {
+    id: "papers",
+    query: "Which documents can I review?",
+    capsule:
+      "Request the HDUDA layout approval, NA conversion, KJP and title papers for your chosen plot. Review them with your adviser before booking.",
+  },
+  {
+    id: "loan",
+    query: "Can I finance my plot?",
+    capsule:
+      "Ask your lender which plots qualify, the down payment required and the repayment terms. Approval rests with your lender.",
+  },
+];
 
 export const DirectAnswerHub = ({
   onOpenEnquiry,
@@ -27,9 +46,7 @@ export const DirectAnswerHub = ({
       }}
     />
     <div id="faq" className="max-w-3xl mx-auto">
-      <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center mb-6">
-        Your questions, answered
-      </h2>
+      <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center mb-6">Before you book</h2>
       {BUYER_FAQS.map((answer) => (
         <details key={answer.id} className="border-b border-gray-200 py-4">
           <summary className="cursor-pointer font-semibold text-base text-forest-950 py-2">

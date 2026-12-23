@@ -1,16 +1,16 @@
 import { projectMap } from "@/lib/seo";
 import Image from "next/image";
-import { Navigation, QrCode } from "lucide-react";
+import { Navigation } from "lucide-react";
 import { CONNECTIVITY_CATEGORIES as stops } from "@/lib/projectData";
 
-export function LocationConnectivity({ onOpenQR }: { onOpenQR: () => void }) {
+export function LocationConnectivity({ onVisit }: { onVisit: () => void }) {
   return (
     <section className="estate-band" id="location">
       <div className="estate-wrap estate-pair">
         <div>
-          <p className="eyebrow">Location &amp; connectivity</p>
-          <h2>Sunset Viewpoint, Dharwad</h2>
-          <p>Near Karnatak University, with free site visit pickup from Dharwad and Hubballi (Hubli).</p>
+          <p className="eyebrow">04 / Location</p>
+          <h2>Visit Sunset Viewpoint</h2>
+          <p>Kelgeri, Dharwad · Free pickup from Hubballi and Dharwad.</p>
           <dl className="distances">
             {[stops.education[0], stops.transit[1], stops.transit[3]].map((stop) => (
               <div key={stop.name}>
@@ -19,19 +19,14 @@ export function LocationConnectivity({ onOpenQR }: { onOpenQR: () => void }) {
               </div>
             ))}
           </dl>
-          <p className="fine">Distances are approximate. Check the route before travelling.</p>
+          <p className="fine">Approximate distances.</p>
           <div className="estate-links">
-            <a
-              className="estate-btn"
-              href={projectMap}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <button className="estate-btn" onClick={onVisit}>
+              Book a site visit
+            </button>
+            <a href={projectMap} rel="noopener noreferrer" target="_blank">
               <Navigation size={17} /> Google Maps
             </a>
-            <button onClick={onOpenQR}>
-              <QrCode size={17} /> Location QR
-            </button>
           </div>
         </div>
         <figure className="estate-photo">

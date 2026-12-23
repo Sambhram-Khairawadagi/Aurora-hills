@@ -153,9 +153,9 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: "sanctioned-masterplan",
-    title: "Official Sanctioned HDUDA Layout Masterplan",
+    title: "Project layout",
     category: "plan",
-    src: "/images/sanctioned-layout-map.png",
+    src: "/images/master-plan-2d.jpg",
   },
 ];
 
@@ -164,11 +164,11 @@ const categories = [
   ["roads", "Roads"],
   ["plots", "Plots"],
   ["infra", "Utilities"],
-  ["plan", "Approvals"],
+  ["plan", "Plan"],
 ];
 const featured = ["main-boulevard", "hillside-plots", "hilltop-staircase"];
 
-export function Gallery() {
+export function Gallery({ onTour }: { onTour: () => void }) {
   const [category, setCategory] = useState("all");
   const [index, setIndex] = useState<number | null>(null);
   const start = useRef<number | null>(null);
@@ -186,8 +186,8 @@ export function Gallery() {
       <div className="estate-wrap">
         <div className="gallery-heading">
           <div>
-            <p className="eyebrow">Site photography</p>
-            <h2>Inside Aurora Hills</h2>
+            <p className="eyebrow">02 / Site photography</p>
+            <h2>Along the avenue</h2>
           </div>
           <div className="estate-tabs">
             {categories.map(([key, label]) => (
@@ -212,7 +212,7 @@ export function Gallery() {
           <button onClick={() => setIndex(0)}>
             <Images size={18} /> View gallery ({items.length})
           </button>
-          <a href="#development">Watch site tour ↓</a>
+          <button onClick={onTour}>Watch site films ↗</button>
         </div>
       </div>
       <Modal open={current !== null} onClose={() => setIndex(null)}>

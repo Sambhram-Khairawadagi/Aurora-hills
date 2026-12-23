@@ -13,12 +13,9 @@ export function Amenities() {
     <section id="amenities" className="estate-band why-hills">
       <div className="estate-wrap estate-pair">
         <div>
-          <p className="eyebrow">Life at Aurora Hills</p>
+          <p className="eyebrow">03 / Township</p>
           <h2>20+ planned amenities</h2>
-          <p>
-            See the developed roads, paved footpaths, power feeder pillars and water reservoir in person. Ask
-            which planned facilities are ready and when the others will open.
-          </p>
+          <p>Check completion dates with the team during your visit.</p>
         </div>
         <div>
           {groups.map(({ name, icon: Icon, categories }) => (
