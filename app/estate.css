@@ -589,7 +589,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
     font-size: 10px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   @keyframes avenue-in {
     from {
       transform: scale(1.045);
@@ -1008,8 +1008,9 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 }
 @media (max-width: 760px) {
   .estate .vista {
-    min-height: clamp(337px, calc(100svh - 278px), 655px);
-    padding-top: 56px;
+    min-height: clamp(350px, calc(100svh - 266px), 655px);
+    padding-top: 82px;
+    padding-bottom: 14px;
   }
   .vista img {
     object-position: 43% 52%;
@@ -1050,7 +1051,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   }
   .vista small {
     bottom: 8px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .lead-panel {
     padding: 19px 6% 10px;
@@ -1150,5 +1151,39 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   .estate *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.footer-info :is(a, button, summary),
+.footer-legal :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.vista-location {
+  position: relative;
+}
+.vista-location::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+@media (max-width: 760px) {
+  .lead-panel form label input {
+    font-size: 16px;
+  }
+  .footer-legal {
+    row-gap: 0;
+  }
+  .estate-actions > a {
+    min-height: 44px;
+  }
+  .estate-actions .estate-btn {
+    white-space: nowrap;
+  }
+}
+@media (max-height: 620px) and (max-width: 760px) {
+  .estate .vista h1 {
+    font-size: 44px;
   }
 }

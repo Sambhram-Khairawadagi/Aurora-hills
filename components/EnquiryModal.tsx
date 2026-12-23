@@ -91,29 +91,16 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
   return (
     <Modal open={isOpen} onClose={onClose}>
-      <div className="bg-[#F7F9F6] border border-white/90 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-forest-950 shadow-2xl relative neu-card max-h-[90vh] overflow-y-auto">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full neu-button text-charcoal-700 hover:text-forest-950 transition-colors"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
+      <div className="lead-dialog">
+        <button type="button" className="lead-close" onClick={onClose} aria-label="Close modal">
+          <X size={19} />
         </button>
-
-        <div className="flex items-center gap-3 mb-5 pr-10">
-          <div>
-            <h3 className="text-xl font-semibold font-sans text-forest-950">
-              {submitted ? "Request received" : "Request a quote"}
-            </h3>
-            <span className="text-xs sm:text-sm text-charcoal-700 font-medium">
-              The Aurora Hills • Dharwad
-            </span>
-          </div>
-        </div>
-
+        <h3>{submitted ? "Request received" : "Request a quote"}</h3>
         {!submitted && (
-          <p className="text-sm text-gray-600 mb-5">
-            {defaultRequirement || "30×40, 30×50 & 40×60 ft"} · Land from ₹42 lakh
+          <p>
+            {defaultRequirement
+              ? defaultRequirement.replace("x", " × ") + " · Dharwad"
+              : "Current prices and availability by phone."}
           </p>
         )}
 
@@ -126,8 +113,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               Thank You{formData.name.trim() ? `, ${formData.name.trim()}` : ""}!
             </h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
-              We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact
-              you on the number you provided with current prices and availability.
+              Our team will call you with the available plots and a price breakdown.
             </p>
             <button
               onClick={onClose}
@@ -150,7 +136,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             />
             {/* WhatsApp Alternative CTA */}
             <a
-              href={`https://wa.me/918970198701?text=${encodeURIComponent("Hi, I am interested in The Aurora Hills plots in Dharwad. Please share pricing and layout plan details.")}`}
+              href={`https://wa.me/918970198701?text=${encodeURIComponent("Please share prices and availability for " + (defaultRequirement || "villa plots") + " at The Aurora Hills, Dharwad.")}`}
               onClick={trackWhatsAppClick}
               target="_blank"
               rel="noopener noreferrer"
@@ -159,10 +145,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               <MessageCircle size={16} />
               <span>Chat on WhatsApp</span>
             </a>
-
-            <p className="text-center text-xs text-charcoal-600 font-medium">
-              We’ll call with a price breakdown, available plots and site visit options.
-            </p>
           </>
         )}
       </div>

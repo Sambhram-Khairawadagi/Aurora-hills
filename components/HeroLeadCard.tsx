@@ -77,9 +77,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
               Request a call
             </h2>
-            <p className="text-xs sm:text-sm text-forest-900/90 font-semibold mt-1 leading-relaxed">
-              Get prices and available plot numbers.
-            </p>
+
           </div>
           <EnquiryForm
             placement="hero"
@@ -118,8 +116,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
           </div>
           <h4 className="font-serif text-2xl font-bold text-forest-950">Request received</h4>
           <p className="text-xs sm:text-sm text-gray-600 max-w-xs mx-auto leading-relaxed">
-            We’ve received your request for the Aurora Hills layout and price sheet. Our team will contact you
-            on the number you provided with current prices and availability.
+            Our team will call you with available plots and prices.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">

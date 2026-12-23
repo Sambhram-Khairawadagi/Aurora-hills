@@ -16,7 +16,7 @@ export function SanctionedLayout({
         <div id="why-aurora" />
         <p className="eyebrow">01 / The layout</p>
         <h2>Villa plot sizes</h2>
-        <p>Choose a size to request pricing and availability.</p>
+        <p>Choose a size for a personalised quote.</p>
         <div className="dimensions">
           {[
             [30, 40],

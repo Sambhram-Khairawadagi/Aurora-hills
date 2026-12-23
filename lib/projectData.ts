@@ -46,7 +46,7 @@ export const AMENITIES_DATA: AmenityItem[] = [
   },
   {
     id: "amenity-5",
-    name: "World-Class Gymnasium",
+    name: "Gym",
     category: "Wellness",
     description: "Fully equipped state-of-the-art indoor fitness center with modern cardio and strength equipment.",
     iconName: "Dumbbell",
@@ -57,7 +57,7 @@ export const AMENITIES_DATA: AmenityItem[] = [
   // Sports
   {
     id: "amenity-6",
-    name: "Championship Tennis Court",
+    name: "Tennis court",
     category: "Sports",
     description: "All-weather synthetic surface tennis court with night floodlights and spectator seating.",
     iconName: "Trophy",
@@ -65,7 +65,7 @@ export const AMENITIES_DATA: AmenityItem[] = [
   },
   {
     id: "amenity-7",
-    name: "Tournament Pickleball Court",
+    name: "Pickleball court",
     category: "Sports",
     description: "Modern tournament-dimension pickleball courts for fast-paced social and competitive games.",
     iconName: "Activity",

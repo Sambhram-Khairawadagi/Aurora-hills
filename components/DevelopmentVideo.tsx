@@ -27,7 +27,7 @@ export function DevelopmentVideo({ onClose }: { onClose: () => void }) {
   return (
     <section id="development" className="film">
       <div className="viewer-tools">
-        <h2 className="mr-auto">{tour.title}</h2>
+        <h2 className="mr-auto">Site films</h2>
         <button onClick={onClose} aria-label="Close film">
           <X />
         </button>

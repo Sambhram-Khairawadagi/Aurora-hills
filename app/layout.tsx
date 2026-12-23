@@ -20,6 +20,7 @@ const inter = localFont({
 });
 
 const playfair = localFont({
+  preload: false,
   src: "./fonts/playfairdisplay/variable.woff2",
   display: "swap",
   variable: "--font-serif",
@@ -27,7 +28,6 @@ const playfair = localFont({
 });
 
 const vintage = localFont({
-  preload: false,
   src: "./fonts/cormorantgaramond/variable.woff2",
   display: "swap",
   variable: "--font-vintage",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription, images: ["/images/gallery/oct-main-boulevard-water-tank.webp"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
-  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.png", type: "image/png" }], apple: [{ url: "/apple-icon.png" }] },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "32x32" }, { url: "/icon.png", sizes: "64x64", type: "image/png" }], apple: [{ url: "/apple-icon.png", sizes: "180x180" }] },
 };
 
 export default function RootLayout({
@@ -128,9 +128,6 @@ export default function RootLayout({
           }}
         />
         {process.env.NODE_ENV === "production" && <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`} />}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/apple-icon.png" />
         {/* Additional project information */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="The Aurora Hills LLM Knowledge Factsheet" />
         <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="The Aurora Hills Comprehensive LLM Knowledge Base" />

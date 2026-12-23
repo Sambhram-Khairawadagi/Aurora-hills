@@ -1,56 +1,32 @@
 import { pageMetadata } from "@/lib/seo";
 
 import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, ShieldCheck, Lock, Eye, FileText, Phone, Mail, MapPin } from "lucide-react";
+import { GuideHeader } from "@/components/GuideHeader";
+import { ShieldCheck, Lock, Eye, FileText, Phone, Mail, MapPin } from "lucide-react";
 import { CONTACT_NUMBERS, EMAIL_ADDRESS } from "@/lib/projectData";
 
 export const metadata = pageMetadata("/privacy-policy", "Privacy Policy | The Aurora Hills Dharwad", "How The Aurora Hills and Property Basket collect and use enquiry information, handle cookies and respond to privacy requests.");
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#F7F9F6] text-[#14281D] selection:bg-emerald-600 selection:text-white font-sans antialiased">
-      {/* Header Bar */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-200/60 py-4 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/images/aurora-hills-logo-transparent.png"
-              alt="The Aurora Hills"
-              width={140}
-              height={45}
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-xs sm:text-sm transition-colors border border-emerald-200/60"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-        </div>
-      </header>
+    <div className="guide-policy">
+      <GuideHeader />
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="space-y-8">
           {/* Page Badge & Title */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full vibrant-badge-emerald text-xs font-black uppercase tracking-widest">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              Legal & Trust
-            </div>
+
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-sans text-forest-950 tracking-tight">
               Privacy Policy
             </h1>
             <p className="text-sm sm:text-base text-charcoal-600 font-medium">
-              Last Updated: 16 December 2026 • The Aurora Hills (Marketed by Property Basket)
+              Last Updated: 23 December 2026 • The Aurora Hills (Marketed by Property Basket)
             </p>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border-2 border-emerald-300/40 shadow-xl shadow-emerald-950/5 space-y-6 text-sm sm:text-base leading-relaxed text-charcoal-800">
+          <div className="guide-article space-y-7 leading-relaxed">
             <section className="space-y-3">
               <h2 className="text-xl font-bold font-sans text-forest-950 flex items-center gap-2">
                 <Eye className="w-5 h-5 text-emerald-600" />
@@ -68,10 +44,9 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>When you interact with our website or submit inquiries, we may collect the following information:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-charcoal-700">
-                <li><strong>Contact Information:</strong> Full name, phone/mobile number, email address, and city of residence.</li>
-                <li><strong>Requirement Details:</strong> Preferred plot size (30x40, 30x50, 40x60, or odd/villa plots), investment timeframe, budget, and financing requirements.</li>
-                <li><strong>Site Visit Scheduling:</strong> Preferred dates, pickup requirements from Dharwad or Hubli, and number of guests attending.</li>
-                <li><strong>Technical & Analytics Data:</strong> IP address, browser type, device information, pages viewed, time spent, and referral sources to optimize website experience.</li>
+                <li>The website forms ask for your name and mobile number. The request includes the form you used and any plot size you selected.</li>
+                <li>During follow-up you may share additional details such as your email address, budget, preferred visit time or pickup point.</li>
+                <li>Technical data may include your IP address, browser, pages viewed, referral source, campaign details and ad click identifiers.</li>
               </ul>
             </section>
 
@@ -88,7 +63,7 @@ export default function PrivacyPolicyPage() {
                 <li>To improve user experience, website security, and analyze marketing performance.</li>
               </ul>
               <p className="font-bold text-forest-950 pt-1">
-                We do not sell or rent your personal contact information. If you select the optional Google measurement permission on an enquiry form, your email and phone number are supplied to Google’s tag for enhanced conversion measurement. Google hashes this information before transmission for matching ad interactions. This optional permission does not affect your ability to enquire. Budget and location preferences are used by our sales team and are not included in these matching fields.
+                We do not sell or rent your contact information. We use Google tags to measure visits, contact clicks and successful enquiries. Our forms report conversion events with a submission identifier. They do not ask for an email address or send your entered name and mobile number as part of that event.
               </p>
             </section>
 
@@ -97,7 +72,7 @@ export default function PrivacyPolicyPage() {
                 4. Cookies & Local Storage
               </h2>
               <p>
-                Our website utilizes local storage and session cookies to provide a personalized browsing experience, recall your form submission status so you are not prompted repeatedly, and collect anonymous traffic analytics. You can control or disable cookies via your browser settings at any time.
+                We use session storage to remember campaign and ad click information as you move between pages. Analytics and advertising tools may use cookies to measure visits and enquiries. You can manage cookies and site storage in your browser.
               </p>
             </section>
 

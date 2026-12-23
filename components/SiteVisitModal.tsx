@@ -2,7 +2,7 @@
 
 import { Modal } from "@/components/Modal";
 import React, { useState, useEffect } from "react";
-import { X, Calendar, CheckCircle2 } from "lucide-react";
+import { X, CheckCircle2 } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit } from "@/lib/gtag";
@@ -78,31 +78,19 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
 
   return (
     <Modal open={isOpen} onClose={onClose}>
-      <div className="bg-[#F7F9F6] border border-white/90 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-forest-950 shadow-2xl relative neu-card max-h-[90vh] overflow-y-auto">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full neu-button text-charcoal-700 hover:text-forest-950 transition-colors"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
+      <div className="lead-dialog">
+        <button type="button" className="lead-close" onClick={onClose} aria-label="Close modal">
+          <X size={19} />
         </button>
-
-        <div className="flex items-center gap-3 mb-5 pr-10">
-          <div className="p-3 rounded-2xl neu-inset text-emerald-700">
-            <Calendar className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold font-sans text-forest-950">Private site visit</h3>
-            <span className="text-sm text-charcoal-700 font-medium">Dharwad villa plots from ₹42 lakh</span>
-          </div>
-        </div>
+        <h3>Visit Aurora Hills</h3>
+        {!submitted && <p>We’ll call to arrange a time and confirm pickup.</p>}
 
         {submitted ? (
           <div className="text-center py-8 space-y-4 animate-fade-in">
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center mx-auto shadow-md">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h4 className="text-xl font-bold font-sans text-forest-950">Visit Request Received!</h4>
+            <h4 className="text-xl font-bold font-sans text-forest-950">Request received</h4>
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
               Thank you{formData.name.trim() ? `, ${formData.name.trim()}` : ""}. Our tour manager will
               contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to arrange your

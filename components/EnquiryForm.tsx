@@ -8,7 +8,7 @@ export function mobileDigits(input: string) {
 }
 
 type Props = {
-  placement: "hero" | "enquiry" | "footer" | "visit";
+  placement: "hero" | "enquiry" | "footer" | "visit" | "brochure";
   name: string;
   phone: string;
   setName: (value: string) => void;
@@ -81,7 +81,7 @@ export function EnquiryForm({ placement, name, phone, setName, setPhone, loading
             name="phone"
             inputMode="tel"
             autoComplete="tel-national"
-            placeholder={placement === "hero" ? "10 digits" : "10-digit mobile number"}
+            placeholder="10 digits"
             className="min-w-0 flex-1 bg-transparent py-3 text-base font-normal outline-none"
             value={phone}
             onChange={(e) => setPhone(mobileDigits(e.target.value))}
@@ -101,10 +101,12 @@ export function EnquiryForm({ placement, name, phone, setName, setPhone, loading
         {loading
           ? "Sending…"
           : placement === "visit"
-            ? "Request a Site Visit"
-            : placement === "hero"
-              ? "Get plot prices"
-              : "Get Prices & Availability"}
+            ? "Request a visit"
+            : placement === "brochure"
+              ? "Get brochure"
+              : placement === "hero"
+                ? "Get plot prices"
+                : "Request prices"}
       </button>
     </form>
   );

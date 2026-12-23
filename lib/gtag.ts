@@ -25,7 +25,7 @@ const safeGtag = (...args: any[]) => {
 };
 
 // Fixed event names only. No buyer answers, contact details or Ads conversion labels.
-export function trackEnquiryStage(placement: "hero" | "enquiry" | "visit" | "footer",
+export function trackEnquiryStage(placement: "hero" | "enquiry" | "visit" | "footer" | "brochure",
   stage: "start" | "plans" | "exit_contact" | "exit_plans" | "complete" | "error") {
   try {
     safeGtag("event", "aurora_enquiry_" + stage, { form_placement: placement });

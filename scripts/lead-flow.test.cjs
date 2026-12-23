@@ -201,14 +201,14 @@ async function checkRoute(route, options = {}) {
       react: { ...react, default: react },
       'lucide-react': new Proxy({}, { get: (_, key) => key }),
       '@/components/Modal': { Modal: 'dialog' },
-      '@/components/EnquiryForm': { mobileDigits: value => value },
+      '@/components/EnquiryForm': { EnquiryForm: 'EnquiryForm' },
       'canvas-confetti': { default() {} },
       '@/lib/utm': { getStoredUtm: () => ({ gclid: 'test-click' }) },
       '@/lib/gtag': { trackBrochureRequest: (...args) => conversions.push(args) },
     }, { fetch: async () => ({ ok: success, json: async () => ({ success, error: 'Delivery unavailable' }) }) });
     const tree = component.BrochureModal({ isOpen: true, onClose() {} });
-    function findForm(node) { if (!node || typeof node !== 'object') return; if (node.type === 'form') return node; return node.children?.flat(Infinity).map(findForm).find(Boolean); }
-    await findForm(tree).props.onSubmit({ preventDefault() {} });
+    function findForm(node) { if (!node || typeof node !== 'object') return; if (node.type === 'EnquiryForm') return node; return node.children?.flat(Infinity).map(findForm).find(Boolean); }
+    assert.equal(await findForm(tree).props.onSubmit(), success);
     assert.equal(updates.some(u => u.index === 4 && u.value === true), success);
     assert.equal(conversions.length, success ? 1 : 0); checks++;
   }

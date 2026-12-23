@@ -123,20 +123,24 @@ export default function HomePage() {
         )}
       </main>
       <Footer onOpenBrochure={handleOpenBrochure} onOpenQR={handleOpenQR} />
-      <FloatingActions onOpenEnquiry={handleOpenEnquiry} onOpenSiteVisit={handleOpenSiteVisit} />
+      <FloatingActions onOpenSiteVisit={handleOpenSiteVisit} />
 
-      <EnquiryModal
-        isOpen={isEnquiryOpen}
-        onClose={() => setIsEnquiryOpen(false)}
-        source={enquirySource}
-        defaultRequirement={enquiryRequirement}
-      />
+      {isEnquiryOpen && (
+        <EnquiryModal
+          isOpen={isEnquiryOpen}
+          onClose={() => setIsEnquiryOpen(false)}
+          source={enquirySource}
+          defaultRequirement={enquiryRequirement}
+        />
+      )}
 
-      <SiteVisitModal isOpen={isSiteVisitOpen} onClose={() => setIsSiteVisitOpen(false)} />
+      {isSiteVisitOpen && (
+        <SiteVisitModal isOpen={isSiteVisitOpen} onClose={() => setIsSiteVisitOpen(false)} />
+      )}
 
-      <BrochureModal isOpen={isBrochureOpen} onClose={() => setIsBrochureOpen(false)} />
+      {isBrochureOpen && <BrochureModal isOpen={isBrochureOpen} onClose={() => setIsBrochureOpen(false)} />}
 
-      <QRCodeModal isOpen={isQROpen} onClose={() => setIsQROpen(false)} />
+      {isQROpen && <QRCodeModal isOpen={isQROpen} onClose={() => setIsQROpen(false)} />}
     </div>
   );
 }

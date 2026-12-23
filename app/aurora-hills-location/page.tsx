@@ -9,7 +9,7 @@ export const metadata = pageMetadata(guides.location.path, "Aurora Hills Locatio
 export default function Location() {
   return (
     <BuyerGuide section="location" heading="Find Aurora Hills in Dharwad" description={description}
-      photo="/images/gallery/oct-hilltop-approach-boulevard.webp" alt="Approach boulevard at Aurora Hills in Dharwad" action="Request a site visit callback">
+      photo="/images/gallery/oct-hilltop-approach-boulevard.webp" alt="Approach boulevard at Aurora Hills in Dharwad" action="Request a site visit">
       <div className="grid md:grid-cols-2 gap-8 items-center">
         <section>
           <h2 className="text-3xl font-serif">Directions to Sunset Viewpoint</h2>
@@ -23,7 +23,7 @@ export default function Location() {
       </div>
       <section className="max-w-3xl">
         <h2 className="text-3xl font-serif">Can I arrange pickup from Hubli?</h2>
-        <p className="mt-4 leading-relaxed">Yes. Complimentary local pickup in Hubli and Dharwad is subject to confirmation. Request a callback and agree on a pickup point, date and time before travelling. A callback request alone does not reserve a visit.</p>
+        <p className="mt-4 leading-relaxed">Yes. Free pickup in Hubballi and Dharwad is available by arrangement. Wait for the team to confirm your pickup point and time before travelling.</p>
         <p className="mt-3 leading-relaxed">Bring your shortlisted plot numbers and ask to walk the boundaries. Compare access roads, ground levels and facilities you can see with the planned layout.</p>
       </section>
     </BuyerGuide>

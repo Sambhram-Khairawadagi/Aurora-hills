@@ -3,15 +3,10 @@ import { Phone, MessageCircle, CalendarDays } from "lucide-react";
 import { WHATSAPP_NUMBER, CONTACT_NUMBERS } from "@/lib/projectData";
 import { trackWhatsAppClick, trackPhoneClick } from "@/lib/gtag";
 
-export function FloatingActions({
-  onOpenSiteVisit,
-  onOpenEnquiry,
-}: {
-  onOpenSiteVisit: () => void;
-  onOpenEnquiry: (source: string) => void;
-}) {
+export function FloatingActions({ onOpenSiteVisit }: { onOpenSiteVisit: () => void }) {
   const phone = CONTACT_NUMBERS[0];
   const [pastHero, setPastHero] = useState(false);
+  const [nearVisit, setNearVisit] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("hero");
     if (!hero || !window.IntersectionObserver) {
@@ -20,7 +15,15 @@ export function FloatingActions({
     }
     const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting));
     observer.observe(hero);
-    return () => observer.disconnect();
+    const visit = document.querySelector("#location .estate-btn");
+    const visitObserver = new IntersectionObserver(([entry]) => setNearVisit(entry.isIntersecting), {
+      rootMargin: "-72px 0px -72px",
+    });
+    if (visit) visitObserver.observe(visit);
+    return () => {
+      observer.disconnect();
+      visitObserver.disconnect();
+    };
   }, []);
   return (
     <aside className="estate-actions" data-past-hero={pastHero} aria-label="Contact the sales team">
@@ -38,13 +41,11 @@ export function FloatingActions({
         <MessageCircle size={20} />
         WhatsApp
       </a>
-      <button onClick={onOpenSiteVisit}>
-        <CalendarDays size={19} />
-        Site visit
-      </button>
-      <button className="estate-btn" onClick={() => onOpenEnquiry("Floating Mobile CTA")}>
-        Get prices
-      </button>
+      {!nearVisit && (
+        <button className="estate-btn" onClick={onOpenSiteVisit}>
+          <CalendarDays size={18} /> Site visit
+        </button>
+      )}
     </aside>
   );
 }

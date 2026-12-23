@@ -1,47 +1,23 @@
 import { pageMetadata } from "@/lib/seo";
 
 import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, Scale, AlertCircle, Building2, CheckCircle2, ShieldCheck, MapPin, Phone, Mail } from "lucide-react";
+import { GuideHeader } from "@/components/GuideHeader";
+import { Scale, AlertCircle, Building2, CheckCircle2, ShieldCheck, MapPin, Phone, Mail } from "lucide-react";
 import { CONTACT_NUMBERS, EMAIL_ADDRESS } from "@/lib/projectData";
 
 export const metadata = pageMetadata("/terms-and-conditions", "Terms and Conditions | The Aurora Hills Dharwad", "Review Aurora Hills plot pricing, availability, financing, site visits and booking terms for the Dharwad project.");
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="min-h-screen bg-[#F7F9F6] text-[#14281D] selection:bg-emerald-600 selection:text-white font-sans antialiased">
-      {/* Header Bar */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-200/60 py-4 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/images/aurora-hills-logo-transparent.png"
-              alt="The Aurora Hills"
-              width={140}
-              height={45}
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-xs sm:text-sm transition-colors border border-emerald-200/60"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-        </div>
-      </header>
+    <div className="guide-policy">
+      <GuideHeader />
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="space-y-8">
           {/* Page Badge & Title */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full vibrant-badge-emerald text-xs font-black uppercase tracking-widest">
-              <Scale className="w-4 h-4 text-emerald-600" />
-              Terms of Service
-            </div>
+
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-sans text-forest-950 tracking-tight">
               Terms & Conditions
             </h1>
@@ -50,7 +26,7 @@ export default function TermsAndConditionsPage() {
             </p>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border-2 border-emerald-300/40 shadow-xl shadow-emerald-950/5 space-y-6 text-sm sm:text-base leading-relaxed text-charcoal-800">
+          <div className="guide-article space-y-7 leading-relaxed">
             <section className="space-y-3">
               <h2 className="text-xl font-bold font-sans text-forest-950 flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-emerald-600" />

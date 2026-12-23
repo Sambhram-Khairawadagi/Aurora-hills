@@ -180,7 +180,7 @@ export function Gallery({ onTour }: { onTour: () => void }) {
         <div className="gallery-heading">
           <div>
             <p className="eyebrow">02 / Site photography</p>
-            <h2>Along the avenue</h2>
+            <h2>A walk through Aurora Hills</h2>
           </div>
           <div className="estate-tabs">
             {categories.map(([key, label]) => (
@@ -197,7 +197,7 @@ export function Gallery({ onTour }: { onTour: () => void }) {
               aria-label={"View " + item.title}
               onClick={() => setIndex(items.indexOf(item))}
             >
-              <Image fill sizes="(max-width:760px) 94vw, 700px" src={item.src} alt={item.title} />
+              <Image fill sizes={item === photos[0] ? "(max-width:760px) 94vw, (max-width:1440px) 55vw, 820px" : "(max-width:760px) 46vw, (max-width:1440px) 35vw, 540px"} src={item.src} alt={item.title} />
             </button>
           ))}
         </div>

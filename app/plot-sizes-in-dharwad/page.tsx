@@ -1,3 +1,4 @@
+import { PlotQuote } from "@/components/PlotQuote";
 import Link from "next/link";
 import { BuyerGuide } from "@/components/BuyerGuide";
 import { PlotScale } from "@/components/PlotScale";
@@ -15,7 +16,7 @@ const options = [
 export default function Sizes() {
   return (
     <BuyerGuide section="sizes" heading="Which plot size fits your plans?" description={description}
-      photo="/images/gallery/oct-avenue-plantations-utilities.webp" alt="Road and planting alongside the plots at Aurora Hills" action="Check available plot sizes">
+      photo="/images/gallery/oct-avenue-plantations-utilities.webp" alt="Road and planting alongside the plots at Aurora Hills">
       <section>
         <h2 className="font-serif text-3xl">Three plots drawn to the same scale</h2>
         <div className="grid md:grid-cols-3 gap-5 mt-6">
@@ -25,6 +26,7 @@ export default function Sizes() {
               <h3 className="text-2xl mt-5 font-serif">{w} × {d} ft</h3>
               <p className="text-emerald-800 font-semibold mt-1">{(w*d).toLocaleString("en-IN")} sq ft</p>
               <p className="mt-3 leading-relaxed text-slate-700">{note}</p>
+              <PlotQuote width={w} depth={d}/>
             </article>
           ))}
         </div>

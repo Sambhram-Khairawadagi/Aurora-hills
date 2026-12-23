@@ -441,3 +441,35 @@ main p { line-height: 1.65; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-landscape-scrim { background: linear-gradient(180deg, rgba(248,247,242,.88) 0%, rgba(248,247,242,.74) 37%, rgba(248,247,242,.15) 70%); }
 }
+
+/* Buyer guides and shared enquiry panels */
+body:has(.buyer-guide, .guide-policy){padding-bottom:0}
+.buyer-guide,.guide-policy,.aurora-dialog .lead-dialog{background:#faf8f3;color:#102d25;line-height:1.65}
+.guide-header>div{max-width:72rem;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.guide-header img{height:49px;width:auto}
+.guide-header a:last-child,.guide-action,.guide-quote,.guide-checks nav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600}
+.guide-header a:last-child,.guide-action{background:#102d25;color:#faf8f3;padding:10px 19px;border-radius:99px}
+.guide-action{margin-top:22px}
+.guide-intro{background:#102d25;color:#faf8f3}
+.guide-intro .guide-action{background:#faf8f3;color:#102d25}
+.buyer-guide :is(h1,h2,h3),.guide-policy :is(h1,h2),.lead-dialog>h3{font:600 clamp(32px,3.8vw,47px)/1.08 var(--font-vintage),serif;letter-spacing:-.025em}
+.buyer-guide h1,.guide-policy h1{font-size:clamp(42px,5vw,68px);color:inherit}
+.buyer-guide h3,.guide-policy h2{font-size:28px}
+.guide-article{overflow-wrap:anywhere}
+.guide-size{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #102d2533;padding:14px 0}
+.guide-size span:first-child{font:600 26px var(--font-vintage),serif}
+.guide-quote,.guide-checks nav a{color:#165244;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b99459}
+.guide-checks p{margin-top:12px}
+@media(max-width:530px){
+.guide-size{grid-template-columns:1fr auto;gap:0;font-size:14px}
+.guide-size .guide-quote{grid-area:1/2/3/3;font-size:13px}
+.guide-size span:first-child{font-size:22px}
+}
+dialog.aurora-dialog:has(.lead-dialog){width:min(calc(100% - 2rem),440px);padding:0;border-radius:18px;overflow:auto}
+.aurora-dialog .lead-dialog{position:relative;padding:clamp(18px,5vw,32px);overflow:auto}
+.lead-dialog>h3{font-size:clamp(30px,6vw,38px);padding-right:30px}
+.lead-dialog>p{margin-top:10px;font-size:14px}
+.lead-dialog .lead-close{position:absolute;top:9px;right:8px;width:44px;height:44px;display:grid;place-items:center}
+.lead-dialog form{margin-top:18px}
+.aurora-dialog .lead-dialog form button[type=submit],.lead-dialog button.bg-gradient-to-r{background:#102d25;color:white;border-radius:99px;min-height:46px}
+.lead-dialog form input{font-size:16px}
