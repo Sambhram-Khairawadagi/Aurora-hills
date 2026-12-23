@@ -130,6 +130,14 @@ async function checkLayout(browser, width, height) {
   await plan.scrollIntoViewIfNeeded();
   await plan.evaluate((img) => img.decode());
   assert.equal(await plan.evaluate((img) => getComputedStyle(img).transform), "none");
+  assert.ok(await plan.evaluate((img) => img.currentSrc.endsWith("/aurora-layout-mobile.webp")));
+  assert.equal(await page.locator(".layout-print").getAttribute("href"), "/images/aurora-layout-hd.jpg");
+  assert.equal(
+    await page.evaluate(() =>
+      performance.getEntriesByType("resource").some((r) => r.name.endsWith("aurora-layout-hd.jpg")),
+    ),
+    false,
+  );
   assert.equal(await page.locator("#layout a[download]").getAttribute("href"), "/images/master-plan-2d.jpg");
   await page.locator(".dimensions button").last().tap();
   const form = page.locator("dialog form");
@@ -144,6 +152,14 @@ async function checkLayout(browser, width, height) {
   await page.locator(".photo-grid button").first().tap();
   await page.getByLabel("Next photo").tap();
   await page.getByLabel("Close gallery").tap();
+  const park = page.locator(".park-concept img");
+  await park.scrollIntoViewIfNeeded();
+  await park.evaluate((img) => img.decode());
+  assert.ok(await park.evaluate((img) => img.currentSrc.endsWith("/aurora-walking-park-mobile.webp")));
+  await page
+    .locator(".park-concept figcaption")
+    .getByText(/Artist/)
+    .waitFor();
   await page.getByText("Watch site films", { exact: false }).tap();
   await page.locator("video").waitFor();
   await page.getByRole("button", { name: "Aerial flyover" }).tap();

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Maximize2 } from "lucide-react";
 
 export function SanctionedLayout({
   onOpenEnquiry,
@@ -37,16 +37,31 @@ export function SanctionedLayout({
         </button>
       </div>
       <figure className="layout-sheet">
-        <Image
-          src="/images/master-plan-2d.jpg"
-          width={1206}
-          height={1456}
-          sizes="(max-width:760px) 92vw, 380px"
-          alt="Numbered plot layout of The Aurora Hills"
-        />
+        <a
+          className="layout-print"
+          href="/images/aurora-layout-hd.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the high-resolution layout in a new tab to zoom in on plot numbers"
+        >
+          <picture>
+            <source media="(max-width:760px)" srcSet="/images/aurora-layout-mobile.webp" />
+            <Image
+              src="/images/aurora-layout.webp"
+              width={1344}
+              height={1728}
+              unoptimized
+              alt="Illustrated layout of The Aurora Hills with numbered plots, roads and green spaces"
+            />
+          </picture>
+          <span>
+            <Maximize2 size={16} /> View HD layout
+          </span>
+        </a>
         <figcaption>
+          <span>Illustrated plan</span>
           <a className="brochure-link" href="/images/master-plan-2d.jpg" download="Aurora-Hills-Layout.jpg">
-            <Download size={17} /> Download layout
+            <Download size={16} /> Download original
           </a>
         </figcaption>
       </figure>

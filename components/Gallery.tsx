@@ -64,7 +64,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "hduda-billboard",
     title: "Official HDUDA & NA-KJP Approved Site Billboard",
-    category: "plan",
+    category: "plots",
     src: "/images/gallery/oct-hduda-approved-billboard.webp",
   },
   {
@@ -151,12 +151,6 @@ const galleryItems: GalleryItem[] = [
     category: "infra",
     src: "/images/gallery/oct-underground-water-pipeline.webp",
   },
-  {
-    id: "sanctioned-masterplan",
-    title: "Project layout",
-    category: "plan",
-    src: "/images/master-plan-2d.jpg",
-  },
 ];
 
 const categories = [
@@ -164,7 +158,6 @@ const categories = [
   ["roads", "Roads"],
   ["plots", "Plots"],
   ["infra", "Utilities"],
-  ["plan", "Plan"],
 ];
 const featured = ["main-boulevard", "hillside-plots", "hilltop-staircase"];
 

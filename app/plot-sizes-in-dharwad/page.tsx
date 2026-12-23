@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BuyerGuide } from "@/components/BuyerGuide";
+import { PlotScale } from "@/components/PlotScale";
 import { guides, pageMetadata } from "@/lib/seo";
 
 const description = "Compare 30×40, 30×50 and 40×60 ft villa plots at Aurora Hills in Dharwad. The three sizes offer 1,200, 1,500 and 2,400 square feet of land.";
@@ -20,9 +21,7 @@ export default function Sizes() {
         <div className="grid md:grid-cols-3 gap-5 mt-6">
           {options.map(({w,d,note}) => (
             <article className="bg-white rounded-2xl border border-emerald-900/15 p-6" key={d}>
-              <div aria-hidden="true" className="flex items-end justify-center h-40 border-b border-emerald-900/30">
-                <div className="bg-emerald-100 border-2 border-emerald-700 rounded-t-md" style={{width:w*2.5,height:d*2.5}} />
-              </div>
+              <PlotScale width={w} depth={d} />
               <h3 className="text-2xl mt-5 font-serif">{w} × {d} ft</h3>
               <p className="text-emerald-800 font-semibold mt-1">{(w*d).toLocaleString("en-IN")} sq ft</p>
               <p className="mt-3 leading-relaxed text-slate-700">{note}</p>

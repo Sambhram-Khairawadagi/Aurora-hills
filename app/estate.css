@@ -901,14 +901,76 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-weight: 600;
 }
 .layout-sheet {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  margin: 0;
+  width: min(100%, 530px);
+  margin: 0 auto;
 }
-.layout-sheet img {
-  width: min(100%, 380px);
+.layout-print {
+  display: block;
+  cursor: zoom-in;
+}
+.layout-print img,
+.park-concept img {
+  width: 100%;
   height: auto;
+  border-radius: 4px;
+}
+.layout-print > span {
+  width: 100%;
+  margin-top: 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--pine);
+  font-size: 14px;
+  font-weight: 600;
+}
+.layout-sheet figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #40534b;
+}
+.layout-sheet figcaption a {
+  color: var(--pine);
+}
+.park-concept {
+  position: relative;
+  margin-bottom: clamp(26px, 4vw, 62px);
+}
+.park-concept img {
+  aspect-ratio: 2.5;
+  object-fit: cover;
+}
+.park-concept figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 42px 16px 12px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(transparent, #071e19db);
+  color: #fff;
+  font-size: 13px;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .park-concept img {
+    aspect-ratio: 1.48;
+    object-position: 36% center;
+  }
+  .park-concept figcaption {
+    padding: 34px 10px 10px;
+    font-size: 12px;
+  }
+  .layout-sheet figcaption a {
+    gap: 6px;
+    font-size: 13px;
+  }
 }
 #gallery {
   background: #ece8df;
