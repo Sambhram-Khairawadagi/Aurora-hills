@@ -25,7 +25,7 @@ export function SanctionedLayout({
           ].map(([w, d]) => (
             <button key={d} onClick={() => onOpenEnquiry("Plot size", "Villa plot " + w + "x" + d + " ft")}>
               <span>
-                {w} × {d} <small>ft</small>
+                {w} × {d}
               </span>
               <span>{(w * d).toLocaleString("en-IN")} sq ft</span>
               <ArrowUpRight size={20} />
