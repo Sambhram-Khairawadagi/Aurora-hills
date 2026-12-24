@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Download, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Download, Maximize2, Minus, Plus } from "lucide-react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 export function SanctionedLayout({
   onOpenEnquiry,
@@ -10,13 +12,25 @@ export function SanctionedLayout({
   onOpenEnquiry: (source: string, requirement: string) => void;
   onOpenBrochure: () => void;
 }) {
+  const [zoom, setZoom] = useState(1);
+  const viewport = useRef<HTMLDivElement>(null);
+  function resize(next: number) {
+    const box = viewport.current;
+    if (!box) return;
+    const x = (box.scrollLeft + box.clientWidth / 2) / zoom;
+    const y = (box.scrollTop + box.clientHeight / 2) / zoom;
+    // Apply the new dimensions before centring so the next input can pan immediately.
+    flushSync(() => setZoom(next));
+    box.scrollLeft = x * next - box.clientWidth / 2;
+    box.scrollTop = y * next - box.clientHeight / 2;
+  }
   return (
     <section className="estate-band estate-wrap plot-spread" id="layout">
       <div id="buyer-information">
         <div id="why-aurora" />
         <p className="eyebrow">01 / The layout</p>
         <h2>Villa plot sizes</h2>
-        <p>Choose a size for a personalised quote.</p>
+        <p>Imagine where your verandah would open onto the hillside. Choose a size for a personalised quote.</p>
         <div className="dimensions">
           {[
             [30, 40],
@@ -37,6 +51,58 @@ export function SanctionedLayout({
         </button>
       </div>
       <figure className="layout-sheet">
+        <div className="plan-tools" role="group" aria-label="Layout zoom">
+          <button disabled={zoom === 1} aria-label="Zoom out" onClick={() => resize(zoom - 1)}>
+            <Minus size={18} />
+          </button>
+          <output aria-label="Zoom level">{zoom * 100}%</output>
+          <button disabled={zoom === 4} aria-label="Zoom in" onClick={() => resize(zoom + 1)}>
+            <Plus size={18} />
+          </button>
+          <button disabled={zoom === 1} onClick={() => resize(1)}>
+            Reset
+          </button>
+        </div>
+        <div
+          className="plan-window"
+          ref={viewport}
+          onKeyDown={(event) => {
+            if (zoom === 1 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const dx = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
+            const dy = Number(event.key === "ArrowDown") - Number(event.key === "ArrowUp");
+            if (!dx && !dy) return;
+            event.preventDefault();
+            event.currentTarget.scrollBy(dx * 48, dy * 48);
+          }}
+          tabIndex={0}
+          role="region"
+          aria-label="Illustrated layout"
+          aria-describedby="plan-help"
+        >
+          <a
+            href={zoom === 1 ? "/images/aurora-layout-hd.jpg" : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open illustrated layout in a new tab"
+            style={{ display: "block", width: zoom * 100 + "%" }}
+          >
+            <picture>
+              {zoom >= 3 && <source srcSet="/images/aurora-layout-hd.jpg" />}
+              <source media="(max-width:760px)" srcSet="/images/aurora-layout-mobile.webp" />
+              <Image
+                src="/images/aurora-layout.webp"
+                width={1344}
+                height={1728}
+                unoptimized
+                alt="Illustrated layout of The Aurora Hills with numbered plots, roads and green spaces"
+              />
+            </picture>
+          </a>
+        </div>
+        <p id="plan-help">
+          Zoom in and swipe or use arrow keys to explore. Confirm individual plot sizes and facing with the
+          team.
+        </p>
         <a
           className="layout-print"
           href="/images/aurora-layout-hd.jpg"
@@ -44,16 +110,6 @@ export function SanctionedLayout({
           rel="noopener noreferrer"
           aria-label="Open the high-resolution layout in a new tab to zoom in on plot numbers"
         >
-          <picture>
-            <source media="(max-width:760px)" srcSet="/images/aurora-layout-mobile.webp" />
-            <Image
-              src="/images/aurora-layout.webp"
-              width={1344}
-              height={1728}
-              unoptimized
-              alt="Illustrated layout of The Aurora Hills with numbered plots, roads and green spaces"
-            />
-          </picture>
           <span>
             <Maximize2 size={16} /> View HD layout
           </span>

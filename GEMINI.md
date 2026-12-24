@@ -1,5 +1,12 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 24, 2026 - Homepage design and masterplan safeguards
+
+- Keep the Hillside / Plot layout / Lifestyle links, earthy colours and decorative hillside-lines.svg. Motion is optional and respects reduced motion. Keep planned amenities clearly labelled.
+- SanctionedLayout.tsx uses a zoomable illustration with reset, swipe and keyboard panning. Keep HD loading on demand, the original plan download, and two-field enquiry forms. Plot size buttons request general quotes.
+- Before enabling individual plot selection, match a developer-approved register of plot IDs, dimensions and facing to accurate boundaries on the same plan revision with a defined coordinate reference. Never derive plot facts from the artwork. Availability requires separate current inventory.
+- Regression checks include scripts/lead-flow.test.cjs, scripts/enquiry-browser.test.cjs and scripts/buyer-journey.test.cjs. Set TEST_ORIGIN to the local preview when testing changes.
+
 ## December 19, 2026 — Enquiry regression checks
 
 Run `node scripts/lead-flow.test.cjs` for isolated delivery and attribution checks. With Playwright and Chromium available, run `node scripts/enquiry-browser.test.cjs` to check the deployed homepage at mobile and desktop sizes. Set CHROMIUM_EXECUTABLE_PATH for a custom Chromium installation.

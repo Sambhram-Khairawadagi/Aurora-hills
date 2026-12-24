@@ -111,6 +111,11 @@ export default function HomePage() {
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
       <main>
         <Hero onTour={() => setTour(true)} />
+        <nav className="hill-trail" aria-label="Explore Aurora Hills">
+          <a href="#hero">Hillside</a>
+          <a href="#layout">Plot layout</a>
+          <a href="#amenities">Lifestyle</a>
+        </nav>
         <SanctionedLayout onOpenEnquiry={handleOpenEnquiry} onOpenBrochure={handleOpenBrochure} />
         <Gallery onTour={() => setTour(true)} />
         <Amenities />

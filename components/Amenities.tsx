@@ -30,7 +30,8 @@ export function Amenities() {
           <div>
             <p className="eyebrow">03 / Township</p>
             <h2>Life beyond the plot</h2>
-            <p>Explore 20+ planned amenities. Ask what’s ready when you visit.</p>
+            <p>Picture a morning walk through the park or an evening on the tennis court.</p>
+            <p className="mt-3">Explore 20+ planned amenities. Ask what’s ready when you visit.</p>
           </div>
           <div>
             {groups.map(({ name, icon: Icon, categories }) => (

@@ -1,5 +1,12 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 24, 2026 - Approved homepage and layout viewer
+
+- Added Hillside, Plot layout and Lifestyle navigation, gentle scroll transitions, a forest green and sandstone palette, and decorative contour lines. Preserved the site gallery and identified amenities as planned.
+- Added 100% to 400% layout zoom with touch scrolling, keyboard arrows and reset. The HD illustration loads at 300% or above. Kept the full-resolution link, original download, three size-based quote buttons and existing name and mobile forms.
+- Individual plot selection remains off. The illustrated boundaries and historic label positions are approximate. Verified boundaries, IDs, dimensions and facing are still needed. No availability is inferred.
+- Checked the local mobile and desktop previews, reduced motion, keyboard controls and all seven public pages. Type checking and 67 isolated lead tests passed. Browser tests intercepted submissions. No campaign changes.
+
 ## December 16–19, 2026 — Search visibility and enquiry checks
 
 - Verified the www Search Console property, submitted the seven-page sitemap and requested indexing. Checked page titles, canonical links, structured data and links to the price, size and location guides.

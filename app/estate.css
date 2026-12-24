@@ -8,10 +8,10 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   border-radius: 6px;
 }
 .estate {
-  --pine: #102d25;
+  --pine: #14352b;
   --gold: #b89a62;
-  --paper: #faf8f3;
-  --line: #d8d8ca;
+  --paper: #faf7ef;
+  --line: #dcd1ba;
   color: var(--pine);
   background: var(--paper);
   font-size: 16px;
@@ -394,7 +394,7 @@ html:has(.estate)::-webkit-scrollbar-thumb {
   font-weight: 600;
   color: #dfc496;
   text-transform: uppercase;
-  letter-spacing: .15em;
+  letter-spacing: 0.15em;
 }
 .footer-partners > div {
   display: flex;
@@ -1225,5 +1225,151 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 @media (max-height: 620px) and (max-width: 760px) {
   .estate .vista h1 {
     font-size: 44px;
+  }
+}
+
+/* The lines are a decorative hillside motif, independent of the plan. */
+.hill-trail,
+.why-hills {
+  position: relative;
+  isolation: isolate;
+}
+.hill-trail::before,
+.why-hills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: url(/images/hillside-lines.svg) right center / cover no-repeat;
+  opacity: 0.24;
+  mask-image: linear-gradient(to right, black, #0003 28%, #0003 72%, black);
+}
+.hill-trail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 4vw, 54px) 3%;
+  background: linear-gradient(#f1ebdf, var(--paper));
+}
+.hill-trail a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  font:
+    600 clamp(18px, 3vw, 34px) / 1.2 var(--font-vintage),
+    Georgia,
+    serif;
+}
+.hill-trail a + a::before {
+  content: "";
+  width: clamp(14px, 9vw, 165px);
+  margin-inline: clamp(5px, 2vw, 32px);
+  height: 1px;
+  background: #ac8150;
+}
+.hill-trail a:hover {
+  color: #884323;
+}
+.estate .plot-spread {
+  padding-top: clamp(18px, 3vw, 48px);
+}
+.estate #gallery {
+  background: #eee8db;
+}
+.why-hills::before {
+  background-position: left bottom;
+  background-size: max(65%, 420px) auto;
+  opacity: 0.18;
+  mask-image: linear-gradient(to left, transparent, black);
+}
+.estate :is(a, button, summary, .plan-window):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #bd8653;
+}
+.plan-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-block: 6px;
+  font-size: 14px;
+}
+.plan-tools button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: #ece4d3;
+  color: var(--pine);
+}
+.plan-tools button:last-child {
+  margin-left: auto;
+  border-radius: 24px;
+  padding-inline: 16px;
+}
+.plan-tools button:disabled {
+  background: transparent;
+  color: #6f685d;
+  cursor: default;
+}
+.plan-tools button:enabled:hover {
+  background: var(--pine);
+  color: white;
+}
+.plan-tools output {
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.plan-window {
+  width: 100%;
+  aspect-ratio: 7/9;
+  overflow: auto;
+  border-radius: 5px;
+  background: #efe8d8;
+}
+.plan-window img {
+  width: 100%;
+  height: auto;
+}
+#plan-help {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 12px;
+  color: #40534b;
+}
+@media (max-width: 420px) {
+  .hill-trail a + a::before {
+    width: 5vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes hillside-enter {
+      from {
+        opacity: 0.72;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .hill-trail a,
+    #buyer-information,
+    .gallery-heading,
+    .park-concept,
+    .why-hills .estate-pair {
+      animation: hillside-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .estate :focus-within:is(#buyer-information, .gallery-heading, .estate-pair),
+    .hill-trail a:focus-visible {
+      animation: none;
+    }
   }
 }
