@@ -4,7 +4,7 @@ import { PlotQuote } from "@/components/PlotQuote";
 import { pageMetadata } from "@/lib/seo";
 
 const description =
-  "A garden beside the kitchen, a shaded verandah or room for a second car? Start with the way you want to live at Sunset Viewpoint in Kelgeri. Villa plots at Aurora Hills start at ₹42 lakh for land only.";
+  "The Aurora Hills offers residential villa plots at Sunset Viewpoint, Kelgeri, Dharwad, in North Karnataka. Land prices start at ₹42 lakh, subject to availability. Villa construction is separate.";
 export const metadata = pageMetadata(
   "/plots-in-dharwad",
   "Plots for Sale in Dharwad | Prices, Sizes & Buying Guide",
@@ -71,7 +71,7 @@ export default function PlotsInDharwadPage() {
         <h2>Planning a visit from out of town?</h2>
         <p className="mt-4 max-w-3xl">
           If you’re travelling from Bengaluru or elsewhere in North Karnataka, shortlist plots before you
-          leave. Free pickup in Hubballi or Dharwad is available by arrangement. The team will call to confirm
+          leave. <Link href="/aurora-hills-location" className="underline">Check driving times and pickup options</Link> from Hubballi or Dharwad. The team will call to confirm
           your time and meeting point.
         </p>
         <Link href="/#site-visit" className="guide-action">

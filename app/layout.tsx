@@ -43,7 +43,7 @@ const kannada = localFont({
 });
 
 const siteTitle = "Aurora Hills Dharwad | Premium Villa Plots From ₹42 Lakh";
-const siteDescription = "Explore premium township villa plots in Dharwad from ₹42 lakh. Compare 30x40, 30x50 and 40x60 ft sizes, review project details and arrange a guided site visit.";
+const siteDescription = "Villa plots for sale at Sunset Viewpoint, Kelgeri, Dharwad from ₹42 lakh for land only. Compare 30×40, 30×50 and 40×60 plots and plan a site visit.";
 
 export const metadata: Metadata = {
   title: siteTitle,
@@ -89,7 +89,12 @@ export default function RootLayout({
       "@type": "Place",
       "@id": "https://www.theaurorahills.com/#place",
       "name": "The Aurora Hills, Dharwad",
-      "description": "Premium township villa plots in Dharwad. Plot sizes include 30x40, 30x50 and 40x60 ft. Project starting price is INR 42 lakh; individual availability and quotations require confirmation.",
+      "alternateName": "Aurora Hills Dharwad",
+      "description": "Villa plots at Sunset Viewpoint in Kelgeri, Dharwad, developed by Sai Smruti Developers. The ₹42 lakh starting price covers land only and depends on availability.",
+      "url": "https://www.theaurorahills.com/",
+      "image": "https://www.theaurorahills.com/images/gallery/oct-main-boulevard-water-tank.webp",
+      "telephone": "+91-8970198701",
+      "geo": { "@type": "GeoCoordinates", "latitude": 15.4288385, "longitude": 74.9736749 },
       "hasMap": projectMap,
       "address": {
         "@type": "PostalAddress",
@@ -114,7 +119,7 @@ export default function RootLayout({
 };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" className="scroll-smooth">
       <head>
         {/* Google tag (gtag.js) */}
         <script

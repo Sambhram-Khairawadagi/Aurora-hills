@@ -9,7 +9,10 @@ export function LocationConnectivity({ onVisit }: { onVisit: () => void }) {
         <div>
           <p className="eyebrow">04 / Location</p>
           <h2>Visit Sunset Viewpoint</h2>
-          <p>Kelgeri, Dharwad · Free pickup by arrangement from Hubballi and Dharwad.</p>
+          <p>
+            <a className="underline underline-offset-4" href="/aurora-hills-location">Directions to Kelgeri, Dharwad</a>
+            {" · "}Free pickup by arrangement from Hubballi and Dharwad.
+          </p>
           <DriveTimes />
           <div className="estate-links">
             <button className="estate-btn" onClick={onVisit}>

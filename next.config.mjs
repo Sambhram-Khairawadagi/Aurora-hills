@@ -3,6 +3,16 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: true }];
+  },
+  async headers() {
+    // Keep the fact sheets accessible while directing Google searchers to the buyer pages.
+    return ["/llms.txt", "/llms-full.txt"].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "googlebot: noindex" }],
+    }));
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

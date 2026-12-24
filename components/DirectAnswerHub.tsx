@@ -1,22 +1,24 @@
 "use client";
 
 import React from "react";
+import { CONTACT_NUMBERS } from "@/lib/projectData";
+import { trackPhoneClick } from "@/lib/gtag";
 const BUYER_FAQS = [
   {
     id: "charges",
-    query: "What does the price include?",
+    query: "Does ₹42 lakh include a villa?",
     capsule:
-      "The quoted price covers the plot. Ask for a written breakdown of registration, taxes, development fees and maintenance. Villa construction is separate.",
+      "No. Aurora Hills villa plots in Dharwad start at ₹42 lakh for land only, subject to availability. Ask for a written quote showing registration, taxes, development fees and maintenance separately.",
   },
   {
     id: "papers",
-    query: "Which documents can I review?",
+    query: "Which plot documents can I review?",
     capsule:
       "Request the HDUDA layout approval, NA conversion, KJP and title papers for your chosen plot. Review them with your adviser before booking.",
   },
   {
     id: "loan",
-    query: "Can I finance my plot?",
+    query: "Can I get a loan for a plot at Aurora Hills?",
     capsule:
       "Ask your lender which plots qualify, the down payment required and the repayment terms. Approval rests with your lender.",
   },
@@ -37,6 +39,11 @@ export const DirectAnswerHub = ({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "@id": "https://www.theaurorahills.com/#faq",
+          url: "https://www.theaurorahills.com/",
+          name: "The Aurora Hills villa plots in Dharwad",
+          isPartOf: { "@id": "https://www.theaurorahills.com/#website" },
+          about: { "@id": "https://www.theaurorahills.com/#place" },
+          inLanguage: "en-IN",
           mainEntity: BUYER_FAQS.map((answer) => ({
             "@type": "Question",
             name: answer.query,
@@ -53,6 +60,14 @@ export const DirectAnswerHub = ({
             {answer.query}
           </summary>
           <p className="aeo-answer-capsule text-base text-gray-700 leading-relaxed mt-3">{answer.capsule}</p>
+          {answer.id === "charges" && (
+            <a className="inline-flex items-center min-h-11 underline" href="/plot-prices-in-dharwad">Compare plot costs</a>
+          )}
+          {answer.id === "papers" && (
+            <a className="inline-flex items-center min-h-11 underline"
+              href={"tel:+91" + CONTACT_NUMBERS[0].replace(/\s/g, "")}
+              onClick={() => trackPhoneClick(CONTACT_NUMBERS[0])}>Call to request plot documents</a>
+          )}
         </details>
       ))}
       {(onOpenEnquiry || onOpenSiteVisit) && (

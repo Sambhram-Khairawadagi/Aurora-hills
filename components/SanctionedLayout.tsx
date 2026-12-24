@@ -30,7 +30,10 @@ export function SanctionedLayout({
         <div id="why-aurora" />
         <p className="eyebrow">01 / The layout</p>
         <h2>Villa plot sizes</h2>
-        <p>Imagine where your verandah would open onto the hillside. Choose a size for a personalised quote.</p>
+        <p>
+          <a href="/plot-sizes-in-dharwad" className="underline underline-offset-4">Compare plot sizes</a>
+          {" "}or select a size for a personalised quote.
+        </p>
         <div className="dimensions">
           {[
             [30, 40],
