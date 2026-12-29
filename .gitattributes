@@ -1,0 +1,3 @@
+# Preserve generated bundles and HDR data byte-for-byte across platforms.
+public/township/viewer/assets/* binary linguist-generated=true
+public/township/assets/hdris/*.hdr binary

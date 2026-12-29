@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, MapPin, CalendarDays } from "lucide-react";
+import { Box, MapPin, CalendarDays } from "lucide-react";
 import { HeroLeadCard } from "./HeroLeadCard";
 
 export function Hero({ onVisit }: { onVisit: () => void }) {
@@ -30,8 +30,8 @@ export function Hero({ onVisit }: { onVisit: () => void }) {
             Premium villa plots from <strong>₹42 lakh</strong> <span>Land only</span>
           </p>
           <div className="vista-links">
-            <a href="#layout">
-              View plot sizes <ArrowDownRight size={19} />
+            <a href="/explore-3d">
+              <Box size={18} /> Explore in 3D
             </a>
             <button onClick={onVisit} aria-haspopup="dialog">
               <span>

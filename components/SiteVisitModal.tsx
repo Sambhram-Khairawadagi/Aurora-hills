@@ -11,13 +11,15 @@ import { VisitChoices } from "./VisitChoices";
 interface SiteVisitModalProps {
   isOpen: boolean;
   onClose: () => void;
+  tourReference?: string;
 }
 
-export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose }) => {
+export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose, tourReference }) => {
+  const origin = tourReference ? "3D tour site visit" : "Site Visit Modal";
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    requirement: "Site Visit Request",
+    requirement: tourReference ? "Site Visit Request · " + tourReference : "Site Visit Request",
   });
 
   const [loading, setLoading] = useState(false);
@@ -45,14 +47,14 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
       const utmParams = getStoredUtm();
       const finalSource = utmParams.utm_source
         ? `${utmParams.utm_source} Site Visit (${utmParams.utm_campaign || "Website"})`
-        : "Site Visit Modal";
+        : origin;
 
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          form_origin: "Site Visit Modal",
+          form_origin: origin,
           message: "Call to arrange a site visit. Date, time and pickup are unconfirmed.",
           name: finalName,
           phone: cleanPhone,
@@ -85,7 +87,7 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
           <X size={19} />
         </button>
         <h3>Visit Aurora Hills</h3>
-        {!submitted && <p>Sunset Viewpoint, Kelgeri, Dharwad · Land from ₹42 lakh. We’ll call to confirm your tour and free pickup from Hubballi or Dharwad.</p>}
+        {!submitted && <p>{tourReference && <strong>{tourReference} · </strong>}Sunset Viewpoint, Kelgeri, Dharwad · Land from ₹42 lakh. We’ll call to confirm your tour and free pickup from Hubballi or Dharwad.</p>}
 
         {submitted ? (
           <div className="text-center py-8 space-y-4 animate-fade-in">

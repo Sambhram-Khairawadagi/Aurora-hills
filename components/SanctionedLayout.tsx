@@ -52,6 +52,10 @@ export function SanctionedLayout({
         <button className="brochure-link" onClick={onOpenBrochure}>
           <Download size={17} /> Project brochure
         </button>
+        <div className="tour-action">
+          <a href="/explore-3d">Explore the layout in 3D <ArrowUpRight size={18} /></a>
+          <small>Illustrative plot positions. Ask us to confirm availability.</small>
+        </div>
       </div>
       <figure className="layout-sheet">
         <div className="plan-tools" role="group" aria-label="Layout zoom">

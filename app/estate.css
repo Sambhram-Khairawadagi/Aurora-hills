@@ -1384,3 +1384,34 @@ html:has(.estate)::-webkit-scrollbar-thumb {
     }
   }
 }
+
+.estate .tour-action { margin-top: 20px; }
+.estate .tour-action a {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 32px;
+  min-height: 48px; padding: 12px 20px; color: #fffaf0; background: #102f26;
+  font-size: 15px; line-height: 1.4; font-weight: 600; text-decoration: none;
+}
+.estate .tour-action a:hover { background: #265644; }
+.estate .tour-action a svg { flex: none; }
+.estate .tour-action small { display: block; margin-top: 8px; font-size: 13px; }
+.tour-page {
+  position: fixed; inset: 0; height: 100vh; height: 100dvh; display: flex;
+  flex-direction: column; background: #102f26; color: #fffaf0;
+}
+.tour-page header {
+  padding: env(safe-area-inset-top) 16px 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; text-align: center; font-size: 13px;
+}
+.tour-page header span { color: #e5dbc5; line-height: 1.35; }
+.tour-page a { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.tour-page a:hover, .tour-wait a { text-decoration: underline; text-underline-offset: 4px; }
+.tour-page iframe { width: 100%; flex: 1; min-height: 0; border: none; }
+.tour-wait {
+  position: absolute; bottom: 12%; align-self: center; border-radius: 16px;
+  background: #102f26; padding: 4px 16px; display: flex; flex-wrap: wrap;
+  gap: 0 12px; justify-content: center; align-items: center; font-size: 14px;
+}
+@media(max-width: 680px) {
+  .tour-page header { flex-wrap: wrap; gap: 0; padding-bottom: 6px; }
+  .tour-page header span { order: 3; width: 100%; font-size: 11px; }
+}

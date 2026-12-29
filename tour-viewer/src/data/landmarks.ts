@@ -1,0 +1,42 @@
+export const LANDMARKS: Array<Pick<import('../types/aurora').Landmark,'name'|'dist'|'id'|'iconKey'|'modelPos'|'action'>> = [
+  {
+    id: 'entry',
+    name: 'Main Entrance',
+    dist: '30m Road',
+    iconKey: 'gate',
+    modelPos: [0, -35.8],
+    action: 'entrance',
+  },
+  {
+    id: 'tank',
+    name: 'Hilltop Reservoir',
+    dist: 'Overhead Tank',
+    iconKey: 'tank',
+    modelPos: [44, -22],
+    action: 'tank',
+  },
+  {
+    id: 'park',
+    name: 'Planned park',
+    dist: 'Plot 99',
+    iconKey: 'park',
+    modelPos: [21.25, 39.25],
+    action: 'park',
+  },
+  {
+    id: 'club',
+    name: 'Clubhouse Concept',
+    dist: 'Plot 100',
+    iconKey: 'club',
+    modelPos: [16.8, 56.2],
+    action: 'club',
+  },
+  {
+    id: 'nh',
+    name: 'NH 48 / NH 67',
+    dist: 'Approach',
+    iconKey: 'highway',
+    modelPos: [-88, -6],
+    action: 'nh',
+  },
+];

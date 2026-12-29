@@ -1,4 +1,4 @@
-import { Trees, Dumbbell, Users, UtilityPole } from "lucide-react";
+import { ArrowUpRight, Trees, Dumbbell, Users, UtilityPole } from "lucide-react";
 import Image from "next/image";
 import { AMENITIES_DATA } from "@/lib/projectData";
 
@@ -32,6 +32,9 @@ export function Amenities() {
             <h2>Life beyond the plot</h2>
             <p>Picture a morning walk through the park or an evening on the tennis court.</p>
             <p className="mt-3">Explore 20+ planned amenities. Ask what’s ready when you visit.</p>
+            <div className="tour-action">
+              <a href="/explore-3d?view=clubhouse">See the proposed clubhouse in 3D <ArrowUpRight size={18} /></a>
+            </div>
           </div>
           <div>
             {groups.map(({ name, icon: Icon, categories }) => (

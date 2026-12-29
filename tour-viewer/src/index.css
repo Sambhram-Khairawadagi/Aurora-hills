@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #102F26;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-kannada {
+  font-family: 'Noto Sans Kannada', 'Inter', sans-serif;
+}
+
+.luxury-panel {
+  background: rgba(247, 244, 237, 0.90);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid rgba(16, 47, 38, 0.14);
+  box-shadow: 0 12px 32px rgba(16, 47, 38, 0.16);
+}
+
+.luxury-dark {
+  background: rgba(16, 47, 38, 0.90);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid rgba(190, 155, 97, 0.34);
+  box-shadow: 0 14px 36px rgba(10, 22, 18, 0.36);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(32, 40, 34, 0.25);
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+}
+@supports (scrollbar-width: none) {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media(max-width:1100px){
+ header:has(.brandBar) nav{max-width:36vw;overflow-x:auto}
+ header:has(.brandBar) .leading-tight{display:none}
+}
+@media(max-width:800px){
+ .findPlot{position:fixed;left:12px;right:12px;top:70px;z-index:60}
+ .findPlot input{flex:1;min-width:0;font-size:16px}
+ header:has(.brandBar) .brandBar{padding:5px}
+}
+@media(max-width:370px){header .brandBar{display:none}header:has(.brandBar){justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lens{position:fixed;bottom:90px;left:14px;z-index:20;color:#fff;display:flex;align-items:center;padding:6px;gap:12px;font-size:14px;text-align:left;background:#102f26ed;border:1px solid #efe4c855;border-radius:18px;cursor:pointer}
+.lens img{width:76px;height:56px;object-fit:cover;border-radius:12px}.lens small{display:block;font-size:10px;color:#eddbaf;margin-right:12px}
+.lensDialog{margin:auto;background:#faf8f0;color:#102f26;width:min(860px,94vw);max-height:92dvh;border-radius:24px;overflow:auto}
+.lensDialog::backdrop{background:#0d261fcf}.lensDialog img{width:100%;height:min(54dvh,55vw);object-fit:contain;background:#0c211b}
+.lensDialog section{padding:20px}.lensDialog h2{font:32px Georgia;margin:5px 0}.lensDialog p{font-size:13px}
+.lensDialog div{display:flex;gap:8px;margin-top:18px}.lensDialog button{cursor:pointer;min-width:44px;height:44px;border:1px solid #b6bdae;border-radius:24px}
+.lensDialog div button:last-child{margin-left:auto;background:#102f26;color:white;padding:0 18px;font-size:14px}
+.lensDialog .exit{position:absolute;top:14px;right:14px;background:white;font-size:24px}
+@media(max-width:760px){.lens{bottom:calc(80px + env(safe-area-inset-bottom));font-size:12px;padding-right:10px;gap:8px}.lens img{width:42px;height:34px}.lens small{display:none}.lensDialog h2{font-size:25px}}
+@media(max-height:460px){.lens{display:none}}
+
+.suggestions{position:absolute;top:calc(100% + 8px);width:min(84vw,300px);max-height:40dvh;overflow:auto;right:0;padding:10px;background:#faf9f2;border-radius:16px;color:#123428;box-shadow:0 8px 40px #091b1740}
+.suggestions button{display:block;text-align:left;width:100%;min-height:44px;padding:7px;font-size:13px;border-bottom:1px solid #ddd;cursor:pointer}
+.suggestions button:is(:focus,:hover){background:#efe4ca}
+@media(min-width:801px){.findPlot{position:fixed;top:12px;right:12px;z-index:50}}
+@media(max-width:767px){.compareDock{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:32}.compareDock:has(button:first-child[title]){display:none}}
