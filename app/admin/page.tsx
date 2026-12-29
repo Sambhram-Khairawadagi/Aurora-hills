@@ -79,7 +79,7 @@ export default function AdminPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        localStorage.setItem("aurora_admin_token", "authenticated_aurora_2026");
+        setPassword("");
         setIsAuthenticated(true);
         fetchDashboardData();
       } else {
@@ -92,7 +92,9 @@ export default function AdminPage() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (!(await fetch("/api/admin/auth",{method:"DELETE"})).ok) return;
+    setLeads([]); setSiteVisits([]); setSelectedLead(null);
     localStorage.removeItem("aurora_admin_token");
     setIsAuthenticated(false);
     setPassword("");
@@ -324,13 +326,13 @@ export default function AdminPage() {
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-forest-300 mb-2">
-                Administrator PIN / Password
+                Staff password
               </label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter admin password (e.g. admin123 or aurora2026)"
+                placeholder="Enter staff password"
                 className="w-full bg-forest-950 border border-forest-800 rounded-xl px-4 py-3 text-white placeholder-forest-500 focus:outline-none focus:border-gold-500 transition-colors"
                 required
               />
@@ -414,6 +416,7 @@ export default function AdminPage() {
             <ExternalLink className="w-3.5 h-3.5" />
             View Live Site
           </a>
+          <a className="text-sm text-white underline" href="/admin/plots">Plot register</a>
           <button
             onClick={handleLogout}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-950/60 hover:bg-red-900 border border-red-800/80 text-red-300 text-xs font-medium transition-colors"

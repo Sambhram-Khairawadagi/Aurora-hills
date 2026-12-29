@@ -1,3 +1,4 @@
+import { watchPlotStatus } from './store/plotStatus';
 import {CAMERA_PRESETS} from './data/layoutGeometry';
 import {SiteLens} from './components/ui/SiteLens';
 import { Component, useCallback, useEffect, useState, type ReactNode } from 'react';
@@ -45,6 +46,7 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 }
 
 export function App() {
+  useEffect(watchPlotStatus, []);
   const [ready, setReady] = useState(false);
   const handleReady = useCallback(() => {
     setReady(true);

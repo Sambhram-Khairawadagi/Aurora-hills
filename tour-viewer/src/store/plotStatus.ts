@@ -1,0 +1,56 @@
+import { useAuroraStore } from './useAuroraStore';
+import type { PlotStatus } from '../types/aurora';
+
+const allowed = ['Pending','Available','Booked','Sold'];
+
+function apply(status:Map<string,PlotStatus>) {
+  const state = useAuroraStore.getState();
+  const plots = state.plots.map(p=>{
+    if (p.kind !== 'plot') return p;
+    const next = status.get(p.id) ?? 'Pending';
+    return p.status===next ? p : {...p,status:next};
+  });
+  if (plots.every((p,i)=>p===state.plots[i])) return;
+  const villaPlotIds = state.villaPlotIds.filter(id=>['Pending','Available'].includes(status.get(id)??'Pending'));
+  useAuroraStore.setState({plots,villaPlotIds});
+}
+
+export function watchPlotStatus() {
+  let current:AbortController | undefined;
+  let done=false;
+  async function update() {
+    if (done || document.hidden || current) return;
+    const controller=new AbortController();
+    current=controller;
+    const timeout=setTimeout(()=>controller.abort(),8500);
+    try {
+      const response=await fetch('/api/plot-status',{credentials:'omit',signal:controller.signal});
+      if (!response.ok) throw new Error();
+      const data=await response.json();
+      const map=new Map<string,PlotStatus>();
+      for (const p of data.plots) {
+        if (typeof p.id!=='string' || !allowed.includes(p.status) || map.has(p.id)) throw new Error();
+        map.set(p.id,p.status);
+      }
+      if (!done && current===controller) apply(map);
+    } catch {
+      if (!done && current===controller) apply(new Map());
+    } finally {
+      clearTimeout(timeout);
+      if(current===controller) current=undefined;
+    }
+  }
+  function visibility() {
+    if(document.hidden) {current?.abort();current=undefined;}
+    else void update();
+  }
+  const interval=setInterval(update,20000);
+  document.addEventListener('visibilitychange',visibility);
+  window.addEventListener('focus',update);
+  void update();
+  return ()=>{
+    done=true;current?.abort();clearInterval(interval);
+    document.removeEventListener('visibilitychange',visibility);
+    window.removeEventListener('focus',update);
+  };
+}

@@ -1,0 +1,27 @@
+.root{min-height:100dvh;background:#f6f5ef;color:#11362b;font-size:16px;padding-bottom:60px}
+.root header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.root header{background:#0f342b;color:#fff;padding:22px max(5%,calc(50% - 480px))}
+.root small{font-size:10px;letter-spacing:.2em;color:#e7ce97}
+.root section{margin:auto;width:min(90%,960px)}
+.root h1,.root h2{font:normal clamp(30px,5vw,43px)/1.25 Georgia,serif}
+.root h2,.root h3{margin:22px 0 10px}
+.root h3{font-weight:bold}
+.root p{font-size:14px;margin:16px 0;line-height:1.6}
+.root p[role]:not(:empty){background:#f2e6ce;color:#543711;padding:14px;border-radius:10px}
+.root form{max-width:760px;margin:24px auto;padding:clamp(16px,4vw,40px);border:1px solid #dddace;border-radius:18px;background:white}
+.root .login{max-width:430px;margin:8vh auto}
+.root button,.root input,.root textarea,.root select{padding:10px 14px;min-height:46px;border-radius:10px;border:1px solid #9fac9e;color:#12362a;background:white;max-width:100%}
+.root button,.root a{font-size:14px;font-weight:600}
+.root a{text-decoration:underline}
+.root button:disabled{opacity:.55;cursor:wait}
+.root button:hover:enabled{border-color:#836225;background:#fff4dc;color:#503407}
+.root label{display:grid;gap:6px;font-weight:600;font-size:14px;min-width:0}
+.root input,.root textarea,.root select{line-height:1.4;font-size:16px;font-weight:400;min-width:0;width:100%}
+.root .primary{background:#12362a;color:white;width:100%;margin-top:20px}
+.grid,.plots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));margin-top:20px}
+.plots{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.plots button{font-size:12px;color:#59615d;padding:12px 4px}
+.plots strong{display:block;font-size:19px}
+.plots [data-state=Sold]{background:#fae8e3;color:#852a24}
+.plots [data-state=Booked]{background:#fff0d0;color:#7b4500}
+.plots [data-state=Available]{background:#e0f1df;color:#14512c}

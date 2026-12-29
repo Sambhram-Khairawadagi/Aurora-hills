@@ -11,6 +11,10 @@ async function check(browser,mobile) {
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==origin)return route.abort();
    if(u.pathname.startsWith("/township/"))assets.push(u.pathname);
+   if(u.pathname==="/api/plot-status"){
+     assert.equal(req.method(),"GET");
+     return route.fulfill({json:{plots:[{id:"22",status:"Available"}]}});
+   }
    if(u.pathname==="/api/leads"&&req.method()==="POST"){
      leads.push(req.postDataJSON());
      return route.fulfill({json:{success:true,lead_id:"isolated-preview"}});
@@ -39,6 +43,7 @@ async function check(browser,mobile) {
    await btn("Search plots").click();
    await tour.getByRole("textbox").fill("22");
    await tour.getByRole("textbox").press("Enter");
+   await tour.locator("aside[aria-label='Plot 22 details']").getByText(/Available/).first().waitFor();
    if(mobile)await btn("Details & photos").click();
    await btn("Villa").click();
    await page.waitForTimeout(1500);

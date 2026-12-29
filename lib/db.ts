@@ -20,29 +20,10 @@ function getDatabaseUrl(): string {
   if (isServerless) {
     const tmpDbPath = path.join(os.tmpdir(), "dev.db");
 
-    // Seed /tmp/dev.db from existing dev.db if not already created
+    // Production instances must only seed from a schema-only template.
     if (!fs.existsSync(tmpDbPath)) {
-      const candidates = [
-        path.join(process.cwd(), "prisma", "dev.db"),
-        path.join(process.cwd(), "dev.db"),
-        path.join(__dirname, "dev.db"),
-        path.join(__dirname, "..", "prisma", "dev.db"),
-      ];
-
-      for (const candidate of candidates) {
-        if (fs.existsSync(candidate)) {
-          try {
-            fs.copyFileSync(candidate, tmpDbPath);
-            try {
-              fs.chmodSync(tmpDbPath, 0o666);
-            } catch (_) {}
-            console.log(`[db] Initialized writable database at ${tmpDbPath} from ${candidate}`);
-            break;
-          } catch (copyErr) {
-            console.error(`[db] Failed copying ${candidate} to ${tmpDbPath}:`, copyErr);
-          }
-        }
-      }
+      const template = path.join(process.cwd(), "prisma", "empty.db");
+      fs.copyFileSync(template, tmpDbPath);
     }
 
     return `file:${tmpDbPath}`;

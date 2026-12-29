@@ -1,33 +1,39 @@
 import { jwtVerify, SignJWT } from "jose";
-import bcrypt from "bcryptjs";
+import { cookies, headers } from "next/headers";
+import { NextResponse } from "next/server";
+import { createHmac } from "node:crypto";
+import { verifier } from "./staff-verifier";
 
-// Ensure you set this in your environment variables in production!
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_aurora_secret_2026";
-const key = new TextEncoder().encode(JWT_SECRET);
+export const sessionCookie = "aurora_staff";
+export const lifetime = 4 * 3600;
 
-export async function signAdminToken() {
-  const token = await new SignJWT({ role: "admin" })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("24h")
-    .sign(key);
-  return token;
+function signingKey() {
+  const key = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!key || (process.env.VERCEL && process.env.VERCEL_ENV !== "production")) throw new Error("Staff access disabled");
+  return createHmac("sha256",key).update("aurora/session/v1/" + verifier).digest();
 }
 
-export async function verifyAdminToken(token: string) {
+export function trustedOrigin() {
+  const origin = headers().get("origin");
+  if (process.env.VERCEL) return origin === "https://www.theaurorahills.com";
+  return !!origin && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin) && new URL(origin).host === headers().get("host");
+}
+
+export function signAdminToken() {
+  return new SignJWT({role:"admin"}).setProtectedHeader({alg:"HS256"})
+    .setAudience("aurora-staff").setIssuedAt().setExpirationTime("4h").sign(signingKey());
+}
+
+export async function authenticated() {
+  const token = cookies().get(sessionCookie)?.value;
+  if (!token) return false;
   try {
-    const { payload } = await jwtVerify(token, key);
+    const {payload} = await jwtVerify(token, signingKey(), {audience:"aurora-staff", algorithms:["HS256"]});
     return payload.role === "admin";
-  } catch (error) {
-    return false;
-  }
+  } catch { return false; }
 }
 
-// Helper to hash passwords (can be used if a DB is added for admin users)
-export async function hashPassword(password: string) {
-  return await bcrypt.hash(password, 10);
-}
-
-export async function verifyPassword(password: string, hash: string) {
-  return await bcrypt.compare(password, hash);
+export async function guard(write = false) {
+  if (!(await authenticated())) return NextResponse.json({error:"Please sign in."},{status:401});
+  if (write && !trustedOrigin()) return NextResponse.json({error:"Invalid origin."},{status:403});
 }

@@ -5,7 +5,7 @@ import { EnquiryModal } from "@/components/EnquiryModal";
 import { SiteVisitModal } from "@/components/SiteVisitModal";
 import { getStoredUtm } from "@/lib/utm";
 
-type Request = { kind: "visit" | "quote"; plot: string };
+type Request = { kind: "visit" | "quote" | "callback"; plot: string | null };
 const validPlot = (id: unknown): id is string =>
   typeof id === "string" && /^[1-9]\d{0,2}$/.test(id) && Number(id) <= 391;
 
@@ -32,6 +32,9 @@ export function TownshipTour() {
       if (data?.type === "aurora-ready") {
         window.clearTimeout(deadline);
         setStatus("ready");
+      } else if (data?.type === "aurora-enquiry" && data.plot === null &&
+          (data.kind === "callback" || data.kind === "visit")) {
+        setRequest({ kind: data.kind, plot: null });
       } else if (data?.type === "aurora-enquiry" && validPlot(data.plot)
           && (data.kind === "visit" || data.kind === "quote")) {
         setRequest({ kind: data.kind, plot: data.plot });
@@ -46,7 +49,7 @@ export function TownshipTour() {
   }, []);
 
   const close = () => setRequest(null);
-  const reference = request?.plot === "99" ? "Garden park" : request?.plot === "100" ? "Proposed clubhouse" : "Plot #" + request?.plot;
+  const reference = !request?.plot ? "Other available plots" : request?.plot === "99" ? "Garden park" : request?.plot === "100" ? "Proposed clubhouse" : "Plot #" + request?.plot;
   return (
     <main className="tour-page">
       <header>
@@ -63,6 +66,7 @@ export function TownshipTour() {
         </div>
       )}
       {request?.kind === "visit" && <SiteVisitModal isOpen onClose={close} tourReference={reference} />}
+      {request?.kind === "callback" && <EnquiryModal isOpen onClose={close} source="3D tour alternatives" defaultRequirement="Other available plots" />}
       {request?.kind === "quote" && <EnquiryModal isOpen onClose={close} source="3D tour quote" defaultRequirement={reference + " · Written quote"} />}
     </main>
   );

@@ -1,7 +1,11 @@
+import { guard } from "@/lib/auth";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
+  const denied = await guard(false);
+  if (denied) return denied;
   try {
     const leads = await db.lead.findMany({
       orderBy: { createdAt: "desc" },
@@ -13,6 +17,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await guard(true);
+  if (denied) return denied;
   try {
     const data = await req.json();
     const newLead = await db.lead.create({

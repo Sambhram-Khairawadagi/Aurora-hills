@@ -1,7 +1,11 @@
+import { guard } from "@/lib/auth";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+  const denied = await guard(true);
+  if (denied) return denied;
   try {
     const { id } = params;
     const data = await req.json();
@@ -20,6 +24,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+  const denied = await guard(true);
+  if (denied) return denied;
   try {
     const { id } = params;
     await db.lead.delete({

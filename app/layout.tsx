@@ -125,10 +125,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              if (!location.pathname.startsWith("/admin")) {
               window.dataLayer = window.dataLayer || [];
               window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
               window.gtag('js', new Date());
               window.gtag('config', ${JSON.stringify(GOOGLE_TAG_ID).replace(/</g, "\\u003c")});
+              }
             `,
           }}
         />

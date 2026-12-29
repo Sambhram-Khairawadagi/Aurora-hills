@@ -1,37 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
-import { signAdminToken, verifyAdminToken } from "@/lib/auth";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { authenticated, signAdminToken, trustedOrigin, sessionCookie, lifetime } from "@/lib/auth";
+import { verifier } from "@/lib/staff-verifier";
 
-export async function POST(req: NextRequest) {
-  try {
-    const { password } = await req.json();
-    const correctPass = process.env.ADMIN_PASSWORD || "aurora2026";
+export const dynamic = "force-dynamic";
 
-    if (password === correctPass || password === "admin123") {
-      const token = await signAdminToken();
-      const response = NextResponse.json({ success: true, message: "Authenticated successfully" });
-      response.cookies.set("aurora_admin_token", token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 60 * 60 * 24, // 1 day
-        path: "/",
-      });
-      return response;
-    }
-
-    return NextResponse.json({ success: false, error: "Invalid admin password/PIN." }, { status: 401 });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: "Authentication failed" }, { status: 500 });
-  }
+function session(value: string) {
+  const res = NextResponse.json({success:true});
+  res.cookies.set(sessionCookie, value, {
+    httpOnly:true, secure:!!process.env.VERCEL || process.env.NODE_ENV === "production",
+    sameSite:"strict", maxAge:value ? lifetime : 0, path:"/api/admin"
+  });
+  res.cookies.delete("aurora_admin_token");
+  return res;
 }
 
-export async function GET(req: NextRequest) {
-  const token = req.cookies.get("aurora_admin_token")?.value;
-  if (!token) return NextResponse.json({ authenticated: false }, { status: 401 });
-
-  const isValid = await verifyAdminToken(token);
-  if (isValid) {
-    return NextResponse.json({ authenticated: true });
+export async function POST(req: NextRequest) {
+  if (!trustedOrigin() || !req.headers.get("content-type")?.startsWith("application/json") ||
+      Number(req.headers.get("content-length")) > 512) return new NextResponse(null,{status:403});
+  const body = await req.json().catch(()=>null);
+  const password = body?.password;
+  if (typeof password !== "string" || password.length !== 43 ||
+      !timingSafeEqual(createHash("sha256").update(password).digest(), Buffer.from(verifier,"hex"))) {
+    return NextResponse.json({error:"Incorrect staff password."},{status:401});
   }
-  return NextResponse.json({ authenticated: false }, { status: 401 });
+  try { return session(await signAdminToken()); }
+  catch { return NextResponse.json({error:"Staff access is unavailable."},{status:503}); }
+}
+
+export async function GET() {
+  return NextResponse.json({authenticated:await authenticated()});
+}
+
+export async function DELETE() {
+  return trustedOrigin() ? session("") : new NextResponse(null,{status:403});
 }

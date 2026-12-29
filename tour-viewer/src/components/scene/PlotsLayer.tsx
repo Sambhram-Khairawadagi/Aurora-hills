@@ -21,7 +21,7 @@ function getRealisticEarthTone(p: PlotRecord): string {
 
 function getPlotDisplayColor(p: PlotRecord, viewMode: ViewMode, isDimmed: boolean): string {
   if (isDimmed) return '#6a655e';
-  if (viewMode === 'availability' || viewMode === 'masterplan') {
+  if (p.status !== 'Pending' || viewMode === 'availability' || viewMode === 'masterplan') {
     return statusColorHex(p.status);
   }
   return getRealisticEarthTone(p);
@@ -227,7 +227,8 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
       dummy.updateMatrix();
       slab.setMatrixAt(i, dummy.matrix);
 
-      if (isSelected) color.set('#BE9B61');
+      if (p.status!=='Pending') color.set(getPlotDisplayColor(p, viewMode, isDimmed));
+      else if (isSelected) color.set('#BE9B61');
       else if (isCompared) color.set('#c49b45');
       else color.set(getPlotDisplayColor(p, viewMode, isDimmed));
       if (isHovered && !isSelected) color.offsetHSL(0, 0.05, 0.12);
@@ -278,11 +279,11 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
         (p) =>
 
           p.showModel && p.w >= 2 && p.l >= 2 &&
-          p.status !== 'Sold' &&
+          p.status !== 'Sold' && p.status !== 'Booked' &&
           Number(p.id) % 11 === 0
       ).slice(0, 14);
     }
-    return residentialPlots.filter((p) => villaPlotIds.includes(p.id)&&p.status!=='Sold');
+    return residentialPlots.filter((p) => villaPlotIds.includes(p.id)&&p.status!=='Sold'&&p.status!=='Booked');
   }, [viewMode, residentialPlots, villaPlotIds]);
 
   const handlePointerMove = (e: ThreeEvent<PointerEvent>) => {

@@ -45,7 +45,8 @@ export function PlotInspector() {
   const inCompare = compareIds.includes(plot.id);
   const isFav = favourites.includes(plot.id);
   const hasVilla = villaPlotIds.includes(plot.id);
-  const villaEligible = !isAmenity && plot.showModel && plot.w>=2 && plot.l>=2 && plot.status!=='Sold';
+  const closed = plot.status==='Sold' || plot.status==='Booked';
+  const villaEligible = !isAmenity && plot.showModel && plot.w>=2 && plot.l>=2 && !closed;
 
   const cycle = (delta: number) => {
     let next = Number(plot.id) + delta;
@@ -104,7 +105,7 @@ export function PlotInspector() {
                   : `Plot #${plot.id}`}
               </h2>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClasses(
+                aria-live="polite" className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClasses(
                   plot.status
                 )}`}
               >
@@ -127,7 +128,7 @@ export function PlotInspector() {
         {hasVilla&&<p className="text-xs">Illustrative villa only. Placement and buildability are unverified. Construction is separate.</p>}
         <div className="md:hidden flex gap-2">
           <button className="rounded-xl flex-1 text-xs bg-white min-h-11" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Less':'Details & photos'}</button>
-          <button className="rounded-xl flex-1 text-xs bg-[#102f26] text-white min-h-11" onClick={()=>openEnquiryModal('visit',plot.id)}>Request site visit</button>
+          <button className="rounded-xl flex-1 text-xs bg-[#102f26] text-white min-h-11" onClick={()=>openEnquiryModal('visit',closed?null:plot.id)}>{closed?'Visit other plots':'Request site visit'}</button>
         </div>
         <div className={expanded?'space-y-3':'hidden md:block space-y-3'}>
         {!isAmenity&&<p className="text-xs text-stone-600">Illustrative position. Confirm boundaries and dimensions with the sales team.{plot.lastVerifiedAt?' Status checked '+new Date(plot.lastVerifiedAt).toLocaleDateString('en-IN'):''}</p>}
@@ -166,19 +167,19 @@ export function PlotInspector() {
 
         {/* ONE Primary Customer CTA */}
         <button
-          onClick={() => openEnquiryModal('visit', plot.id)}
+          onClick={() => openEnquiryModal('visit', closed?null:plot.id)}
           className="hidden md:block w-full min-h-[44px] rounded-2xl bg-[#102F26] hover:bg-[#163f33] text-[#F7F4ED] text-xs font-bold tracking-wide transition cursor-pointer"
         >
-          Request Site Visit
+          {closed?'Visit other plots':'Request Site Visit'}
         </button>
 
         {/* Secondary Customer Actions */}
         <div className="grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
           <button
-            onClick={() => openEnquiryModal('quote', plot.id)}
+            onClick={() => openEnquiryModal(closed?'callback':'quote', closed?null:plot.id)}
             className="min-h-[40px] rounded-xl bg-white/80 hover:bg-white border border-[#102F26]/12 text-[#102F26] cursor-pointer"
           >
-            Written Quote
+            {closed?'Ask about alternatives':'Written Quote'}
           </button>
           <a
             href={buildWhatsAppEnquiryUrl(plot)}

@@ -1,3 +1,5 @@
+import { guard } from "@/lib/auth";
+export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
@@ -16,6 +18,8 @@ const defaultSettings = {
 };
 
 export async function GET() {
+  const denied = await guard(false);
+  if (denied) return denied;
   try {
     let settings = await db.siteSettings.findUnique({
       where: { id: "default" },
@@ -52,6 +56,8 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  const denied = await guard(true);
+  if (denied) return denied;
   try {
     const data = await req.json();
 

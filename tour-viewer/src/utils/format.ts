@@ -125,6 +125,7 @@ export function getAttribution(): AttributionInfo {
 }
 
 export function buildWhatsAppEnquiryUrl(p: PlotRecord, customerPhone?: string): string {
+  if(p.status==='Sold' || p.status==='Booked') return 'https://wa.me/918970198701?text='+encodeURIComponent('Hello The Aurora Hills team, please suggest alternatives to Plot #'+p.id+'.');
   const lines = [
     `Hello The Aurora Hills team,`,
     `I am interested in Plot #${p.id} in the 3D illustration.`,

@@ -115,7 +115,7 @@ export function CompareModal() {
             <tbody className="divide-y divide-[#102F26]/10">
               <Row label="Layout zone" values={items.map(p=>p.zone)}/>
               <Row label="Plan dimensions" values={items.map(p=>p.dim||'Ask the team')}/>
-              <Row label="Availability" values={items.map(()=>'Confirm with sales')}/>
+              <Row label="Availability" values={items.map(p=>p.status==='Pending'?'Confirm with sales':p.status)}/>
             </tbody>
           </table>
         </div>
@@ -167,6 +167,17 @@ export function FilterSheet() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 text-xs">
+          <label className="flex flex-col gap-1 col-span-2">
+            <span className="text-[10px] font-bold uppercase text-stone-500">Plot status</span>
+            <select className="min-h-[44px] rounded-xl bg-white border border-[#102F26]/15 px-2.5"
+              value={filters.status} onChange={e=>setFilters({status:e.target.value as typeof filters.status})}>
+              <option value="">All statuses</option>
+              <option value="Available">Available</option>
+              <option value="Booked">Booked</option>
+              <option value="Sold">Sold</option>
+              <option value="Pending">Check availability</option>
+            </select>
+          </label>
           <label className="flex flex-col gap-1">
             <span className="text-[10px] font-bold uppercase text-stone-500">Zone</span>
             <select

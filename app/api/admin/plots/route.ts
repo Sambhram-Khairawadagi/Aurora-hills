@@ -1,0 +1,45 @@
+import { NextRequest, NextResponse } from "next/server";
+import { guard } from "@/lib/auth";
+import { snapshot, detail, save, initialize, ids, Conflict } from "@/lib/plot-register";
+import { parseDetails, validStatus } from "@/lib/plots";
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
+
+const reply = (body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
+const offline = ()=>reply({error:"Register unavailable. Reload and verify the plot before retrying."},503);
+
+export async function GET(req:NextRequest) {
+  const denied = await guard();
+  if (denied) return denied;
+  const id = req.nextUrl.searchParams.get("id");
+  try {
+    if (id===null) return reply({plots:(await snapshot()).list});
+    return ids.includes(id) ? reply(await detail(id)) : reply({error:"Unknown plot."},404);
+  } catch { return offline(); }
+}
+
+export async function PUT(req:NextRequest) {
+  const denied = await guard(true);
+  if (denied) return denied;
+  if (req.headers.get("x-aurora-setup")!=="initialize-empty") return reply({error:"Invalid request."},400);
+  try { await initialize(); return reply({ready:true}); } catch { return offline(); }
+}
+
+export async function POST(req:NextRequest) {
+  const denied = await guard(true);
+  if (denied) return denied;
+  if (!req.headers.get("content-type")?.startsWith("application/json") || Number(req.headers.get("content-length"))>12000)
+    return reply({error:"Invalid request."},400);
+  const body=await req.json().catch(()=>null);
+  if (!body || !ids.includes(body.id) || !validStatus(body.status) ||
+      !Number.isSafeInteger(body.revision) || body.confirm !== body.id+"/"+body.status)
+    return reply({error:"Confirm the plot number and status."},400);
+  const details=parseDetails(body.details,body.status);
+  if (!details) return reply({error:"Check the phone numbers, price and dates. Sale must follow booking."},400);
+  try {
+    return reply(await save({id:body.id,status:body.status,revision:body.revision,details,updated:new Date().toISOString()}));
+  } catch (e) {
+    return e instanceof Conflict ? reply({error:"The register changed. Reload this plot and check it before saving."},409) : offline();
+  }
+}

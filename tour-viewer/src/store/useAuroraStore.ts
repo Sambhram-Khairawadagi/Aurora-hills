@@ -357,7 +357,7 @@ export const useAuroraStore = create<AuroraStore>((set, get) => ({
   toggleVillaOnPlot: (id) => {
     const s = get();
     const plot = s.plots.find((p) => p.id === id);
-    if (!plot || !plot.showModel || plot.kind !== 'plot' || plot.w<2 || plot.l<2 || plot.status==='Sold') {
+    if (!plot || !plot.showModel || plot.kind !== 'plot' || plot.w<2 || plot.l<2 || plot.status==='Booked' || plot.status==='Sold') {
       get().pushToast('Villa concept unavailable — plot geometry/area not yet verified', 'warn');
       return;
     }
