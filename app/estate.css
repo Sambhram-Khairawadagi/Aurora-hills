@@ -799,6 +799,17 @@ html:has(.estate)::-webkit-scrollbar-thumb {
 .vista-links button:hover span {
   background: #ffffff35;
 }
+.vista-links button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+@media (max-width: 420px) {
+  .estate .vista-content p { font-size: clamp(14px, 4.2vw, 17px); }
+  .estate .vista-content p span { margin-left: 4px; padding-left: 6px; }
+  .estate .vista-links { gap: 12px; }
+  .estate .vista-links button span { width: 36px; height: 36px; }
+  .estate #contact h2 { font-size: 26px; }
+}
 .vista small {
   position: absolute;
   bottom: 18px;

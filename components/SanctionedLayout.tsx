@@ -32,7 +32,7 @@ export function SanctionedLayout({
         <h2>Villa plot sizes</h2>
         <p>
           <a href="/plot-sizes-in-dharwad" className="underline underline-offset-4">Compare plot sizes</a>
-          {" "}or select a size for a personalised quote.
+          {" "}or choose a size for a written quote with land price and additional costs listed separately.
         </p>
         <div className="dimensions">
           {[

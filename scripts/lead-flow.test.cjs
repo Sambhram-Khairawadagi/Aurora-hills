@@ -45,6 +45,7 @@ async function checkRoute(route, options = {}) {
       useEffect() {},
     };
     const modal = load('components/EnquiryModal.tsx', {
+      './VisitChoices': { VisitChoices: 'aside' },
       react: { ...react, default: react }, 'lucide-react': {},
       '@/components/Modal': { Modal: 'dialog' }, '@/components/EnquiryForm': { EnquiryForm: 'form' },
       '@/lib/utm': utm, '@/lib/gtag': { trackLeadSubmit() {} },

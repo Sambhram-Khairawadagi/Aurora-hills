@@ -14,5 +14,9 @@ export function buyerQualificationError(body: Record<string, unknown>): string |
 
 export function buyerFollowUp(body: Record<string, unknown>): string {
   if (body.budget === "Below ₹42 lakh" || body.location_fit === "I only want Hubli") return "Discuss budget/location mismatch before arranging a visit";
-  return "Sales to confirm budget, Dharwad suitability and purchase timeline";
+  if (body.requirement === "Digital Brochure Download") return "Brochure only. Confirm purchase interest before offering a visit. Respect contact preferences.";
+  const next = body.requirement === "Site Visit Request"
+    ? "Agree a time and pickup. Mark attendance only after the visit."
+    : "Offer a written cost breakdown and two possible tour times.";
+  return "Assign an owner. Aim to call within 5 minutes in business hours unless another time was requested. Confirm ₹42 lakh land budget, Kelgeri in Dharwad and purchase timing. " + next + " Log outcome and next action. Respect opt-outs.";
 }

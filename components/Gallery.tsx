@@ -159,7 +159,7 @@ const categories = [
   ["plots", "Plots"],
   ["infra", "Utilities"],
 ];
-const featured = ["main-boulevard", "hillside-plots", "hilltop-staircase"];
+const featured = ["main-boulevard", "hillside-plots", "security-arch"];
 
 export function Gallery({ onTour }: { onTour: () => void }) {
   const [category, setCategory] = useState("all");

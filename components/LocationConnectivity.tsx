@@ -8,7 +8,8 @@ export function LocationConnectivity({ onVisit }: { onVisit: () => void }) {
       <div className="estate-wrap estate-pair">
         <div>
           <p className="eyebrow">04 / Location</p>
-          <h2>Visit Sunset Viewpoint</h2>
+          <h2>Walk the site with us</h2>
+          <p>Compare plots on the hillside, see the roads and review a written quote with an advisor.</p>
           <p>
             <a className="underline underline-offset-4" href="/aurora-hills-location">Directions to Kelgeri, Dharwad</a>
             {" · "}Free pickup by arrangement from Hubballi and Dharwad.

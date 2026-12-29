@@ -6,6 +6,7 @@ import { X, CheckCircle2 } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit } from "@/lib/gtag";
+import { VisitChoices } from "./VisitChoices";
 
 interface SiteVisitModalProps {
   isOpen: boolean;
@@ -51,6 +52,7 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          form_origin: "Site Visit Modal",
           message: "Call to arrange a site visit. Date, time and pickup are unconfirmed.",
           name: finalName,
           phone: cleanPhone,
@@ -83,7 +85,7 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
           <X size={19} />
         </button>
         <h3>Visit Aurora Hills</h3>
-        {!submitted && <p>We’ll call to arrange a time and confirm pickup.</p>}
+        {!submitted && <p>Sunset Viewpoint, Kelgeri, Dharwad · Land from ₹42 lakh. We’ll call to confirm your tour and free pickup from Hubballi or Dharwad.</p>}
 
         {submitted ? (
           <div className="text-center py-8 space-y-4 animate-fade-in">
@@ -96,6 +98,7 @@ export const SiteVisitModal: React.FC<SiteVisitModalProps> = ({ isOpen, onClose 
               contact you at <strong>+91 {formData.phone.replace(/[^0-9]/g, "")}</strong> to arrange your
               visit date, time and pickup.
             </p>
+            <VisitChoices />
             <button
               onClick={onClose}
               className="px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-500 text-white text-xs font-bold uppercase tracking-wider shadow-md"

@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { ArrowDownRight, MapPin, Play } from "lucide-react";
+import { ArrowDownRight, MapPin, CalendarDays } from "lucide-react";
 import { HeroLeadCard } from "./HeroLeadCard";
 
-export function Hero({ onTour }: { onTour: () => void }) {
+export function Hero({ onVisit }: { onVisit: () => void }) {
   return (
     <section id="hero">
       <div className="vista">
@@ -27,17 +27,17 @@ export function Hero({ onTour }: { onTour: () => void }) {
             <em>call home.</em>
           </h1>
           <p>
-            Villa plots from <strong>₹42 lakh</strong> <span>Land only</span>
+            Premium villa plots from <strong>₹42 lakh</strong> <span>Land only</span>
           </p>
           <div className="vista-links">
             <a href="#layout">
               View plot sizes <ArrowDownRight size={19} />
             </a>
-            <button onClick={onTour}>
+            <button onClick={onVisit} aria-haspopup="dialog">
               <span>
-                <Play size={13} fill="currentColor" />
+                <CalendarDays size={17} />
               </span>{" "}
-              Watch film
+              Plan a visit
             </button>
           </div>
         </div>

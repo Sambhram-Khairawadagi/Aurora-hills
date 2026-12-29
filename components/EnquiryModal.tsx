@@ -1,6 +1,7 @@
 "use client";
 
 import { Modal } from "@/components/Modal";
+import { VisitChoices } from "./VisitChoices";
 import React, { useState, useEffect } from "react";
 import { X, CheckCircle2, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -115,6 +116,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             <p className="text-sm text-charcoal-700 max-w-sm mx-auto font-medium">
               Our team will call you with the available plots and a price breakdown.
             </p>
+            <VisitChoices requirement={formData.requirement} />
             <button
               onClick={onClose}
               className="px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-500 text-white text-xs font-bold uppercase tracking-wider shadow-md"

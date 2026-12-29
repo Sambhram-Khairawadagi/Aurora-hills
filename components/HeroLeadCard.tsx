@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Phone, CheckCircle2, MessageCircle, Download } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { VisitChoices } from "./VisitChoices";
 import { getStoredUtm } from "@/lib/utm";
 import { trackLeadSubmit, trackPhoneClick, trackWhatsAppClick, trackBrochureDownload } from "@/lib/gtag";
 import { WHATSAPP_NUMBER, CONTACT_NUMBERS } from "@/lib/projectData";
@@ -45,7 +46,8 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
           requirement: requirementStr,
           purpose: "Plot Purchase / Investment",
           preferred_contact: "Phone",
-          message: "Requested available plots and pricing.",
+          form_origin: sourceTag,
+          message: "Requested available plots and a written breakdown of land price and additional costs.",
           source: finalSource,
           ...utmParams,
         }),
@@ -75,7 +77,7 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
         <>
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold font-sans text-forest-950 tracking-tight">
-              Request a call
+              Get a written quote
             </h2>
 
           </div>
@@ -119,17 +121,14 @@ export const HeroLeadCard: React.FC<HeroLeadCardProps> = ({
             Our team will call you with available plots and prices.
           </p>
 
+          <VisitChoices />
           <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hi, I just submitted an enquiry for The Aurora Hills plots in Dharwad. I have a follow-up question.`,
-              )}`}
-              onClick={trackWhatsAppClick}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={"tel:+91" + CONTACT_NUMBERS[0].replace(/\s/g, "")}
+              onClick={() => trackPhoneClick(CONTACT_NUMBERS[0])}
               className="px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider shadow-sm hover:bg-[#1ebd5a] transition-all flex items-center justify-center gap-1.5"
             >
-              Chat on WhatsApp
+              Call an advisor
             </a>
             <a
               href="/brochure/the-aurora-hills-brochure.pdf"

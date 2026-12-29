@@ -110,7 +110,7 @@ export default function HomePage() {
     <div className="estate font-sans">
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
       <main>
-        <Hero onTour={() => setTour(true)} />
+        <Hero onVisit={handleOpenSiteVisit} />
         <nav className="hill-trail" aria-label="Explore Aurora Hills">
           <a href="#hero">Hillside</a>
           <a href="#layout">Plot layout</a>

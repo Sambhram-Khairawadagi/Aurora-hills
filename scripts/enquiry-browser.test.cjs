@@ -75,6 +75,13 @@ async function checkForm(browser, width, height) {
   assert.equal(attempts[1].gclid, "mock-click");
   assert.equal(attempts[1].utm_campaign, "form_test");
   assert.deepEqual(await conversions(), ["mock-audit"]);
+  for (const label of ["Weekend visit", "Weekday visit", "Written quote"]) {
+    const link = page.getByRole("link", { name: label, exact: true });
+    const draft = new URL(await link.getAttribute("href"));
+    assert.equal(draft.hostname, "wa.me");
+    assert.match(draft.searchParams.get("text"), /Dharwad/);
+    assert.doesNotMatch(draft.search, /9999999999|mock-click/);
+  }
   const brochure = page.locator("#contact a[download]");
   await brochure.evaluate((link) =>
     link.addEventListener("click", (event) => event.preventDefault(), { once: true }),
@@ -116,6 +123,11 @@ async function checkLayout(browser, width, height) {
   });
   await page.goto(origin + "/?utm_source=google&utm_campaign=layout_test&gclid=test-only");
   await page.locator(".vista img").evaluate((img) => img.decode());
+  await page.getByRole("button", { name: "Plan a visit" }).tap();
+  await page.locator("dialog[open] input[name=phone]").waitFor();
+  assert.equal(await page.locator("dialog[open] input").count(), 2);
+  await page.keyboard.press("Escape");
+  await page.locator("dialog[open]").waitFor({ state: "hidden" });
   assert.equal(await page.locator("video").count(), 0);
   assert.equal(
     await page.evaluate(
