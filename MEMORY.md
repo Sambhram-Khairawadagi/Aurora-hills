@@ -1,5 +1,9 @@
 # Project Memory & Development History — The Aurora Hills
 
+## December 29, 2026 — Main Search and website visit improvements
+
+Website c6d17ee published. Keep the two-field form, optional WhatsApp visit and written quote drafts, actual gallery photography and the distinction between requested and attended visits. The main campaign still uses Maximize Clicks with ₹65 maximum CPC and ₹1,500 average daily budget. Two generic phrases paused, three exact exclusions added, two new ad groups and their ads enabled. New ads under review at last check. Three secondary outcome actions verified. No automatic imports, payment or outreach. See [main Search review](docs/main-search-review.md) and [measurement instructions](docs/lead-quality-measurement.md).
+
 ## December 24, 2026 - Approved homepage and layout viewer
 
 - Added Hillside, Plot layout and Lifestyle navigation, gentle scroll transitions, a forest green and sandstone palette, and decorative contour lines. Preserved the site gallery and identified amenities as planned.

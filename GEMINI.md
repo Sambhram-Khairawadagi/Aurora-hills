@@ -1,5 +1,9 @@
 # GEMINI.md — Project Memory, Rules & Progress Register
 
+## December 29, 2026 — Main Search and website visit improvements
+
+Website c6d17ee published. Keep the two-field form, optional WhatsApp visit and written quote drafts, actual gallery photography and the distinction between requested and attended visits. The main campaign still uses Maximize Clicks with ₹65 maximum CPC and ₹1,500 average daily budget. Two generic phrases paused, three exact exclusions added, two new ad groups and their ads enabled. New ads under review at last check. Three secondary outcome actions verified. No automatic imports, payment or outreach. See [main Search review](docs/main-search-review.md) and [measurement instructions](docs/lead-quality-measurement.md).
+
 ## December 24, 2026 - Homepage design and masterplan safeguards
 
 - Keep the Hillside / Plot layout / Lifestyle links, earthy colours and decorative hillside-lines.svg. Motion is optional and respects reduced motion. Keep planned amenities clearly labelled.
