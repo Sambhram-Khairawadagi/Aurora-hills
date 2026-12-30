@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import plan from '../../data/illustration.json';
-import { ROAD_SEGMENTS, FEEDER_CURVE_PTS, NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
+import { ROAD_SEGMENTS, NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import type { AssetTexturePack } from '../../utils/textures';
 import { useAuroraStore } from '../../store/useAuroraStore';
@@ -234,18 +234,19 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
     const palmList: Array<{ x: number; y: number; z: number; s: number; rot: number }> = [];
     const shrubList: Array<{ x: number; y: number; z: number; s: number; rot: number }> = [];
 
+    const lots=plan.filter(p=>p.kind==='plot');
+    function nearLot(x:number,z:number,radius:number) {
+      return lots.some(p=>Math.abs(x-p.u)<p.w/2+radius && Math.abs(z-p.v)<p.l/2+radius);
+    }
+    // Allow space for the entire crown and the view across the near verge.
     function onAccess(x:number,z:number) {
-      if (x>-65 && x<57 && Math.abs(z+41.2)<5.7) return true;
-      if (x>-54 || z<-50 || z>15) return false;
-      return FEEDER_CURVE_PTS.some(([a,b],i,route)=>{
-        if(!i) return false;
-        const [u,v]=route[i-1],dx=a-u,dz=b-v;
-        const t=Math.max(0,Math.min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)));
-        return Math.hypot(x-u-t*dx,z-v-t*dz)<5;
-      });
+      if(Math.abs(x-NH48_X)<12) return true;
+      if(x>-72 && x<57 && Math.abs(z+41.2)<9) return true;
+      if(x < -49 && x > -85 && z > -47 && z < 22) return true;
+      return false;
     }
     const addTree = (x: number, z: number, s: number, species?: 0 | 1) => {
-      if(onAccess(x,z)) return;
+      if(onAccess(x,z)||nearLot(x,z,3.5*s+.25)) return;
       if(z>64 && z<86 && x>7 && x<38)return;
       trees.push({
         x,
@@ -257,7 +258,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       });
     };
     const addPalm = (x: number, z: number, s: number) => {
-      if(onAccess(x,z)) return;
+      if(onAccess(x,z)||nearLot(x,z,3.5*s+.25)) return;
       palmList.push({ x, y: getTerrainHeight(x, z), z, s, rot: r() * Math.PI * 2 });
     };
 
@@ -367,7 +368,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
         else addTree(x,z,scale);
         for(const dx of [-.3,0,.3]){
           const sx=x+(vertical?0:dx),sz=z+(vertical?dx:0);
-          if(clear(sx,sz,.025))shrubList.push({x:sx,y:getTerrainHeight(sx,sz)+.13,z:sz,s:.32+r()*.21,rot:r()*Math.PI});
+          if(clear(sx,sz,.65))shrubList.push({x:sx,y:getTerrainHeight(sx,sz)+.13,z:sz,s:.32+r()*.21,rot:r()*Math.PI});
         }
       }
     }
@@ -403,7 +404,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       palms: palmList,
       shrubs: shrubList,
       lamps: lampCoords,
-      utilPoles: utilCoords,
+      utilPoles: utilCoords.filter(p=>!nearLot(p.x,p.z,.6)),
     };
   }, [resolvedQuality]);
 

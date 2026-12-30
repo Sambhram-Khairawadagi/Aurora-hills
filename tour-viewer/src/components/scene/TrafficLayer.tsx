@@ -1,8 +1,8 @@
 import {RoundedBox} from '@react-three/drei';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import type * as THREE from 'three';
-import { NH48_X, localToWorld } from '../../data/layoutGeometry';
+import * as THREE from 'three';
+import { NH48_X, localToWorld, FEEDER_CURVE_PTS } from '../../data/layoutGeometry';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import { useAuroraStore } from '../../store/useAuroraStore';
 
@@ -31,7 +31,7 @@ export function TrafficLayer() {
   const vehicles = useMemo<Vehicle[]>(() => {
     const list: Vehicle[] = [];
     const specs: Array<{ off: number; dir: 1 | -1; outer: boolean }> = [
-      { off: 5.2, dir: 1, outer: true },
+      // The outer southbound lane is reserved for arriving and departing cars.
       { off: 2.35, dir: 1, outer: false },
       { off: -2.35, dir: -1, outer: false },
       { off: -5.2, dir: -1, outer: true },
@@ -41,8 +41,8 @@ export function TrafficLayer() {
         list.push({
           laneX: NH48_X + sp.off,
           dir: sp.dir,
-          speed: sp.outer ? 7.8 + (i % 3) * 1.1 : 12.2 + (i % 2) * 2.0,
-          offset: (i / 5) * 196 - 98,
+          speed: sp.outer ? 8.6 : 11.7+li,
+          offset: (i / 5) * 200 - 98 + li*11,
           isTruck: sp.outer && i % 3 === 0,
           color: FLEET[(i + li * 2) % FLEET.length],
         });
@@ -51,13 +51,38 @@ export function TrafficLayer() {
     return list;
   }, []);
 
-  const spineCars = useMemo(
-    () => [
-      { x: 1.75, dir: 1 as const, speed: 5.0, offset: -18, color: '#f1f5f9' },
-      { x: -1.75, dir: -1 as const, speed: 4.8, offset: 26, color: '#334155' },
-    ],
-    []
-  );
+  // One continuous left-hand route. Sample both lanes from the same centreline as
+  // the road mesh, turn through the gate, then loop around the end of the median.
+  const route=useMemo(()=>{
+    const feeder=new THREE.CatmullRomCurve3(FEEDER_CURVE_PTS.map(([x,z])=>new THREE.Vector3(x,0,z)));
+    const lane=(side:number)=>Array.from({length:52},(_,i)=>{
+      const t=.93*i/51, p=feeder.getPointAt(t), d=feeder.getTangentAt(t);
+      return [p.x+side*d.z*1.06,p.z-side*d.x*1.06];
+    });
+    const highway=NH48_X+5.2;
+    const points=[
+      [highway,-112],[highway,-10],[highway,1],[highway+.45,3.6],[-81.4,4.8],
+      ...lane(-1).reverse(),[-52,-42.45],[-12,-42.45],[-3,-42.45],[0,-41.9],[1.55,-40],[1.75,-37],
+      [1.75,-30],[1.75,44],[1.75,55.8],[1.25,57.05],[0,57.55],[-1.25,57.05],[-1.75,55.8],
+      [-1.75,44],[-1.75,-30],[-1.75,-37],[-2.25,-39],[-4,-40],[-12,-40.05],[-52,-40.05],
+      ...lane(1),[-81.45,7.1],[highway+.32,8.4],[highway,11],[highway,22],[highway,112]
+    ];
+    const path=new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z)));
+    path.arcLengthDivisions=2400;
+    const samples=path.getSpacedPoints(3200);
+    let elapsed=0;
+    const frames=samples.map((p,i)=>{
+      const prev=samples[Math.max(0,i-1)],next=samples[Math.min(samples.length-1,i+1)];
+      const dx=next.x-prev.x,dz=next.z-prev.z;
+      const bend=Math.min(Math.hypot(p.x+81,p.z-6),Math.hypot(p.x,p.z+41),Math.hypot(p.x,p.z-57));
+      const cruise=p.x< -82?9:p.x< -5?6.7:4.9;
+      const speed=2.1+(cruise-2.1)*THREE.MathUtils.smoothstep(bend,2,14);
+      elapsed+=p.distanceTo(prev)/speed;
+      return {t:elapsed,x:p.x,z:p.z,yaw:Math.atan2(dx,dz)};
+    });
+    return {frames,elapsed};
+  },[]);
+  const spineCars=['#faf8f2','#c04427','#d5dfec','#1f5374','#fffcf5','#d7aa52','#9c3432','#e3edf5'];
 
   const calm=useMemo(()=>matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
   useFrame(({ clock, camera }) => {
@@ -69,13 +94,24 @@ export function TrafficLayer() {
       z = ((((z + 100) % 200) + 200) % 200) - 100;
       g.position.set(v.laneX, getTerrainHeight(v.laneX, z) + 0.12, z);
     });
-    spineCars.forEach((c, i) => {
-      const g = spineRefs.current[i];
-      if (!g) return;
-      let z = c.offset + t * c.speed * c.dir;
-      z = ((((z + 32) % 86) + 86) % 86) - 32;
-      g.position.set(c.x, getTerrainHeight(c.x, z) + 0.16, z);
-      const [wx,wy,wz]=localToWorld(c.x,z,g.position.y);
+    spineCars.forEach((_, i) => {
+      const g=spineRefs.current[i];
+      if(!g)return;
+      const {frames,elapsed}=route;
+      const time=(t+2+i*elapsed/spineCars.length)%elapsed;
+      let lo=0,hi=frames.length-1;
+      while(hi-lo>1){
+        const mid=(lo+hi)>>1;
+        if(frames[mid].t<=time)lo=mid;else hi=mid;
+      }
+      const a=frames[lo],b=frames[hi],k=(time-a.t)/(b.t-a.t);
+      const x=a.x+(b.x-a.x)*k,z=a.z+(b.z-a.z)*k;
+      const yaw=a.yaw+(THREE.MathUtils.euclideanModulo(b.yaw-a.yaw+Math.PI,2*Math.PI)-Math.PI)*k;
+      const dx=Math.sin(yaw),dz=Math.cos(yaw);
+      const front=getTerrainHeight(x+dx,z+dz),rear=getTerrainHeight(x-dx,z-dz);
+      g.rotation.set(-Math.atan2(front-rear,2),yaw,0,'YXZ');
+      g.position.set(x,(front+rear)/2+(x< -82?.115:.16),z);
+      const [wx,wy,wz]=localToWorld(x,z,g.position.y);
       g.visible=Math.hypot(camera.position.x-wx,camera.position.y-wy,camera.position.z-wz)>4.5;
     });
   });
@@ -145,15 +181,15 @@ export function TrafficLayer() {
           ref={(el) => {
             spineRefs.current[i] = el;
           }}
-          rotation={[0, c.dir === 1 ? 0 : Math.PI, 0]}
+
         >
           <RoundedBox args={[1.17,.39,2.54]} radius={.13} smoothness={2} position={[0,.36,0]} castShadow receiveShadow>
-            <meshStandardMaterial color={c.color} roughness={.32} metalness={.36}/>
+            <meshStandardMaterial color={c} roughness={.32} metalness={.36}/>
           </RoundedBox>
           <RoundedBox args={[1.04,.47,1.61]} radius={.21} smoothness={2} position={[0,.58,-.12]} castShadow>
             <meshStandardMaterial color="#283237" roughness={.12} metalness={.74}/>
           </RoundedBox>
-          <RoundedBox args={[.94,.082,1.24]} radius={.04} position={[0,.802,-.12]}><meshStandardMaterial color={c.color}/></RoundedBox>
+          <RoundedBox args={[.94,.082,1.24]} radius={.04} position={[0,.802,-.12]}><meshStandardMaterial color={c}/></RoundedBox>
           {[-1,1].map(side=><group key={side}>
             {[-.85,.82].map(z=><group key={z} position={[side*.553,.194,z]} rotation={[0,0,Math.PI/2]}>
              <mesh><cylinderGeometry args={[.195,.195,.135,20]}/><meshStandardMaterial color="#161719"/></mesh>
