@@ -34,6 +34,7 @@ export function Desk({data,busy,open,apply}:Props) {
             <h3>{money(known.reduce((n,r)=>n+Number(r.price),0))}</h3>Agreed value · {known.length} recorded</div>;
         })}
       </div>
+      <p>{rows.filter(r=>r.allocation?.withheld).length} share allocations show as Booked to visitors and are excluded from customer bookings and sales values.</p>
       <p>{rows.filter(r=>r.status==="Pending").length} unconfirmed. Totals include known amounts only. Monthly figures use the current status and its recorded date.</p>
       {(["month","channel","source","executive"] as const).map((k,i)=>{
         const groups=new Map<string,typeof records>();
@@ -51,7 +52,7 @@ export function Desk({data,busy,open,apply}:Props) {
     </div>}
     {tab==="Review"&&<div className={styles.panel}>
       <h2>Verify with the builder</h2>
-      <p>Plot 313 was listed at 1,500 and 1,453.13 sq ft in different records. Plot 1 retained its live status. Confirm measurements and any land estimates below the advertised starting price before quoting.</p>
+      <p>Check missing measurements and estimates below the advertised starting price before quoting. Pricing areas may differ from measured areas.</p>
       {Object.entries(checks).map(([name,check])=>{
         const list=rows.filter(check);
         return <details key={name}><summary>{name} · {list.length}</summary>

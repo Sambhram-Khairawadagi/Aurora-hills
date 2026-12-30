@@ -31,7 +31,7 @@ async function backup(){
     if(rows.length!==389)throw Error("Unexpected inventory count");
     const edits=[];
     // Include every current transaction as well as single-plot edits, even before the first catalogue import.
-    for(const row of rows.filter(r=>r.revision>1||["Sold","Booked"].includes(r.status))) {
+    for(const row of rows.filter(r=>r.edited??(r.revision>1||["Sold","Booked"].includes(r.status)))) {
       const entry=await request("plots?id="+row.id);
       if(entry.revision!==row.revision)throw Error("Register changed during backup");
       edits.push(entry);

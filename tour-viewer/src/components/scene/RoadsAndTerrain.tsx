@@ -148,9 +148,9 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
       const onTankRidge = Math.hypot(x - 45, z + 22) < 13;
 
       if (inEnclave) {
-        tmp.copy(colLaterite).lerp(colDrySoil, Math.max(0, n - 0.32) * 1.15);
+        tmp.copy(colLaterite).lerp(colDrySoil, Math.max(0, n - 0.32) * 1.15).lerp(colMeadow,.5+n2*.28);
         if (n2 > 0.54) {
-          tmp.lerp(colMeadow, (n2 - 0.54) * 1.85);
+          tmp.lerp(colFieldDark, (n2 - 0.54) * 1.16);
         }
       } else if (onTankRidge) {
         tmp.copy(colRock).lerp(colLaterite, 0.38 + n * 0.32);

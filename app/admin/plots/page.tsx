@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { plotFeatures, directions, bookingChannels, fields, label, statuses, type Details, type Entry } from "@/lib/plots";
+import { shares, plotFeatures, directions, bookingChannels, fields, label, statuses, type Details, type Entry } from "@/lib/plots";
 import {Desk} from "./Desk";
 import {type Summary,estimate,money} from "./inventory";
 import styles from "./register.module.css";
@@ -14,6 +14,7 @@ export default function Register() {
   const [data,setData]=useState<Summary>({rows:[],records:[]});
   const items=data.rows;
   const [filter,setFilter]=useState("");
+  const [share,setShare]=useState("");
   const [query,setQuery]=useState("");
   const [entry,setEntry]=useState<Entry|null>(null);
   const [message,setMessage]=useState("");
@@ -89,7 +90,7 @@ export default function Register() {
     setDirty(true);
     setEntry({...entry,specs:{...entry.specs,...change}});
   }
-  const sale=entry?.status==="Sold" || entry?.status==="Booked";
+  const sale=entry?.status==="Sold" || entry?.status==="Booked"&&!entry.allocation?.withheld;
   function submit(e:FormEvent) {
     e.preventDefault();
     if (!entry) return;
@@ -103,7 +104,7 @@ export default function Register() {
       setMessage("Plot "+data.id+" saved. The tour normally updates within 30 seconds.");
     });
   }
-  const visible=items.filter(p=>(!filter || filter===p.status)&&p.id.startsWith(query.trim()));
+  const visible=items.filter(p=>(!share||(p.allocation?.share||"Unassigned")===share)&&(!filter || filter===p.status)&&p.id.startsWith(query.trim()));
   return <main className={styles.root}>
     <header><div><small>THE AURORA HILLS · STAFF</small><h1>Plot register</h1></div>
     {signed&&<button disabled={busy} onClick={()=>{if(canLeave())void task(async()=>{await request(auth,"DELETE");clear();});}}>Sign out</button>}</header>
@@ -121,10 +122,29 @@ export default function Register() {
         <h2>Plot #{entry.id}</h2>
         <p>{entry.updated ? "Last saved "+new Date(entry.updated).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST" : "No updates yet"}</p>
         <fieldset disabled={busy}>
-          <label>Public status<select value={entry.status} onChange={e=>{setDirty(true);setEntry({...entry,status:e.target.value as Entry["status"]});}}>
+          <label>Public status<select value={entry.status} onChange={e=>{setDirty(true);setEntry({...entry,status:e.target.value as Entry["status"],allocation:entry.allocation?{...entry.allocation,withheld:false}:undefined});}}>
             {statuses.map(s=><option key={s} value={s}>{label(s)}</option>)}
           </select></label>
           <p>Unconfirmed shows as “Check availability”. Buyer details and booking source stay private.</p>
+          <div className={styles.privateBox}>
+            <label>Share allocation · private
+              <select value={entry.allocation?.share||""} onChange={e=>{
+                const selected=e.target.value as typeof shares[number]|"";
+                setDirty(true);
+                setEntry({...entry,allocation:{...entry.allocation,share:selected,withheld:!!selected&&!!entry.allocation?.withheld}});
+              }}>
+                <option value="">Unassigned</option>{shares.map(v=><option key={v}>{v}</option>)}
+              </select>
+            </label>
+            {entry.allocation?.sqm&&<p>Source area · {entry.allocation.sqm} m². {entry.allocation.plc?"Reference pricing factor × "+entry.allocation.plc:""}</p>}
+            {entry.status==="Booked"&&entry.allocation?.share&&<label className={styles.tick}>
+              <input type="checkbox" checked={entry.allocation.withheld}
+                disabled={Object.values(entry.details).some(Boolean)}
+                onChange={e=>{setDirty(true);setEntry({...entry,allocation:{...entry.allocation!,withheld:e.target.checked}})}}/>
+              Share allocation only · exclude from buyer bookings
+            </label>}
+            <p>Only the status and public plot facts appear in the tour. Changing the share alone does not reserve a plot.</p>
+          </div>
           <h3>Public plot details</h3>
           <div className={styles.grid}>
             {(["area","bill","rate"] as const).map(key=><label key={key}>
@@ -149,7 +169,7 @@ export default function Register() {
             }}/>{f}</label>)}</div>
           <p>Leave unknown values blank. Only available plots show a rate. Use the list rate here, never the buyer’s agreed price.</p>
           {estimate(entry)>0&&<p>Indicative land estimate · {money(estimate(entry))}{estimate(entry)<4200000?" · Below the advertised starting price. Verify charges before quoting.":""}</p>}
-          {entry.id==="313"&&<p>Verify area against the approved plan. Earlier records differ.</p>}
+          {entry.id==="313"&&<p>The schedule lists 1,453.13 sq ft measured and 1,500 sq ft for pricing.</p>}
           {sale && <><h3>Private sales details</h3><div className={styles.grid}>
             {keys.map(k=>{
               if (k==="soldOn" && entry.status!=="Sold") return null;
@@ -179,10 +199,14 @@ export default function Register() {
         <label>Public status<select value={filter} onChange={e=>setFilter(e.target.value)}>
           <option value="">All plots ({items.length})</option>
           {statuses.map(s=><option key={s} value={s}>{label(s)} ({items.filter(p=>p.status===s).length})</option>)}
+        </select></label>
+        <label>Share · private<select value={share} onChange={e=>setShare(e.target.value)}>
+          <option value="">All shares</option>
+          {[...shares,"Unassigned"].map(v=><option key={v} value={v}>{v} ({items.filter(p=>(p.allocation?.share||"Unassigned")===v).length})</option>)}
         </select></label></div>
         <p>{visible.length} plots · Select a number to update its status.</p>
         <div className={styles.plots}>{visible.map(p=><button type="button" disabled={busy} key={p.id} onClick={()=>open(p.id)} data-state={p.status}>
-          <strong>#{p.id}</strong>{label(p.status)}</button>)}</div>
+          <strong>#{p.id}</strong>{label(p.status)}{p.allocation?.share&&<span className={styles.share}>{p.allocation.share}</span>}</button>)}</div>
       </>}
     </section>
   </main>;

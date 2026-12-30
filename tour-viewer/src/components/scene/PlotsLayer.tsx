@@ -1,6 +1,7 @@
 import {Pavilion} from './Architecture';
 import { useEffect, useMemo, useRef } from 'react';
-import { type ThreeEvent } from '@react-three/fiber';
+import {Html} from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import { useAuroraStore, plotMatchesFilter } from '../../store/useAuroraStore';
@@ -16,11 +17,11 @@ function getRealisticEarthTone(p: PlotRecord): string {
   // Subtle authentic Dharwad plot surface variation (matching oct-panoramic-hillside-plots.jpg + drone-3-poster.jpg!)
   // Continuous soil tint across neighbouring plots.
   const n=Math.sin(p.u*.19+p.v*.22)+Math.cos(p.v*.34-p.u*.09);
-  return n>1.38?'#baac89':n>0?'#e1b198':'#d09480';
+  return n>1.38?'#acbac2':n>0?'#9aaab6':'#909fae';
 }
 
 function getPlotDisplayColor(p: PlotRecord, viewMode: ViewMode, isDimmed: boolean): string {
-  if (isDimmed) return '#6a655e';
+  if (isDimmed) return '#737872';
   if (p.status !== 'Pending' || viewMode === 'availability' || viewMode === 'masterplan') {
     return statusColorHex(p.status);
   }
@@ -61,9 +62,61 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
   const setHoveredPlot = useAuroraStore((s) => s.setHoveredPlot);
 
   const residentialPlots = useMemo(() => plots.filter((p) => p.kind === 'plot'), [plots]);
+  const calm=useMemo(()=>matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
+  const focusRef=useRef<THREE.Group>(null);
+  const soilRef=useRef<THREE.Mesh>(null);
+  const lift=useRef(new Float32Array(plots.length));
+  const ripple=useRef(-1);
+  const settling=useRef(true);
+  const pointer=useRef<THREE.Mesh>(null);
   const slabRef = useRef<THREE.InstancedMesh | null>(null);
   const pegRef = useRef<THREE.InstancedMesh | null>(null);
   const labelRef = useRef<THREE.InstancedMesh | null>(null);
+
+  useEffect(()=>{
+    if(calm)return;
+    const begin=()=>{ripple.current=performance.now();settling.current=true};
+    window.addEventListener('plot-reveal',begin);
+    return ()=>window.removeEventListener('plot-reveal',begin);
+  },[calm]);
+  // Update only changing instance heights. The displayed positions are also the hit targets.
+  useFrame((_,delta)=>{
+    const slab=slabRef.current;
+    if(!slab||!settling.current)return;
+    const elapsed=ripple.current<0?Infinity:performance.now()-ripple.current;
+    const labels=labelRef.current;
+    let moving=elapsed<1750;
+    const blend=calm?1:1-Math.exp(-Math.min(.075,delta)*8);
+    residentialPlots.forEach((p,i)=>{
+      const chosen=p.id===selectedPlotId;
+      const blocked=viewMode==='lifestyle'||villaPlotIds.includes(p.id);
+      let target=blocked?0:chosen?(innerWidth<768?.79:1.14):hoveredPlotId===p.id?.24:0;
+      if(!blocked&&!chosen&&elapsed<1750){
+        const t=Math.max(0,Math.min(1,(elapsed-(p.v+40)*8)/750));
+        target+=.8*Math.sin(Math.PI*t)**2;
+      }
+      const prev=lift.current[i];
+      const next=Math.abs(target-prev)<.002?target:prev+(target-prev)*blend;
+      if(next!==target)moving=true;
+      if(chosen&&focusRef.current){
+        focusRef.current.position.y=getTerrainHeight(p.u,p.v)+next;
+        if(soilRef.current){
+          soilRef.current.scale.y=Math.max(.01,next*.84);
+          soilRef.current.position.y=.12-next*.42;
+        }
+        if(pointer.current)pointer.current.position.y=.26-next;
+      }
+      if(prev===next)return;
+      lift.current[i]=next;
+      const offset=i*16+13;
+      slab.instanceMatrix.array[offset]=getTerrainHeight(p.u,p.v)+.13+next;
+      if(labels)labels.instanceMatrix.array[offset]=getTerrainHeight(p.u,p.v)+.28+next;
+    });
+    slab.instanceMatrix.needsUpdate=true;
+    if(labels)labels.instanceMatrix.needsUpdate=true;
+    settling.current=moving;
+    if(!moving)ripple.current=-1;
+  });
 
   // Subtle architectural white border line segments for all 389 plots (1 draw call!)
   const bordersGeo = useMemo(() => {
@@ -217,17 +270,17 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
       const isCompared = compareIds.includes(p.id);
       const isDimmed = hasActiveFilter && !matchedSet.has(p.id);
 
-      const lift = villaPlotIds.includes(p.id)||viewMode==="lifestyle" ? 0 : isSelected ? 0.16 : isHovered ? 0.08 : 0;
+      const rise=lift.current[i];
       const thickness = viewMode === 'realistic' ? 0.07 : 0.16;
 
       // Grounded cleanly on terrain (+0.14m so NEVER buried beneath terrain contour!)
-      dummy.position.set(p.u, y + 0.13 + lift, p.v);
+      dummy.position.set(p.u, y + 0.13 + rise, p.v);
       dummy.rotation.set(0, 0, 0);
       dummy.scale.set(p.w * 0.96, thickness, p.l * 0.96);
       dummy.updateMatrix();
       slab.setMatrixAt(i, dummy.matrix);
 
-      if (p.status!=='Pending') color.set(getPlotDisplayColor(p, viewMode, isDimmed));
+      if (p.status!=='Pending') color.set(getPlotDisplayColor(p, viewMode, isDimmed&&!isSelected));
       else if (isSelected) color.set('#BE9B61');
       else if (isCompared) color.set('#c49b45');
       else color.set(getPlotDisplayColor(p, viewMode, isDimmed));
@@ -253,7 +306,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
 
       if (lbl && labelsEnabled) {
         const s = Math.min(p.w, p.l) * 0.66;
-        dummy.position.set(p.u, y + 0.28 + lift, p.v);
+        dummy.position.set(p.u, y + 0.28 + rise, p.v);
         dummy.rotation.set(0, 0, 0);
         dummy.scale.set(s, 1, s);
         dummy.updateMatrix();
@@ -261,6 +314,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
       }
     });
 
+    settling.current=true;
     slab.instanceMatrix.needsUpdate = true;
     if (slab.instanceColor) slab.instanceColor.needsUpdate = true;
     if (peg) peg.instanceMatrix.needsUpdate = true;
@@ -325,7 +379,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial
           transparent
-          map={['realistic','street','lifestyle'].includes(viewMode)?textures.lateriteDiff:null}
+          map={['realistic','street','lifestyle'].includes(viewMode)?textures.grassDiff:null}
           onBeforeCompile={shader=>{
             // Project the soil continuously across all instances, with two scales of detail.
             shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
@@ -340,7 +394,14 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
               vec3 tint = texture2D(map,vMapUv*.41+vec2(.23,.6)).rgb;
               vec3 land=soil*.66+tint*.34;
               float lum=dot(land,vec3(.299,.587,.114));
-              diffuseColor.rgb *= mix(vec3(lum),land,.29)*1.86+.09;
+              float cover=smoothstep(.04,.34,lum);
+              float grassBlades=texture2D(map,vMapUv*5.4).g;
+              float swath=smoothstep(.37,.63,sin(vMapUv.y*38.0+sin(vMapUv.x)*.5)*.5+.5);
+              diffuseColor.rgb *= vec3(.91,1.,.85)*(.66+.14*swath+.72*grassBlades+.36*lum);
+              diffuseColor.rgb *= (.82+cover*.44+lum*.49)*vec3(.98,1.08,.88);
+              totalEmissiveRadiance += diffuseColor.rgb*.046;
+              #else
+              totalEmissiveRadiance += diffuseColor.rgb*.18;
               #endif
             `);
           }}
@@ -370,12 +431,21 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
 
       {/* Selected Plot — Crisp Axis-Aligned Champagne Frame + Yellow Frontage Plot Marker */}
       {selectedPlot && !lifestylePlots.includes(selectedPlot) && (
-        <group position={[selectedPlot.u, getTerrainHeight(selectedPlot.u, selectedPlot.v), selectedPlot.v]}>
+        <group ref={focusRef} position={[selectedPlot.u, getTerrainHeight(selectedPlot.u, selectedPlot.v), selectedPlot.v]}>
+          <mesh ref={soilRef} scale={[selectedPlot.w*.951,.01,selectedPlot.l*.951]}>
+            <boxGeometry/><meshStandardMaterial map={textures.soilStrataMap} roughness={.96}/>
+          </mesh>
+          <mesh ref={pointer} rotation={[-Math.PI/2,0,0]} scale={[selectedPlot.w,selectedPlot.l,1]}>
+            <planeGeometry/><meshBasicMaterial transparent opacity={.44} color="#0b170f" depthWrite={false}/>
+          </mesh>
+          {!villaPlotIds.includes(selectedPlot.id)&&<Html center position={[0,1.85,0]} zIndexRange={[16,11]} style={{pointerEvents:'none'}}>
+            <div className="plotFlag" aria-hidden="true"><i style={{background:statusColorHex(selectedPlot.status)}}/>#{selectedPlot.id} · {selectedPlot.status==='Pending'?'Check availability':selectedPlot.status}</div>
+          </Html>}
           {[
-            [0, 0.36, -selectedPlot.l * 0.5, selectedPlot.w + 0.16, 0.08, 0.14],
-            [0, 0.36, selectedPlot.l * 0.5, selectedPlot.w + 0.16, 0.08, 0.14],
-            [-selectedPlot.w * 0.5, 0.36, 0, 0.14, 0.08, selectedPlot.l + 0.16],
-            [selectedPlot.w * 0.5, 0.36, 0, 0.14, 0.08, selectedPlot.l + 0.16],
+            [0, 0.22, -selectedPlot.l * 0.5, selectedPlot.w + 0.16, 0.06, 0.085],
+            [0, 0.22, selectedPlot.l * 0.5, selectedPlot.w + 0.16, 0.06, 0.085],
+            [-selectedPlot.w * 0.5, 0.22, 0, 0.085, 0.08, selectedPlot.l + 0.16],
+            [selectedPlot.w * 0.5, 0.22, 0, 0.085, 0.08, selectedPlot.l + 0.16],
           ].map(([bx, by, bz, bw, bh, bd], i) => (
             <mesh key={i} position={[bx, by, bz]}>
               <boxGeometry args={[bw, bh, bd]} />

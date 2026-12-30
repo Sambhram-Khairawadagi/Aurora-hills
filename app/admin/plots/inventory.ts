@@ -1,6 +1,6 @@
-import {validSpecs, type Specs, type ListItem, type Details} from "@/lib/plots";
+import {validSpecs, type Allocation,type Specs, type ListItem, type Details} from "@/lib/plots";
 
-export type Row=ListItem & {specs:Specs};
+export type Row=ListItem & {specs:Specs;allocation?:Allocation};
 export type Summary={rows:Row[];records:(Pick<Row,"id"|"status">&Pick<Details,"bookedOn"|"soldOn"|"price"|"executive"|"source"|"channel">)[]};
 export type Change={id:string;revision:number;diff:string;specs:Specs};
 export const estimate=(r:Row)=>r.status==="Available"?r.specs.rate*r.specs.bill:0;
@@ -12,7 +12,7 @@ export const checks={
   "Below ₹42 lakh":(r:Row)=>estimate(r)>0&&estimate(r)<4200000,
   "Pricing area differs":(r:Row)=>!!r.specs.bill&&r.specs.area!==r.specs.bill,
   "Verify facing":(r:Row)=>!r.specs.confirmedFacing,
-  "Check original schedule":(r:Row)=>r.id==="313"||r.id==="1"&&!r.specs.area,
+  "Check original schedule":(r:Row)=>(r.id==="313"&&r.specs.area!==1453.13)||(r.id==="1"&&!r.specs.area),
 };
 const headers=["Plot","Revision","Status","Area sq ft","Pricing sq ft","List rate INR","Facing","Plan confirmed","Review"];
 const numeric=(v:unknown)=>v===null||v===""?0:typeof v==="number"?v:NaN;

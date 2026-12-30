@@ -12,6 +12,13 @@ import {
 import { getTerrainHeight } from '../../data/terrainHeight';
 import { useAuroraStore } from '../../store/useAuroraStore';
 
+function overview() {
+  if (window.innerWidth < window.innerHeight) {
+    return {pos:[34,119,148] as const,look:[-5,1,9] as const};
+  }
+  return CAMERA_PRESETS.iso;
+}
+
 export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const { camera } = useThree();
@@ -44,9 +51,10 @@ export function CameraRig() {
   );
 
   useEffect(() => {
-    camera.position.set(...CAMERA_PRESETS.iso.pos);
+    const initial=overview();
+    camera.position.fromArray(initial.pos);
     if (controlsRef.current) {
-      controlsRef.current.target.set(...CAMERA_PRESETS.iso.look);
+      controlsRef.current.target.fromArray(initial.look);
       controlsRef.current.update();
     }
   }, [camera]);
@@ -67,8 +75,9 @@ export function CameraRig() {
 
   useEffect(() => {
     if (!cameraRequest || !controlsRef.current) return;
-    const destination = new THREE.Vector3(...cameraRequest.pos);
-    const look = new THREE.Vector3(...cameraRequest.look);
+    const targetPreset = cameraRequest.preset === 'iso' ? overview() : cameraRequest;
+    const destination = new THREE.Vector3().fromArray(targetPreset.pos);
+    const look = new THREE.Vector3().fromArray(targetPreset.look);
     if (cameraRequest.preset === 'nh48') {
       const aspect=window.innerWidth/window.innerHeight;
       // In portrait, place the entrance and highway along the long axis.
@@ -110,7 +119,7 @@ export function CameraRig() {
     else if (animRef.current) {
       const a = animRef.current;
       const t = Math.min(1, (now - a.startTime) / a.durationMs);
-      const ease = 1 - Math.pow(1 - t, 3);
+      const ease = t*t*(3-2*t);
       camera.position.lerpVectors(a.fromPos, a.toPos, ease);
       ctrl.target.lerpVectors(a.fromLook, a.toLook, ease);
       ctrl.update();

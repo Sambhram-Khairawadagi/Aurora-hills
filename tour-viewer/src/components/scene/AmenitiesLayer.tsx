@@ -274,7 +274,8 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
           <boxGeometry args={[17.6, 0.26, 14.5]} />
           <meshStandardMaterial
             map={textures.grassDiff} normalMap={textures.grassNor} normalScale={new THREE.Vector2(.28,.28)}
-            color={selectedPlotId === '99' ? '#cce8bc' : '#ffffff'}
+            color={selectedPlotId === '99' ? '#cce8bc' : '#83db70'}
+            emissive={"#325f22"}
             roughness={0.94}
           />
         </mesh>

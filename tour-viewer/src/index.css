@@ -96,3 +96,19 @@
 .suggestions button:is(:focus,:hover){background:#efe4ca}
 @media(min-width:801px){.findPlot{position:fixed;top:12px;right:12px;z-index:50}}
 @media(max-width:767px){.compareDock{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:32}.compareDock:has(button:first-child[title]){display:none}}
+
+.stockBar{position:fixed;z-index:21;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;background:#102e27ed;color:#fff;border:1px solid #f2e4b84a;border-radius:20px;padding:3px;box-shadow:0 4px 18px #081a162e;max-width:97vw}
+.stockBar button{display:flex;align-items:center;gap:6px;font-size:12px;padding:0 12px;min-height:38px;border-radius:16px;cursor:pointer}
+.stockBar i{display:inline-block;height:9px;width:9px;border-radius:50%;box-shadow:0 0 0 1px #ffffff60}
+.stockBar strong{font-variant-numeric:tabular-nums}
+.stockBar button[aria-pressed=true]{background:#fff8e9;color:#122e27}
+.stockBar button:focus-visible{outline:2px solid #f6c570}
+.stockBar button:hover{box-shadow:inset 0 0 0 1px #f6dcab80}
+.plotFlag{color:#fff;background:#0b3029f7;border-radius:10px;box-shadow:0 6px 18px #0004;border:1px solid #fae1ab90;padding:6px 10px;display:flex;align-items:center;white-space:nowrap;font-size:12px;font-weight:600;gap:7px}
+.plotFlag:after{content:'';position:absolute;top:100%;left:50%;width:1px;height:22px;background:#ffe5a6}
+.plotFlag i{height:9px;width:9px;border-radius:100%}
+@media(max-width:680px){.stockBar{top:calc(64px + env(safe-area-inset-top));border-radius:16px;width:min(96vw,420px);justify-content:space-around}.stockBar button{padding:0 3px;font-size:10px;gap:4px;flex-wrap:wrap;justify-content:center;line-height:1.2;min-height:42px}.stockBar button:last-child{min-width:30px}.stockBar i{width:7px;height:7px}.plotFlag{font-size:11px;padding:5px 8px}}
+@media(max-width:369px){.stockBar strong{display:none}}
+@media(max-height:480px){.stockBar,.plotFlag{display:none}}
+@media(prefers-reduced-motion:reduce){.stockBar button:last-child{display:none}}
+@media(prefers-reduced-motion:no-preference){aside[aria-label]>.luxury-panel{animation:cardIn .28s ease-out both}@keyframes cardIn{from{transform:translateY(14px);opacity:.35}to{transform:none;opacity:1}}}

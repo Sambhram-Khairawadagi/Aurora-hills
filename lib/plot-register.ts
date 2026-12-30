@@ -2,12 +2,12 @@ import { unstable_noStore as noStore } from "next/cache";
 import { get, put, BlobPreconditionFailedError } from "@vercel/blob";
 import { createHash, randomUUID } from "node:crypto";
 import drawing from "@/tour-viewer/src/data/illustration.json";
-import { emptySpecs, validSpecs, type Specs, blank, validStatus, type ListItem, type Entry } from "./plots";
+import { emptySpecs, validSpecs, type Specs, blank, validStatus, type ListItem, type Allocation, type Entry } from "./plots";
 
 export const ids = drawing.filter(p=>p.kind==="plot").map(p=>p.id);
 const indexKey = "register/v1/index.json";
 type Pointer = ListItem & { record:string; recordRevision?:number; specs?:Specs };
-type Catalog = Record<string,Specs & {revision?:number;status:ListItem["status"]}>;
+type Catalog = Record<string,Specs & {allocation?:Allocation;revision?:number;status:ListItem["status"]}>;
 type Index = Record<string,Pointer>;
 const options = {access:"private",addRandomSuffix:false,contentType:"application/json"} as const;
 export class Conflict extends Error {}
@@ -87,14 +87,15 @@ export async function detail(id:string):Promise<Entry> {
   return readEntry(id,await snapshot());
 }
 
-async function readEntry(id:string,{index,specifications,list}:Awaited<ReturnType<typeof snapshot>>):Promise<Entry> {
+async function readEntry(id:string,{index,specifications,list,catalog}:Awaited<ReturnType<typeof snapshot>>):Promise<Entry> {
   const specs=specifications(id);
+  const allocation=catalog?.[id]?.allocation;
   const pointer = index[id];
-  if (!pointer) return {...list.find(p=>p.id===id)!,specs,details:blank,updated:""};
+  if (!pointer) return {...list.find(p=>p.id===id)!,allocation,specs,details:blank,updated:""};
   const file = await read(recordKey(id,pointer.record));
   if (!file || file.data.id!==id || file.data.revision!==(pointer.recordRevision??pointer.revision) || file.data.status!==pointer.status)
     throw new Error("Invalid record");
-  return {id,specs,status:pointer.status,revision:pointer.revision,details:{...blank,...file.data.details},updated:file.data.updated};
+  return {id,allocation,specs,status:pointer.status,revision:pointer.revision,details:{...blank,...file.data.details},updated:file.data.updated};
 }
 
 // A record is immutable. Only a successful conditional index update makes it current.
@@ -105,6 +106,15 @@ export async function save(entry:Entry) {
   const prior = index[entry.id];
   if (entry.revision !== list.find(p=>p.id===entry.id)?.revision) throw new Conflict();
   await checkpoint(state);
+  const slot=catalog?.[entry.id];
+  if(slot){
+    const previous=slot.allocation;
+    if(entry.allocation){
+      if(entry.allocation.withheld && (entry.status!=="Booked"||!entry.allocation.share||Object.values(entry.details).some(Boolean)))throw new Conflict();
+      slot.allocation={...previous,share:entry.allocation.share,withheld:entry.allocation.withheld};
+    } else if(previous?.withheld)throw new Conflict();
+    entry.allocation=slot.allocation;
+  }
   const revision = entry.revision+1;
   const record = randomUUID();
   const next = {...entry,revision};
@@ -134,8 +144,8 @@ async function checkpoint({index,catalog}:State) {
 
 export async function inventory() {
   const state=await snapshot();
-  const rows=state.list.map(row=>({...row,specs:state.specifications(row.id)}));
-  const sales=rows.filter(p=>p.status==="Sold"||p.status==="Booked");
+  const rows=state.list.map(row=>({...row,specs:state.specifications(row.id),edited:!!state.index[row.id],allocation:state.catalog?.[row.id]?.allocation}));
+  const sales=rows.filter(p=>p.status==="Sold"||(p.status==="Booked"&&!p.allocation?.withheld));
   const records=[];
   for(let i=0;i<sales.length;i+=8) {
     const group=await Promise.all(sales.slice(i,i+8).map(async p=>{
@@ -168,8 +178,43 @@ export async function bulk(rows:unknown[]) {
   for(const [id,specs] of Array.from(changes)) {
     const ptr=index[id];
     if(ptr) index[id]={...ptr,recordRevision:ptr.recordRevision??ptr.revision,revision:ptr.revision+1,specs};
-    else catalog[id]={...specs,status:catalog[id].status,revision:(catalog[id].revision??1)+1};
+    else catalog[id]={...catalog[id],...specs,status:catalog[id].status,revision:(catalog[id].revision??1)+1};
   }
   await publish(index,catalog,etag);
   return changes.size;
+}
+
+// The reviewed input lives outside the repository. Never infer ownership for blank rows.
+// This operation only accepts that exact schedule and is idempotent, even after staff edits.
+export async function reconcileShares(body:string,commit:boolean){
+  if(createHash("sha256").update(body).digest("hex")!=="11b51e813a5ec47c49738b6e078e7f5e7b2bbada2c4ecd0c9f1e291dc5818d10")throw new Conflict();
+  const rows=JSON.parse(body) as {id:string;share:Allocation["share"];area:number;bill:number;sqm:number;plc:number}[];
+  const state=await snapshot();
+  const {catalog,index,etag,list}=state;
+  if(!catalog)throw new Conflict();
+  if(rows.every(({id})=>catalog[id]?.allocation?.sqm))return {alreadyApplied:true};
+  const changes=[];
+  for(const {id,share,area,bill,sqm,plc} of rows){
+    const item=list.find(p=>p.id===id),specs=state.specifications(id);
+    const withheld=share==="Landowner";
+    if(!item||catalog[id].allocation||specs.bill!==bill||
+       (specs.area!==area&&!(id==="313"&&specs.area===1500))||
+       (withheld?item.status!=="Pending"||index[id]:item.status!=="Available"&&item.status!=="Sold")||
+       (id==="313"&&item.status!=="Sold"))throw new Conflict();
+    changes.push({id,share,sqm,plc,withheld,area,revision:item.revision+1});
+  }
+  const summary={developer:changes.filter(x=>!x.withheld).length,booked:changes.filter(x=>x.withheld).length,
+    sold:list.filter(x=>x.status==="Sold").length,committed:commit};
+  if(!commit)return summary;
+  await checkpoint(state);
+  for(const {id,share,sqm,plc,withheld,area,revision} of changes){
+    const row=catalog[id],ptr=index[id];
+    row.allocation={share,sqm,plc,withheld};
+    if(withheld)row.status="Booked";
+    row.area=area;
+    if(ptr)index[id]={...ptr,recordRevision:ptr.recordRevision??ptr.revision,revision,specs:{...state.specifications(id),area}};
+    else row.revision=revision;
+  }
+  await publish(index,catalog,etag);
+  return summary;
 }

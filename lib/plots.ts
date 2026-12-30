@@ -20,7 +20,9 @@ export const fields = {
 };
 export type Details = Record<keyof typeof fields,string>;
 export const blank:Details = {channel:"",customer:"",phone:"",source:"",receivedOn:"",executive:"",bookedOn:"",soldOn:"",price:"",notes:""};
-export type Entry = ListItem & {specs:Specs; details:Details; updated:string};
+export const shares=["Developer","Landowner"] as const;
+export type Allocation={share:typeof shares[number]|""; withheld:boolean; sqm?:number; plc?:number};
+export type Entry = ListItem & {allocation?:Allocation; specs:Specs; details:Details; updated:string};
 export function validStatus(value:unknown): value is Status {
   return statuses.some(s=>s===value);
 }

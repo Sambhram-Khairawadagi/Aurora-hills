@@ -30,3 +30,10 @@ The public/township gallery and logo are project assets. The HDR skies and surfa
 - The shortlist and single plot link prepare a WhatsApp message. Only the visitor can send it. No buyer data is included. Existing name and phone forms are unchanged.
 - The host checks message origin and iframe identity and forwards only fixed township interaction events to the existing Google tag. Events cover tour starts, plots, comparisons, saves, budget applications, WhatsApp clicks and visit, quote or callback opens. These are intent signals, never confirmed leads or bookings. No conversion goal or ad budget was changed. No staff signals go to the public host.
 - Run scripts/tour-browser.test.cjs against a local build with Playwright. scripts/plot-tour.test.cjs and scripts/plot-desk.test.cjs use an isolated fixture on 127.0.0.1 port 3205 with a booked test record at 21 and 166 available. Supply TEST_STAFF_PASSWORD only for local tests. Never run mutation tests against production.
+
+
+### Plot showcase
+
+The portrait overview frames the site in daylight. Tap a coloured count to highlight plots or tap it again to clear the highlight. The status colours are green for Available, violet for Booked, red for Sold and grey for Check availability. Select a plot to see the raised boundary, identification tag, and measured and pricing areas if supplied. The reveal and lift respect reduced motion. The tree groups, surface treatments and plot lift are illustrative and do not represent surveyed boundaries or actual ground levels.
+
+Run scripts/share-tour.test.cjs only on the isolated post-import fixture. It checks mobile filtering, separation of public and staff details, and exclusion of allocations from the customer booking count.

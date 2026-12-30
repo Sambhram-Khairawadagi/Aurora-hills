@@ -109,7 +109,7 @@ function SceneContent({ onReady }: { onReady: () => void }) {
 
   return (
     <>
-      <fog attach="fog" args={[fogColor, 92, 395]} />
+      <fog attach="fog" args={[fogColor, 146, 460]} />
 
       {/* Real Poly Haven CC0 HDRI Environment + Sky Backdrop */}
       <Environment

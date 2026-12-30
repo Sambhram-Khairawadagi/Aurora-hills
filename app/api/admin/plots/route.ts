@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guard } from "@/lib/auth";
-import { bulk, inventory, snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
-import { parseDetails, validStatus, validSpecs } from "@/lib/plots";
+import { reconcileShares, bulk, inventory, snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
+import { shares, parseDetails, validStatus, validSpecs } from "@/lib/plots";
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 export const revalidate = 0;
@@ -23,6 +23,12 @@ export async function GET(req:NextRequest) {
 export async function PUT(req:NextRequest) {
   const denied = await guard(true);
   if (denied) return denied;
+  const action=req.headers.get("x-aurora-setup");
+  if(action==="preview-shares"||action==="apply-shares"){
+    if(Number(req.headers.get("content-length"))>36000)return reply({error:"File size exceeded."},400);
+    try{return reply(await reconcileShares(await req.text(),action==="apply-shares"));}
+    catch{return reply({error:"Schedule or register differs. No reimport. Review inventory."},409);}
+  }
   if(req.headers.get("x-aurora-setup")==="staff-catalog"){
     if(Number(req.headers.get("content-length"))>40000) return reply({error:"Invalid import."},400);
     try {return reply(await importReference(await req.text()));} catch {return reply({error:"Import rejected. Verify the register."},409);}
@@ -43,10 +49,13 @@ export async function POST(req:NextRequest) {
   if (!validSpecs(body.specs)) return reply({error:"Reload this plot and check the public details."},400);
   const {area,bill,rate,facing,confirmedFacing,features}=body.specs;
   const specs={area,bill,rate,facing,confirmedFacing,features};
+  if(body.allocation && ((!shares.includes(body.allocation.share)&&body.allocation.share!=="")||
+    typeof body.allocation.withheld!=="boolean"))return reply({error:"Invalid allocation."},400);
+  const allocation=body.allocation?{share:body.allocation.share,withheld:body.allocation.withheld}:undefined;
   const details=parseDetails(body.details,body.status);
   if (!details) return reply({error:"Check the phone numbers, price and dates. Sale must follow booking."},400);
   try {
-    return reply(await save({id:body.id,status:body.status,revision:body.revision,specs,details,updated:new Date().toISOString()}));
+    return reply(await save({id:body.id,status:body.status,revision:body.revision,allocation,specs,details,updated:new Date().toISOString()}));
   } catch (e) {
     return e instanceof Conflict ? reply({error:"The register changed. Reload this plot and check it before saving."},409) : offline();
   }

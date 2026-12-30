@@ -23,7 +23,7 @@
 .plots button{font-size:12px;color:#59615d;padding:12px 4px}
 .plots strong{display:block;font-size:19px}
 .plots [data-state=Sold]{background:#fae8e3;color:#852a24}
-.plots [data-state=Booked]{background:#fff0d0;color:#7b4500}
+.plots [data-state=Booked]{background:#efe4ff;color:#542585}
 .plots [data-state=Available]{background:#e0f1df;color:#14512c}
 
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
@@ -38,3 +38,4 @@
 .panel details button{margin:2px}
 .diff{max-height:36vh;overflow:auto}
 .root .tick{display:flex;align-items:center}.root .tick input{width:18px;height:18px;min-height:0}
+.privateBox{padding:16px;border:1px solid #e4dbc5;border-radius:12px;background:#f6f4e9;margin-bottom:18px}.share{font-size:11px;display:block;font-weight:500;margin-top:4px}

@@ -1,3 +1,4 @@
+import {StockBar} from './components/ui/StockBar';
 import { PlotHover } from './components/ui/PlotFacts';
 import { watchPlotStatus } from './store/plotStatus';
 import {CAMERA_PRESETS} from './data/layoutGeometry';
@@ -98,6 +99,7 @@ export function App() {
       </SceneErrorBoundary>
       <SanctionedPlanOverlay />
       <TopBar />
+      <StockBar />
       <SiteLens />
       {!staff&&<PlotInspector />}
       <PlotHover />

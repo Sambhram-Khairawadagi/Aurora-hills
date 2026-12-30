@@ -65,16 +65,16 @@ export function isCornerPlot(p: PlotRecord): boolean {
 export function statusColorHex(status: PlotStatus): string {
   switch (status) {
     case 'Available':
-      return '#2f7d55';
+      return '#3a9f5d';
     case 'Reserved':
     case 'Booked':
-      return '#c48a2c';
+      return '#9561db';
     case 'Sold':
-      return '#9f4a41';
+      return '#e64543';
     case 'Amenity':
       return '#477b88';
     default:
-      return '#8a8d89';
+      return '#929da4';
   }
 }
 
@@ -100,9 +100,9 @@ export function statusBadgeClasses(status: PlotStatus): string {
       return 'bg-[#102F26]/10 text-[#102F26] border-[#102F26]/25';
     case 'Reserved':
     case 'Booked':
-      return 'bg-[#BE9B61]/18 text-[#7c5c22] border-[#BE9B61]/40';
+      return 'bg-[#efe4ff] text-[#542585] border-[#7646b5]/40';
     case 'Sold':
-      return 'bg-[#956348]/14 text-[#743a2b] border-[#956348]/30';
+      return 'bg-[#ffe5df] text-[#9f2926] border-[#ce4842]/30';
     case 'Amenity':
       return 'bg-slate-600/12 text-slate-800 border-slate-500/25';
     default:

@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { FEEDER_CURVE_PTS, NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
+import plan from '../../data/illustration.json';
+import { ROAD_SEGMENTS, FEEDER_CURVE_PTS, NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import type { AssetTexturePack } from '../../utils/textures';
 import { useAuroraStore } from '../../store/useAuroraStore';
@@ -347,6 +348,36 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       if(onAccess(x,z)) continue;
       if(i%11===0) addPalm(x,z,.86+r()*.38);
       else addTree(x,z,.65+r()*.85,i%4===0?1:0);
+    }
+    // Illustration only. Plant in the gaps alongside streets, never through a lot or junction.
+    const clear=(x:number,z:number,margin:number)=>
+      !ROAD_SEGMENTS.some(a=>Math.abs(a.u-x)<a.w/2+.025&&Math.abs(a.v-z)<a.l/2+.025)&&
+      !plan.some(a=>Math.abs(a.u-x)<a.w/2+margin&&Math.abs(a.v-z)<a.l/2+margin);
+    const spacing=resolvedQuality==='lite'?6.4:4.6;
+    for(const street of ROAD_SEGMENTS){
+      if(street.isHighway)continue;
+      const vertical=street.l>street.w;
+      const run=vertical?street.l:street.w;
+      const verge=(vertical?street.w:street.l)*.5+.11;
+      for(const side of [-1,1])for(let t=-run/2+1.3;t<run/2-1;t+=spacing+.75*r()){
+        const x=street.u+(vertical?side*verge:t),z=street.v+(vertical?t:side*verge);
+        if(!clear(x,z,.04)||Math.abs(z+32)<2||onAccess(x,z))continue;
+        const scale=.22+r()*.15;
+        if(street.isBoulevard||r()>.8)addPalm(x,z,scale+.08);
+        else addTree(x,z,scale);
+        for(const dx of [-.3,0,.3]){
+          const sx=x+(vertical?0:dx),sz=z+(vertical?dx:0);
+          if(clear(sx,sz,.025))shrubList.push({x:sx,y:getTerrainHeight(sx,sz)+.13,z:sz,s:.32+r()*.21,rot:r()*Math.PI});
+        }
+      }
+    }
+    // Grouped evergreen screens with clear breaks for the access road and view corridors.
+    for(let i=0;i<(resolvedQuality==='lite'?90:160);i++){
+      const side=i%3;
+      const x=side===0?36+r()*10:side===1?-56-r()*7:-50+r()*90;
+      const z=side===2?66+r()*8:-33+r()*95;
+      if(onAccess(x,z)||!clear(x,z,1.5)||Math.hypot(x-44,z+22)<8)continue;
+      addTree(x,z,.62+r()*.77);
     }
     // Galvanized dual-arm boulevard LED streetlamps inside median
     const lampCoords: Array<{ x: number; y: number; z: number; h: number }> = [];

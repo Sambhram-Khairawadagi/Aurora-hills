@@ -71,10 +71,6 @@ export function BottomDock() {
     <div className="fixed bottom-0 left-0 right-0 z-30 pb-safe px-3 flex flex-col gap-2 pointer-events-none">
       {/* Contextual Strip (Availability Legend / Masterplan Switch / Lifestyle Note / Tour Controls) */}
       <div className="flex flex-wrap items-center justify-center gap-2">
-        {viewMode==='masterplan' && !showSanctionedPlan && <div className="luxury-panel flex flex-wrap gap-2 px-3 py-1 rounded-full text-[11px] font-semibold">
-          <span className="text-green-800">● Available</span><span className="text-amber-800">● Booked</span>
-          <span className="text-red-800">● Sold</span><span className="text-stone-600">● Check</span>
-        </div>}
         {viewMode === 'masterplan' && (
           <div className="pointer-events-auto luxury-panel rounded-full p-1 flex items-center gap-1">
             <button

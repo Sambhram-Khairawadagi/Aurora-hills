@@ -189,7 +189,7 @@ export const useAuroraStore = create<AuroraStore>((set, get) => ({
   selectedPlotId: null,
   hoveredPlotId: null,
   filters: { ...DEFAULT_FILTERS },
-  mood: 'golden', // Signature Aurora Hills experience
+  mood: 'day',
   viewMode: 'realistic', // Default photorealistic natural land view
   quality: 'auto',
   resolvedQuality: initialResolved,
@@ -230,14 +230,14 @@ export const useAuroraStore = create<AuroraStore>((set, get) => ({
       if (p) {
         const y = getTerrainHeight(p.u, p.v);
         const [wx, wy, wz] = localToWorld(p.u, p.v, y);
-        const dist = p.kind === 'plot' ? (innerWidth<768?14:20) : 32;
+        const dist = p.kind === 'plot' ? (innerWidth<768?15:17) : 32;
         set({
           tourActive: false,
           tourPaused: false,
           cameraRequest: {
             seq: ++cameraSeq,
             pos: [wx + dist * 0.55, wy + dist * 0.72, wz + dist * 0.9],
-            look: innerWidth<768?[wx+1.55,wy,wz+2.5]:[wx,wy+0.6,wz],
+            look: innerWidth<768?[wx+1.45,wy+.45,wz+2.25]:[wx,wy+1.15,wz],
             durationMs: 750,
           },
         });
