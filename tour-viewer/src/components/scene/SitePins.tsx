@@ -17,7 +17,7 @@ export function SitePins() {
   const requestCamera = useAuroraStore((s) => s.requestCamera);
   const selectedPlotId = useAuroraStore((s) => s.selectedPlotId);
 
-  if (selectedPlotId || !pinsEnabled || hudHidden || viewMode === 'street') return null;
+  if (viewMode==='masterplan'||selectedPlotId || !pinsEnabled || hudHidden || viewMode === 'street') return null;
 
   const siteLandmarks = LANDMARKS.filter((lm) => lm.modelPos);
 

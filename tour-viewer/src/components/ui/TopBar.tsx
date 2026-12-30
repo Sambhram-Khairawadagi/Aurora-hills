@@ -56,7 +56,7 @@ export function TopBar() {
   ].filter(Boolean).length;
 
   const modes: Array<{ id: ViewMode; label: string }> = [
-    { id: 'realistic', label: 'Realistic' },
+    { id: 'realistic', label: '3D view' },
     { id: 'masterplan', label: 'Masterplan' },
     { id: 'street', label: 'Street View' },
     { id: 'lifestyle', label: 'Lifestyle' },

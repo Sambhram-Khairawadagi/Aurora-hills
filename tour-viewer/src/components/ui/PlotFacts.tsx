@@ -5,7 +5,7 @@ import {useAuroraStore} from '../../store/useAuroraStore';
 
 const number=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
 export const areaText=(p:PlotRecord)=>p.area?number.format(p.area)+' sq ft':'On request';
-export const facingText=(p:PlotRecord)=>p.facing?p.facing+(p.confirmedFacing?'':' · model'):'On request';
+export const facingText=(p:PlotRecord)=>p.facing?p.facing+(p.confirmedFacing?'':' · indicative'):'On request';
 export const rateText=(p:PlotRecord)=>p.status==='Available'&&p.rate?'₹'+number.format(p.rate):p.status==='Pending'?'Check availability':p.status==='Available'?'On request':'—';
 
 export function PlotFacts({plot:p,compact=false}:{plot:PlotRecord;compact?:boolean}) {
@@ -15,14 +15,16 @@ export function PlotFacts({plot:p,compact=false}:{plot:PlotRecord;compact?:boole
     <dl className="grid grid-cols-2 gap-x-2 gap-y-2">
       {[['Plot area',areaText(p)],['Facing',facingText(p)],
         ...(priceVisible?[['Rate / sq ft',rateText(p)],...(p.bill&&p.bill!==p.area?[['Pricing area',number.format(p.bill)+' sq ft']]:[])]:[]),
-        ...(total?[["Land estimate",formatINR(total)]]:[])
+        ...(total?[["Estimated land price",formatINR(total)]]:[])
       ].map(([name,value])=><div key={name}>
         <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#6b5d42]">{name}</dt>
-        <dd className="text-[13px] font-bold leading-snug text-[#10372d]">{value}</dd>
+        <dd className="text-[13px] font-bold leading-snug text-[#10372d]">
+          {name==='Facing'&&p.confirmedFacing&&p.facing&&<span className="mr-1" aria-label="Plan confirmed">{({North:'↑',South:'↓',East:'→',West:'←','North & East':'↗','North & West':'↖','South & West':'↙','South & East':'↘'} as Record<string,string>)[p.facing]}</span>}{value}
+        </dd>
       </div>)}
     </dl>
     {p.features&&<p className="text-xs mt-2">{p.features}</p>}
-    {priceVisible&&p.rate>0&&<p className="text-[10px] leading-snug mt-1.5 text-[#68583a]">Indicative only. Confirm charges and availability.{!compact&&total&&<span className="block mt-1">{number.format(p.bill)} sq ft × {rateText(p)}. Ask for an all-inclusive quote.</span>}</p>}
+    {priceVisible&&p.rate>0&&<p className="text-[10px] leading-snug mt-1.5 text-[#68583a]">Indicative only. Confirm charges and availability.{!compact&&total&&<span className="hidden md:block mt-1">{number.format(p.bill)} sq ft × {rateText(p)}. Ask for an all-inclusive quote.</span>}</p>}
   </div>;
 }
 

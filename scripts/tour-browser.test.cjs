@@ -36,7 +36,7 @@ async function check(browser,mobile) {
    await page.waitForURL("**/explore-3d*");
    const tour=page.frameLocator("iframe[title*='Aurora Hills']");
    const btn=name=>tour.getByRole("button",{name,exact:true});
-   await btn("Clubhouse").waitFor();
+   await btn("Overview").waitFor();
    await page.locator(".tour-wait").waitFor({state:"hidden"});
    await page.waitForTimeout(1800);
    await shot("entry");
@@ -45,7 +45,7 @@ async function check(browser,mobile) {
    await tour.getByRole("textbox").press("Enter");
    await tour.locator("aside[aria-label='Plot 22 details']").getByText(/Available/).first().waitFor();
    const facts=tour.locator("aside[aria-label='Plot 22 details']");
-   for(const text of ["2,325 sq ft","2,400 sq ft","North · model","₹3,200"])
+   for(const text of ["2,325 sq ft","2,400 sq ft","North · indicative","₹3,200"])
      await facts.getByText(text,{exact:true}).waitFor();
    if(mobile)await btn("Details & photos").click();
    await btn("Villa").click();

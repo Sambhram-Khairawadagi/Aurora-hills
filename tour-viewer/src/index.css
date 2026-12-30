@@ -112,3 +112,48 @@
 @media(max-height:480px){.stockBar,.plotFlag{display:none}}
 @media(prefers-reduced-motion:reduce){.stockBar button:last-child{display:none}}
 @media(prefers-reduced-motion:no-preference){aside[aria-label]>.luxury-panel{animation:cardIn .28s ease-out both}@keyframes cardIn{from{transform:translateY(14px);opacity:.35}to{transform:none;opacity:1}}}
+
+.placeMenu{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(320px,92vw);border-radius:20px;padding:8px}
+.placeMenu button{font-size:13px;background:#102f260b;border-radius:13px;min-height:44px}
+.placeMenu button:last-child{grid-column:span 2}
+@media(min-width:1024px){.placeMenu{display:none}}
+@media(max-width:1023px){
+.viewDock{width:min(410px,95vw);justify-content:space-around;overflow:visible}
+.viewDock button{font-size:12px;min-height:44px;font-weight:600;padding-inline:7px}
+.viewDock button[aria-expanded=true]{color:#976520}
+.viewDock button:first-child[aria-expanded=true]{color:white}
+}
+.filterSheet{overscroll-behavior:contain;scroll-padding-bottom:74px}
+.filterActions{position:sticky;bottom:0;background:#f8f7ed;padding:10px 0;box-shadow:0 -6px 10px #f8f7ed;border-radius:12px}
+@media(max-width:767px){
+header:has(.brandBar) .brandBar{display:flex;margin-right:auto}
+header:has(.brandBar){gap:4px;padding-inline:8px}
+.brandBar img{width:41px}
+.stockBar{top:60px;padding:2px;gap:0}
+.stockBar button{flex:1;flex-direction:column;align-items:center;position:relative;font-size:10px;gap:1px}
+.stockBar button:last-child{flex:0 0 32px}
+.stockBar strong{display:block;font-size:13px;margin-left:8px}
+.stockBar i{position:absolute;top:25px;left:calc(50% - 17px)}
+aside[data-expanded]{max-height:49dvh;bottom:calc(76px + env(safe-area-inset-bottom))}
+aside[data-expanded=true]{max-height:72dvh}
+aside[data-expanded]>.luxury-panel{padding:0 13px 12px;overscroll-behavior:contain;scroll-padding:28px 0 60px}
+aside[data-expanded]>.luxury-panel>*+*{margin-top:7px}
+.sheetGrip{width:100%;height:26px;touch-action:none;position:sticky;top:0;background:#f7f4ed;z-index:2}
+.sheetGrip span{display:block;width:42px;height:4px;background:#657d72;border-radius:6px;margin:auto}
+.sheetActions{position:sticky;bottom:0;z-index:1;background:#f7f4ed;padding-block:4px}
+.filterSheet{padding:12px 16px 0;max-height:96dvh}
+.filterSheet>div{margin-top:5px}
+.filterSheet>.grid{gap:9px}
+}
+@media(max-width:350px){.viewDock button{padding-inline:4px;font-size:11px}.viewDock svg{display:none}.stockBar button{font-size:9px}}
+
+@media(max-width:767px){
+ .sheetGrip{height:19px;background:transparent}
+ aside[data-expanded]>.luxury-panel>*+*{margin-top:4px}
+ aside[data-expanded] dl{row-gap:4px}
+ aside[data-expanded] .sheetActions{gap:5px}
+ aside[data-expanded] .sheetActions button{font-weight:600}
+}
+
+.planMeasurement{border-left:2px solid #a37841;padding:8px;background:#f3efe5}
+@media(prefers-reduced-motion:no-preference){.planMeasurement{animation:cardIn .32s ease-out both}}

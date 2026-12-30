@@ -50,7 +50,7 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
   const clubY = getTerrainHeight(16.8, 56.2);
 
 
-  const signGlow = mood === 'night' ? 1.15 : mood === 'golden' ? 0.45 : 0.1;
+  const signGlow = mood === 'night' ? 1.18 : mood === 'golden' ? 0.65 : 0.38;
 
   return (
     <group>
@@ -66,7 +66,7 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
             {/* Main stone-clad pier */}
             <mesh position={[x, 2.95, 0]} castShadow receiveShadow>
               <boxGeometry args={[1.25, 4.7, 1.32]} />
-              <meshStandardMaterial map={textures.paverDiff} color="#ebe4d4" roughness={0.72} />
+              <meshStandardMaterial map={textures.paverDiff} normalMap={textures.paverNor} color="#f8eada" roughness={0.6} />
             </mesh>
             {/* Vertical teak architectural slat */}
             <mesh position={[x, 2.85, 0]} castShadow>
@@ -105,6 +105,14 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
           <boxGeometry args={[9.95, 0.1, 1.15]} />
           <meshStandardMaterial color="#BE9B61" roughness={0.32} metalness={0.72} />
         </mesh>
+        {[-1,1].map(side=><group key={side}>
+          {[1.1,2.1,3.1,4.1].map(h=><mesh key={h} position={[3.9*side,h,0]}>
+            <boxGeometry args={[1.265,.029,1.335]}/><meshStandardMaterial color="#76604d" roughness={.52}/>
+          </mesh>)}
+          <mesh position={[3.9*side,.72,0]}><boxGeometry args={[1.66,.04,1.76]}/>
+            <meshStandardMaterial color="#e0b065" emissive="#ffc979" emissiveIntensity={signGlow*2}/>
+          </mesh>
+        </group>)}
         {/* Dual dynamic branded signboards */}
         <mesh position={[0, 5.2, -0.55]} rotation={[0, Math.PI, 0]}>
           <planeGeometry args={[8.5, 1.5]} />
@@ -275,7 +283,14 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
           <meshStandardMaterial
             map={textures.grassDiff} normalMap={textures.grassNor} normalScale={new THREE.Vector2(.28,.28)}
             color={selectedPlotId === '99' ? '#cce8bc' : '#83db70'}
-            emissive={"#325f22"}
+            onBeforeCompile={shader=>{
+              shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
+                float grain=texture2D(map,vMapUv*3.7).g;
+                float bands=sin(vMapUv.y*5.3+vMapUv.x*8.2);
+                diffuseColor.rgb*=.37+grain*1.8+.064*bands;
+              `);
+            }}
+            emissive="#102909"
             roughness={0.94}
           />
         </mesh>
@@ -296,8 +311,8 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
         {/* Perimeter low stone curb hedges */}
         {[-6.95, 6.95].map((z) => (
           <mesh key={z} position={[0, 0.36, z]} castShadow receiveShadow>
-            <boxGeometry args={[17.2, 0.38, 0.44]} />
-            <meshStandardMaterial color="#386432" roughness={0.92} />
+            <boxGeometry args={[17.2, 0.18, 0.32]} />
+            <meshStandardMaterial map={textures.paverDiff} color="#cab899" roughness={0.83} />
           </mesh>
         ))}
         {/* Timber gazebo pavilion */}
@@ -311,13 +326,21 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
             return (
               <mesh key={i} position={[Math.cos(a) * 1.9, 1.3, Math.sin(a) * 1.9]} castShadow>
                 <cylinderGeometry args={[0.09, 0.11, 2.15, 8]} />
-                <meshStandardMaterial color="#422515" roughness={0.78} />
+                <meshStandardMaterial map={textures.teakDiff} normalMap={textures.teakNor} color="#c29771" roughness={0.52} />
               </mesh>
             );
           })}
+          {[0,1,2,3,4,5,6,7].map(i=><group key={i} rotation={[0,i*Math.PI/4,0]}>
+            <mesh position={[0,2.75,1.47]} rotation={[.44,0,0]} castShadow>
+              <boxGeometry args={[.068,.07,3.28]}/><meshStandardMaterial color="#b57d57" metalness={.45}/>
+            </mesh>
+          </group>)}
+          <mesh position={[0,2.05,0]}><cylinderGeometry args={[2.96,2.89,.16,8]}/>
+            <meshStandardMaterial map={textures.teakDiff} color="#976e49"/>
+          </mesh>
           <mesh position={[0, 2.75, 0]} castShadow>
             <coneGeometry args={[2.95, 1.38, 8]} />
-            <meshStandardMaterial color="#7d3b27" roughness={0.62} />
+            <meshStandardMaterial map={textures.teakDiff} normalMap={textures.teakNor} color="#ae7658" roughness={0.54} />
           </mesh>
           <mesh position={[0, 2.3, 0]}>
             <sphereGeometry args={[0.2, 10, 10]} />
@@ -402,13 +425,13 @@ export function AmenitiesLayer({ textures }: AmenitiesLayerProps) {
         </mesh>
         <mesh position={[6.1, 0.476, 1.55]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[7.7, 4.2]} />
-          {tier==='lite'||!nearWater?<meshPhysicalMaterial color="#14727b" normalMap={textures.waterNormal} normalScale={new THREE.Vector2(.20,.20)} roughness={.09} clearcoat={.75}/>:
+          {tier==='lite'||!nearWater?<meshPhysicalMaterial transparent opacity={.82} color="#269299" envMapIntensity={1.6} normalMap={textures.waterNormal} normalScale={new THREE.Vector2(.20,.20)} roughness={.09} clearcoat={.75}/>:
           <MeshReflectorMaterial
             resolution={tier==='ultra'?512:256}
-            mirror={.36} mixStrength={.92} color="#188897"
+            transparent opacity={.89} mirror={.49} mixStrength={1.08} color="#2597a0"
             roughness={.085} metalness={.14} normalMap={textures.waterNormal}
             normalScale={new THREE.Vector2(.28,.28)}
-            distortionMap={textures.waterNormal} distortion={.036}
+            distortionMap={textures.waterNormal} distortion={.046}
           />}
         </mesh>
         {/* Crisp white stone pool coping */}

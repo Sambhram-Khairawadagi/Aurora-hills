@@ -12,6 +12,7 @@ import { RoadsAndTerrain } from './RoadsAndTerrain';
 import { PlotsLayer } from './PlotsLayer';
 import { AmenitiesLayer } from './AmenitiesLayer';
 import { FoliageAndLights } from './FoliageAndLights';
+import {GardenBeds} from './GardenBeds';
 import { TrafficLayer } from './TrafficLayer';
 import { SitePins } from './SitePins';
 
@@ -35,9 +36,9 @@ function PerfReporter() {
       lastRef.current = now;
       // Sustained GPU pressure only. Never override an explicit graphics selection.
       const state=useAuroraStore.getState();
-      if(state.quality==='auto' && !document.hidden && elapsed<1600 && fps<22)slow.current++;
+      if(state.quality==='auto' && !document.hidden && elapsed<1600 && fps<(innerWidth<768?28:24))slow.current++;
       else slow.current=0;
-      if(slow.current>=5){
+      if(slow.current>=4){
         slow.current=0;
         if(resolvedQuality!=='lite')useAuroraStore.setState({resolvedQuality:resolvedQuality==='ultra'?'balanced':'lite'});
         else if(gl.getPixelRatio()>.86)setDpr(.85);
@@ -80,6 +81,7 @@ function SceneContent({ onReady }: { onReady: () => void }) {
   const mood = useAuroraStore((s) => s.mood);
   const resolvedQuality = useAuroraStore((s) => s.resolvedQuality);
   const selectPlot = useAuroraStore((s) => s.selectPlot);
+  const flatPlan=useAuroraStore(s=>s.viewMode==="masterplan");
   const textures = useMemo(() => createAssetTexturePack(), []);
 
   useEffect(() => {
@@ -102,14 +104,14 @@ function SceneContent({ onReady }: { onReady: () => void }) {
   const sunPos: [number, number, number] =
     mood === 'night' ? [-45, 70, -40] : mood === 'golden' ? [-78, 43, 55] : [65, 88, 48];
   const sunColor =
-    mood === 'night' ? '#8ea9db' : mood === 'golden' ? '#ffc58f' : '#fff7e8';
+    mood === 'night' ? '#8ea9db' : mood === 'golden' ? '#ffbd84' : '#fff7e8';
   const sunIntensity =
     mood === 'night' ? 0.5 : mood === 'golden' ? 3.35 : 3.12;
   const shadowSize = resolvedQuality === 'ultra' ? 3072 : resolvedQuality==='balanced'?2048:1024;
 
   return (
     <>
-      <fog attach="fog" args={[fogColor, 146, 460]} />
+      <fog attach="fog" args={flatPlan?[fogColor,800,900]:[fogColor, mood==='golden'?100:139, mood==='night'?340:410]} />
 
       {/* Real Poly Haven CC0 HDRI Environment + Sky Backdrop */}
       <Environment
@@ -147,7 +149,7 @@ function SceneContent({ onReady }: { onReady: () => void }) {
         shadow-camera-near={10}
         shadow-camera-far={270}
         shadow-bias={-0.00009}
-        shadow-normalBias={0.026}
+        shadow-normalBias={0.023} shadow-radius={3}
       />
 
       {/* Empty click clears selected plot */}
@@ -167,6 +169,7 @@ function SceneContent({ onReady }: { onReady: () => void }) {
         <PlotsLayer textures={textures} />
         <AmenitiesLayer textures={textures} />
         <FoliageAndLights textures={textures} />
+        <GardenBeds textures={textures}/>
         <TrafficLayer />
         <SitePins />
       </group>
@@ -225,7 +228,7 @@ export function AuroraScene({ onReady }: { onReady: () => void }) {
     );
   }
 
-  const exposure = mood === 'golden' ? 1.02 : mood === 'night' ? 0.94 : 0.98;
+  const exposure = mood === 'golden' ? 1.06 : mood === 'night' ? 0.94 : 0.98;
 
   return (
     <div className="fixed inset-0 w-full h-full">

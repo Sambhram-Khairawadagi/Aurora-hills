@@ -90,10 +90,10 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
     residentialPlots.forEach((p,i)=>{
       const chosen=p.id===selectedPlotId;
       const blocked=viewMode==='lifestyle'||villaPlotIds.includes(p.id);
-      let target=blocked?0:chosen?(innerWidth<768?.79:1.14):hoveredPlotId===p.id?.24:0;
+      let target=blocked?0:chosen?(innerWidth<768?.24:.32):hoveredPlotId===p.id?.095:0;
       if(!blocked&&!chosen&&elapsed<1750){
         const t=Math.max(0,Math.min(1,(elapsed-(p.v+40)*8)/750));
-        target+=.8*Math.sin(Math.PI*t)**2;
+        target+=.38*Math.sin(Math.PI*t)**2;
       }
       const prev=lift.current[i];
       const next=Math.abs(target-prev)<.002?target:prev+(target-prev)*blend;
@@ -152,7 +152,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
     const mat = new THREE.LineBasicMaterial({
       color: '#f7f4ed',
       transparent: true,
-      opacity: viewMode === 'realistic'||viewMode==='street'||viewMode==='lifestyle'?0.046:0.72,
+      opacity: viewMode === 'realistic'||viewMode==='street'||viewMode==='lifestyle'?0.046:0.41,
     });
     return new THREE.LineSegments(bordersGeo, mat);
   }, [bordersGeo, viewMode]);
@@ -216,7 +216,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
           void main() {
             vec4 col = texture2D(uMap, vUv);
             if (col.a < 0.12) discard;
-            gl_FragColor = vec4(col.rgb, col.a * uOpacity * (uOpacity<.8 ? 1.-smoothstep(26.,68.,distanceToEye) : 1.));
+            gl_FragColor = vec4(col.rgb, col.a * uOpacity * (uOpacity<.8 ? 1.-smoothstep(34.,84.,distanceToEye) : 1.-smoothstep(153.,222.,distanceToEye)));
           }
         `,
       }),
@@ -305,7 +305,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
       }
 
       if (lbl && labelsEnabled) {
-        const s = Math.min(p.w, p.l) * 0.66;
+        const s = Math.min(p.w, p.l) * (viewMode==='masterplan'?.94:.71);
         dummy.position.set(p.u, y + 0.28 + rise, p.v);
         dummy.rotation.set(0, 0, 0);
         dummy.scale.set(s, 1, s);
@@ -377,7 +377,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
         onClick={handleClick}
       >
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial
+        {viewMode==='masterplan'?<meshBasicMaterial toneMapped={false} />:<meshStandardMaterial
           transparent
           map={['realistic','street','lifestyle'].includes(viewMode)?textures.grassDiff:null}
           onBeforeCompile={shader=>{
@@ -408,7 +408,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
           opacity={slabOpacity}
           roughness={viewMode === 'realistic' ? 0.94 : 0.65}
           metalness={0.02}
-        />
+        />}
       </instancedMesh>
 
       {/* Authentic Yellow Painted RCC Corner Boundary Pegs (matte ochre, slim scale) */}
@@ -438,7 +438,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
           <mesh ref={pointer} rotation={[-Math.PI/2,0,0]} scale={[selectedPlot.w,selectedPlot.l,1]}>
             <planeGeometry/><meshBasicMaterial transparent opacity={.44} color="#0b170f" depthWrite={false}/>
           </mesh>
-          {!villaPlotIds.includes(selectedPlot.id)&&<Html center position={[0,1.85,0]} zIndexRange={[16,11]} style={{pointerEvents:'none'}}>
+          {!villaPlotIds.includes(selectedPlot.id)&&<Html center position={[0,1.5,0]} zIndexRange={[16,11]} style={{pointerEvents:'none'}}>
             <div className="plotFlag" aria-hidden="true"><i style={{background:statusColorHex(selectedPlot.status)}}/>#{selectedPlot.id} · {selectedPlot.status==='Pending'?'Check availability':selectedPlot.status}</div>
           </Html>}
           {[
@@ -452,7 +452,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
               <meshStandardMaterial
                 color="#BE9B61"
                 emissive="#BE9B61"
-                emissiveIntensity={0.35}
+                emissiveIntensity={.7}
                 roughness={0.35}
               />
             </mesh>

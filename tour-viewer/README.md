@@ -37,3 +37,32 @@ The public/township gallery and logo are project assets. The HDR skies and surfa
 The portrait overview frames the site in daylight. Tap a coloured count to highlight plots or tap it again to clear the highlight. The status colours are green for Available, violet for Booked, red for Sold and grey for Check availability. Select a plot to see the raised boundary, identification tag, and measured and pricing areas if supplied. The reveal and lift respect reduced motion. The tree groups, surface treatments and plot lift are illustrative and do not represent surveyed boundaries or actual ground levels.
 
 Run scripts/share-tour.test.cjs only on the isolated post-import fixture. It checks mobile filtering, separation of public and staff details, and exclusion of allocations from the customer booking count.
+
+## 31 December 2026 · 3D visitor experience
+
+The map keeps the original plot and road coordinates. Buildings, views, landscaping, lighting and moving traffic are illustrations. Use the approved plan and private register for sales information. No new amenity, dimension, confirmed orientation, price or status was inferred.
+
+1. Ground surfaces use more variation in soil and grass shading, including the park turf.
+2. Reproportioned tree canopies and added instanced understory and flower beds with space around residential plots, the entrance and the approach.
+3. Refined daylight shadow settings and exposure. The lightest quality mode still prioritises performance over dynamic shadows.
+4. Updated stone, timber, bronze and reflective glazing materials.
+5. Changed the pool surface to transparent rippled water with a distance and quality dependent reflection.
+6. Added gate pier joints, warm accents and improved portrait entrance framing.
+7. Added gazebo roof ribs, timber finishes, low edging and garden beds. Existing paths remain in their original locations.
+8. Adjusted road surface grain, wheel wear and shoulder contrast.
+9. Refined vehicle paint, grilles, rims and contact shadows. Retained two-way illustrated highway access.
+10. Added gradual distant hill relief beyond the township.
+11. Adjusted atmospheric depth by lighting mode. The overhead plan omits haze and landmark pins.
+12. Tuned golden-hour sunlight, exposure and reflected tones.
+13. Added warm architectural highlights and window glow at dusk and night.
+14. Added subtle vegetation movement with reduced-motion and lite-mode exceptions.
+15. Longer camera transitions follow gentle arcs with eased starts and stops. Portrait presets account for narrow screens.
+16. Reduced plot lift and replay amplitude, adjusted the gold frame, and distinguished plan-confirmed directions from indicative ones. Only supplied plan dimensions are shown.
+17. On phones, use View to change modes, Places for destinations, Overview to return and Tour for the guided path. The plot card has a swipe handle and button fallback. Status counts remain visible at 360px.
+18. Masterplan uses a fitted overhead camera and flat status colours. Zoom to see plot numbers or use search. The original 2D plan remains accessible.
+19. Instanced planting, quality-dependent density and earlier automatic quality reduction on slow phone frames limit graphics load. Manual display quality remains available.
+20. Kept site visit prominent, clarified estimated land price and pricing area, and pinned filter actions. The existing enquiry form still requests name and phone only.
+
+### Verification
+
+Build from the repository root with `npm run build --prefix tour-viewer`. Include the regenerated public/township/viewer assets. Recheck browser screenshots at 360×740, 390×844 and desktop, including lighting changes, masterplan, filters and selection. Use isolated data for admin edits and intercept lead submissions during browser tests. Browser emulation does not certify sustained frame rates on physical devices.

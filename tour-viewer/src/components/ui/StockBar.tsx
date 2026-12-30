@@ -9,7 +9,7 @@ export function StockBar(){
  if(hidden)return null;
  return <nav aria-label="Highlight plots by status" className="stockBar">
    {(['Available','Booked','Sold','Pending'] as const).map(key=>{
-     const label=key==='Pending'?'Check':key;
+     const label=key==='Pending'?'Unconfirmed':key;
      const count=plots.filter(p=>p.kind==='plot'&&p.status===key).length;
      return <button key={key} aria-label={'Highlight '+(key==='Pending'?'unconfirmed':key)+' plots, '+count}
        aria-pressed={status===key} onClick={()=>{

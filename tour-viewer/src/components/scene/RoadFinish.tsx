@@ -24,7 +24,7 @@ export function asphalt(shader:THREE.WebGLProgramParametersWithUniforms){
    vec3 stone=mix(vec3(.83,.89,.97)*lum,vec3(.29,.205,.148)*(.65+grain),dust*.71);
    float wear=1.-smoothstep(.035,.15,abs(distanceToEdge-.39-.027*sin(st.x+st.y)));
    float speckle=texture2D(map,st*3.83).b;
-   diffuseColor.rgb*=stone*(1.-wear*.12+clamp(speckle-.13,-.1,.16)*.4);
+   diffuseColor.rgb*=stone*(.94-wear*.18+clamp(speckle-.13,-.1,.16)*.64+.08*mottling);
  `);
 }
 

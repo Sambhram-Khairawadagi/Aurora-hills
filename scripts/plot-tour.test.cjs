@@ -31,7 +31,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict");
  await f.getByText(/0 matching plots/).waitFor();
  await btn("Reset").click();
  await f.getByLabel(/Max land cost/).fill("90");
- await btn("Done").click();
+ await btn("Show plots").click();
  await btn("Tour").click();
  await f.getByText(/1 \/ 8/).waitFor();
  for(let n=1;n<8;n++)await btn("Next →").click();

@@ -230,14 +230,14 @@ export const useAuroraStore = create<AuroraStore>((set, get) => ({
       if (p) {
         const y = getTerrainHeight(p.u, p.v);
         const [wx, wy, wz] = localToWorld(p.u, p.v, y);
-        const dist = p.kind === 'plot' ? (innerWidth<768?15:17) : 32;
+        const dist = p.kind === 'plot' ? (innerWidth<768?17:17.5) : 32;
         set({
           tourActive: false,
           tourPaused: false,
           cameraRequest: {
             seq: ++cameraSeq,
             pos: [wx + dist * 0.55, wy + dist * 0.72, wz + dist * 0.9],
-            look: innerWidth<768?[wx+1.45,wy+.45,wz+2.25]:[wx,wy+1.15,wz],
+            look: innerWidth<768?[wx+2.55,wy+.6,wz+4.15]:[wx,wy+1.15,wz],
             durationMs: 750,
           },
         });
@@ -280,7 +280,11 @@ export const useAuroraStore = create<AuroraStore>((set, get) => ({
   resetFilters: () => set({ filters: { ...DEFAULT_FILTERS } }),
   setMood: (mood) => set({ mood }),
   setViewMode: (viewMode) => {
+    const previous=get().viewMode;
     set({ viewMode, showSanctionedPlan: false });
+    if(viewMode==='realistic' && previous!=='realistic'){
+      get().requestCamera([48,62,102],[-4,1.5,10],1000,'iso');
+    }
     if (viewMode === 'masterplan') {
       set({
         tourActive: false,

@@ -35,6 +35,18 @@ export function BottomDock() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const [places,showPlaces]=useState(false);
+  const destinations=['entrance','clubhouse','park','ridge','nh48'] as const;
+  const go=(key:typeof destinations[number]|'iso')=>{
+    showPlaces(false);setMobileMenuOpen(false);
+    useAuroraStore.getState().selectPlot(null);
+    requestCamera(CAMERA_PRESETS[key].pos,CAMERA_PRESETS[key].look,1250,key);
+  };
+  useEffect(()=>{
+    const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){showPlaces(false);setMobileMenuOpen(false)}};
+    window.addEventListener('keydown',close);
+    return ()=>window.removeEventListener('keydown',close);
+  },[]);
   const [step,jump]=useState(0);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const last=step===journey.length-1;
@@ -53,7 +65,7 @@ export function BottomDock() {
   if (hudHidden) return null;
 
   const modes: Array<{ id: ViewMode; label: string }> = [
-    { id: 'realistic', label: 'Realistic' },
+    { id: 'realistic', label: '3D view' },
     { id: 'masterplan', label: 'Masterplan' },
     { id: 'street', label: 'Street View' },
     { id: 'lifestyle', label: 'Lifestyle' },
@@ -157,6 +169,9 @@ export function BottomDock() {
 
         {/* Center: Mobile collapsible modes / Desktop concise camera strip */}
         <div className="pointer-events-auto flex flex-col items-center gap-1.5 mx-auto">
+          {places&&<div className="placeMenu luxury-panel lg:hidden">
+            {destinations.map(k=><button key={k} onClick={()=>go(k)}>{CAMERA_PRESETS[k].label}</button>)}
+          </div>}
           {mobileMenuOpen && (
             <div className="lg:hidden luxury-panel rounded-2xl p-1.5 flex flex-wrap justify-center gap-1 max-w-[92vw]">
               {modes.map((m) => (
@@ -185,30 +200,30 @@ export function BottomDock() {
             </div>
           )}
 
-          <div className="luxury-panel rounded-2xl p-1 flex items-center gap-0.5 max-w-[96vw] overflow-x-auto no-scrollbar">
+          <div className="viewDock luxury-panel rounded-2xl p-1 flex items-center gap-0.5 max-w-[96vw] overflow-x-auto no-scrollbar">
             <button
-              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="View mode" aria-expanded={mobileMenuOpen} onClick={() => {showPlaces(false);setMobileMenuOpen((v) => !v)}}
               className="lg:hidden min-h-[40px] px-2.5 rounded-xl bg-[#102F26] text-[#F7F4ED] text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
               <MapIcon className="w-3.5 h-3.5 text-[#BE9B61]" />
-              <span className="capitalize">{viewMode}</span>
+              <span>View</span>
               {mobileMenuOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
             </button>
 
+            <button className="lg:hidden" onClick={()=>go('iso')}>Overview</button>
+            <button className="lg:hidden" aria-expanded={places} onClick={()=>{setMobileMenuOpen(false);showPlaces(!places)}}>Places {places?'−':'+'}</button>
             {(['iso', 'entrance', 'clubhouse', 'park', 'ridge', 'nh48'] as const).map((k) => (
               <button
                 key={k}
-                onClick={() =>
-                  requestCamera(CAMERA_PRESETS[k].pos, CAMERA_PRESETS[k].look, 820, k)
-                }
-                className="min-h-[40px] px-2.5 rounded-xl text-[11px] font-semibold text-[#202822] hover:bg-[#102F26]/10 whitespace-nowrap transition cursor-pointer"
+                onClick={()=>go(k)}
+                className="hidden lg:block min-h-[40px] px-2.5 rounded-xl text-[11px] font-semibold text-[#202822] hover:bg-[#102F26]/10 whitespace-nowrap transition cursor-pointer"
               >
                 {CAMERA_PRESETS[k].label}
               </button>
             ))}
 
             <button
-              onClick={() => setTourActive(!tourActive)}
+              onClick={() => {showPlaces(false);setMobileMenuOpen(false);setTourActive(!tourActive)}}
               className="order-first lg:order-last min-h-[40px] px-3 rounded-xl bg-[#102F26] text-[#BE9B61] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
               <Play className="w-3 h-3 fill-current" /> Tour

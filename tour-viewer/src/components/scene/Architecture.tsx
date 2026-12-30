@@ -158,13 +158,13 @@ export function Pavilion({textures,club=false,variant=0}:{textures:AssetTextureP
  const finishes={
    stone:{map:textures.paverDiff,normalMap:textures.paverNor,normalScale:new T.Vector2(.22,.22),color:'#c7b7a2'},
    lime:{color:club?'#d9cbb6':'#ded5c4',roughness:.81,normalMap:textures.paverNor,normalScale:new T.Vector2(.06,.06)},
-   bronze:{color:'#302b25',metalness:.55,roughness:.36},
-   teak:{map:textures.teakDiff,normalMap:textures.teakNor,roughness:.58,color:'#cfaa83'},
+   bronze:{color:'#564435',metalness:.73,roughness:.28},
+   teak:{map:textures.teakDiff,normalMap:textures.teakNor,roughness:.44,color:'#deb895'},
    sand:{color:'#b29678',emissive:'#ed9c52',emissiveIntensity:level*.47},
    fabric:{color:'#dfcdb8',emissive:'#e5a363',emissiveIntensity:level*.18},
    lamp:{color:'#fff1ca',emissive:'#ffbd6a',emissiveIntensity:level*2.2},
    hedge:{map:textures.grassDiff,color:'#87af69'},
-   glass:{color:'#567477',metalness:.56,roughness:.14,envMapIntensity:1.72,opacity:.62,transparent:true,depthWrite:false,side:T.DoubleSide}
+   glass:{color:'#66858a',metalness:.48,roughness:.086,envMapIntensity:2.1,emissive:'#e39752',emissiveIntensity:level*.085,opacity:.55,transparent:true,depthWrite:false,side:T.DoubleSide}
  };
  return <group>
    <group position={[-.67,3.45,3.34]}><Planting length={3.37} height={.68} texture={textures.acaciaCard}/></group>

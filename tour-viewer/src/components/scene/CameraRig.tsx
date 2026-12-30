@@ -78,6 +78,18 @@ export function CameraRig() {
     const targetPreset = cameraRequest.preset === 'iso' ? overview() : cameraRequest;
     const destination = new THREE.Vector3().fromArray(targetPreset.pos);
     const look = new THREE.Vector3().fromArray(targetPreset.look);
+    const aspect=window.innerWidth/window.innerHeight;
+    if(cameraRequest.preset==='overview'){
+      // Account for the dock, status legend and portrait width when fitting the plan.
+      const h=Math.max(235,173/aspect);
+      look.set(-8,0,11);destination.set(-8,h,11+.042*h);
+    }
+    if(cameraRequest.preset==='entrance'&&aspect<1){
+      destination.set(11,11,-35-21/aspect);look.set(4.3,3.7,-34);
+    }
+    if(cameraRequest.preset==='park'&&aspect<1){
+      destination.set(34,22,13);look.set(16.4,1.5,41.5);
+    }
     if (cameraRequest.preset === 'nh48') {
       const aspect=window.innerWidth/window.innerHeight;
       // In portrait, place the entrance and highway along the long axis.
@@ -119,8 +131,9 @@ export function CameraRig() {
     else if (animRef.current) {
       const a = animRef.current;
       const t = Math.min(1, (now - a.startTime) / a.durationMs);
-      const ease = t*t*(3-2*t);
+      const ease = t*t*t*(10+t*(6*t-15));
       camera.position.lerpVectors(a.fromPos, a.toPos, ease);
+      if(a.durationMs>=1100)camera.position.y+=Math.min(12,a.fromPos.distanceTo(a.toPos)*.105)*Math.sin(Math.PI*ease);
       ctrl.target.lerpVectors(a.fromLook, a.toLook, ease);
       ctrl.update();
       if (t >= 1) animRef.current = null;
@@ -181,7 +194,7 @@ export function CameraRig() {
       enableDamping
       dampingFactor={0.07}
       minDistance={viewMode === 'street'||inspectingVilla ? 2.5 : 10}
-      maxDistance={210}
+      maxDistance={Math.max(230,180*innerHeight/innerWidth)}
       maxPolarAngle={viewMode === 'street' ? Math.PI * 0.62 : Math.PI * 0.478}
       minPolarAngle={0.04}
       screenSpacePanning={false}

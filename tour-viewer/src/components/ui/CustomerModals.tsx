@@ -165,7 +165,7 @@ export function FilterSheet() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#102F26]/45 backdrop-blur-sm p-0 sm:p-4">
-      <div className="luxury-panel overflow-y-auto max-h-[94dvh] rounded-t-3xl sm:rounded-3xl p-5 w-full sm:max-w-md space-y-4 pb-safe">
+      <div className="filterSheet luxury-panel overflow-y-auto max-h-[94dvh] rounded-t-3xl sm:rounded-3xl p-5 w-full sm:max-w-md space-y-4 pb-safe">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-xl font-bold text-[#102F26]">Filters &amp; Display</h3>
           <button
@@ -227,7 +227,7 @@ export function FilterSheet() {
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-[10px] font-bold uppercase text-stone-500">Graphics Tier</span>
+            <span className="text-[10px] font-bold uppercase text-stone-500">Display quality</span>
             <select
               value={quality}
               onChange={(e) => setQuality(e.target.value as QualityTier)}
@@ -261,7 +261,7 @@ export function FilterSheet() {
           </button>
         </div>
 
-        <div className="flex gap-2 pt-1">
+        <div className="filterActions flex gap-2 pt-1">
           <button
             onClick={resetFilters}
             className="flex-1 min-h-[44px] rounded-2xl border border-[#102F26]/20 text-[#102F26] text-xs font-semibold cursor-pointer"
@@ -272,7 +272,7 @@ export function FilterSheet() {
             onClick={() => setOpen(false)}
             className="flex-1 min-h-[44px] rounded-2xl bg-[#102F26] text-[#F7F4ED] text-xs font-bold cursor-pointer"
           >
-            Done
+            Show plots
           </button>
         </div>
       </div>

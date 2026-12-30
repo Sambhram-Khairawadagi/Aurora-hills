@@ -176,6 +176,11 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
          (x < -48 && z < 21) || (x < -28 && z > 46) || (x<0 && z>51))) {
         tmp.copy(colFieldDark).lerp(colMeadow,.35+n*.6);
       }
+      const falloff=THREE.MathUtils.smoothstep(Math.hypot(x,z),92,202);
+      const ridge=THREE.MathUtils.smoothstep(Math.abs(z),115,184);
+      if(ridge>0)pos.setY(i,y+ridge*falloff*(9+8*Math.sin(x*.041+z*.016)+6*n));
+      if(!inEnclave)tmp.lerp(colDrySoil,.14*(1+Math.cos(x*.23+z*.18+n*4)));
+      tmp.multiplyScalar(.94+.14*n2);
       colors[i * 3] = tmp.r;
       colors[i * 3 + 1] = tmp.g;
       colors[i * 3 + 2] = tmp.b;

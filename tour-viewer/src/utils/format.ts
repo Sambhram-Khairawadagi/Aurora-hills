@@ -65,12 +65,12 @@ export function isCornerPlot(p: PlotRecord): boolean {
 export function statusColorHex(status: PlotStatus): string {
   switch (status) {
     case 'Available':
-      return '#3a9f5d';
+      return '#248b61';
     case 'Reserved':
     case 'Booked':
-      return '#9561db';
+      return '#9267bf';
     case 'Sold':
-      return '#e64543';
+      return '#d85740';
     case 'Amenity':
       return '#477b88';
     default:

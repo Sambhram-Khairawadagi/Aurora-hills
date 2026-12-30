@@ -183,8 +183,14 @@ export function TrafficLayer() {
           }}
 
         >
+          <mesh position={[0,.273,1.242]}>
+            <boxGeometry args={[.58,.123,.065]}/><meshStandardMaterial color="#25292a" metalness={.6}/>
+          </mesh>
+          <mesh position={[0,.015,0]} rotation={[-Math.PI/2,0,0]}>
+            <planeGeometry args={[1.1,2.3]}/><meshBasicMaterial color="#101918" transparent opacity={.38} depthWrite={false}/>
+          </mesh>
           <RoundedBox args={[1.17,.39,2.54]} radius={.13} smoothness={2} position={[0,.36,0]} castShadow receiveShadow>
-            <meshStandardMaterial color={c} roughness={.32} metalness={.36}/>
+            <meshStandardMaterial color={c} roughness={.22} metalness={.48} envMapIntensity={1.4}/>
           </RoundedBox>
           <RoundedBox args={[1.04,.47,1.61]} radius={.21} smoothness={2} position={[0,.58,-.12]} castShadow>
             <meshStandardMaterial color="#283237" roughness={.12} metalness={.74}/>
@@ -193,7 +199,7 @@ export function TrafficLayer() {
           {[-1,1].map(side=><group key={side}>
             {[-.85,.82].map(z=><group key={z} position={[side*.553,.194,z]} rotation={[0,0,Math.PI/2]}>
              <mesh><cylinderGeometry args={[.195,.195,.135,20]}/><meshStandardMaterial color="#161719"/></mesh>
-             <mesh><cylinderGeometry args={[.12,.12,.14,16]}/><meshStandardMaterial color="#aaa9a4" metalness={.82}/></mesh>
+             <mesh><cylinderGeometry args={[.124,.124,.146,10]}/><meshStandardMaterial color="#aaa9a4" metalness={.82}/></mesh>
             </group>)}
             {[-1,1].map(end=><mesh key={end} position={[side*.36,.413,1.257*end]}>
               <boxGeometry args={[.31,.069,.051]}/><meshStandardMaterial color={end>0?'#efe5bf':'#8e1513'} emissive={end>0?'#ffefce':'#cf1e09'} emissiveIntensity={mood==='night'?2:.3}/>

@@ -240,6 +240,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
     }
     // Allow space for the entire crown and the view across the near verge.
     function onAccess(x:number,z:number) {
+      if(Math.abs(x)<11&&z< -42&&z> -89)return true;
       if(Math.abs(x-NH48_X)<12) return true;
       if(x>-72 && x<57 && Math.abs(z+41.2)<9) return true;
       if(x < -49 && x > -85 && z > -47 && z < 22) return true;
@@ -421,7 +422,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       if (trunkRef.current) {
         dummy.position.set(tr.x, tr.y, tr.z);
         dummy.rotation.set(0, tr.rot, 0);
-        dummy.scale.set(tr.s, tr.s*(.85+.29*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
+        dummy.scale.set(tr.s, tr.s*(.76+.44*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
         dummy.updateMatrix();
         trunkRef.current.setMatrixAt(i, dummy.matrix);
       }
@@ -432,7 +433,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       if (broadRef.current) {
         dummy.position.set(tr.x, tr.y, tr.z);
         dummy.rotation.set(0, tr.rot, 0);
-        dummy.scale.set(tr.s, tr.s*(.85+.29*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
+        dummy.scale.set(tr.s, tr.s*(.76+.44*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
         dummy.updateMatrix();
         broadRef.current.setMatrixAt(i, dummy.matrix);
         broadRef.current.setColorAt(i, tints[i % tints.length].clone().multiplyScalar(.87+.24*Math.sin(tr.rot*21)**2));
@@ -447,7 +448,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       if (acaciaRef.current) {
         dummy.position.set(tr.x, tr.y, tr.z);
         dummy.rotation.set(0, tr.rot, 0);
-        dummy.scale.set(tr.s, tr.s*(.85+.29*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
+        dummy.scale.set(tr.s, tr.s*(.76+.44*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
         dummy.updateMatrix();
         acaciaRef.current.setMatrixAt(i, dummy.matrix);
         acaciaRef.current.setColorAt(i, tints[(i + 1) % tints.length].clone().multiplyScalar(.81+.33*Math.cos(tr.rot*13)**2));
@@ -540,6 +541,8 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
   useFrame(({ clock }) => {
     if (calm||resolvedQuality === 'lite') return;
     const t = clock.getElapsedTime();
+    if(acaciaRef.current)acaciaRef.current.position.z=Math.sin(t*.92)*.055;
+    if(shrubRef.current)shrubRef.current.position.x=Math.sin(t*1.1)*.018;
     if (broadRef.current) {
       broadRef.current.position.x = Math.sin(t * 0.65) * 0.045;
       broadRef.current.position.z = Math.cos(t * 0.48) * 0.03;
