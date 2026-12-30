@@ -24,10 +24,8 @@ export function plotPricingArea(p: PlotRecord): number {
 }
 
 export function plotTotalAmount(p: PlotRecord): number | null {
-  if (p.status === 'Sold' && p.recorded != null && p.recorded > 0) return p.recorded;
-  const area = plotPricingArea(p);
-  if (!area || !p.rate) return null;
-  return Math.round(area * p.rate * 100) / 100;
+  if (p.status !== 'Available' || !p.bill || !p.rate) return null;
+  return Math.round(p.bill * p.rate * 100) / 100;
 }
 
 /**
@@ -124,17 +122,27 @@ export function getAttribution(): AttributionInfo {
   };
 }
 
-export function buildWhatsAppEnquiryUrl(p: PlotRecord, customerPhone?: string): string {
-  if(p.status==='Sold' || p.status==='Booked') return 'https://wa.me/918970198701?text='+encodeURIComponent('Hello The Aurora Hills team, please suggest alternatives to Plot #'+p.id+'.');
-  const lines = [
-    `Hello The Aurora Hills team,`,
-    `I am interested in Plot #${p.id} in the 3D illustration.`,
-    p.area > 0 ? `Area: ${p.area.toLocaleString('en-IN')} sq ft` : `Area: Details requested`,
-    p.roadLabel ? `Road: ${p.roadLabel}` : '',
-    `Please share verified availability and written quotation.`,
-    customerPhone ? `Contact: ${customerPhone}` : '',
-  ].filter(Boolean);
-  return `https://wa.me/918970198701?text=${encodeURIComponent(lines.join('\n'))}`;
+export function plotMessage(p:PlotRecord) {
+  const amount=plotTotalAmount(p);
+  return [
+    'Plot #'+p.id+' · '+(p.status==='Pending'?'Check availability':p.status),
+    p.area?p.area.toLocaleString('en-IN')+' sq ft':'Area requested',
+    p.facing?p.facing+(p.confirmedFacing?'':' (illustrative)'):'',
+    p.status==='Available'&&p.bill?'Pricing area '+p.bill.toLocaleString('en-IN')+' sq ft':'',
+    p.status==='Available'&&p.rate?formatINR(p.rate)+'/sq ft indicative':'',
+    amount?formatINR(amount)+' land estimate':''
+  ].filter(Boolean).join(' · ');
+}
+
+export function buildWhatsAppEnquiryUrl(p:PlotRecord) {
+  const closed=p.status==='Sold'||p.status==='Booked';
+  const message=closed?'Please suggest available alternatives for a site visit.':'Please confirm availability, total charges and a site visit.';
+  return 'https://wa.me/918970198701?text='+encodeURIComponent(['Hello Aurora Hills,',plotMessage(p),message,buildPlotShareUrl(p.id)].join('\n'));
+}
+
+export function shortlistUrl(plots:PlotRecord[]) {
+  return 'https://wa.me/918970198701?text='+encodeURIComponent(['Please confirm my Aurora Hills shortlist, full charges and visit options.',
+    ...plots.map(plotMessage),buildCompareShareUrl(plots.map(p=>p.id))].join('\n'));
 }
 
 export function buildPlotShareUrl(plotId: string): string {

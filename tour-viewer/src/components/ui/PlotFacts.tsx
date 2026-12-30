@@ -1,3 +1,4 @@
+import {plotTotalAmount,formatINR} from '../../utils/format';
 import {useEffect,useRef} from 'react';
 import type {PlotRecord} from '../../types/aurora';
 import {useAuroraStore} from '../../store/useAuroraStore';
@@ -8,17 +9,20 @@ export const facingText=(p:PlotRecord)=>p.facing?p.facing+(p.confirmedFacing?'':
 export const rateText=(p:PlotRecord)=>p.status==='Available'&&p.rate?'₹'+number.format(p.rate):p.status==='Pending'?'Check availability':p.status==='Available'?'On request':'—';
 
 export function PlotFacts({plot:p,compact=false}:{plot:PlotRecord;compact?:boolean}) {
+  const total=plotTotalAmount(p);
   const priceVisible=p.status==='Available';
   return <div className={compact?'mt-2':'rounded-2xl bg-[#f3efe5] px-3 py-2.5 border border-[#d2c6ac]/50'}>
     <dl className="grid grid-cols-2 gap-x-2 gap-y-2">
       {[['Plot area',areaText(p)],['Facing',facingText(p)],
-        ...(priceVisible?[['Rate / sq ft',rateText(p)],...(p.bill&&p.bill!==p.area?[['Pricing area',number.format(p.bill)+' sq ft']]:[])]:[])
+        ...(priceVisible?[['Rate / sq ft',rateText(p)],...(p.bill&&p.bill!==p.area?[['Pricing area',number.format(p.bill)+' sq ft']]:[])]:[]),
+        ...(total?[["Land estimate",formatINR(total)]]:[])
       ].map(([name,value])=><div key={name}>
         <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#6b5d42]">{name}</dt>
         <dd className="text-[13px] font-bold leading-snug text-[#10372d]">{value}</dd>
       </div>)}
     </dl>
-    {priceVisible&&p.rate>0&&<p className="text-[10px] leading-snug mt-1.5 text-[#68583a]">Indicative rate. Confirm before booking.</p>}
+    {p.features&&<p className="text-xs mt-2">{p.features}</p>}
+    {priceVisible&&p.rate>0&&<p className="text-[10px] leading-snug mt-1.5 text-[#68583a]">Indicative only. Confirm charges and availability.{!compact&&total&&<span className="block mt-1">{number.format(p.bill)} sq ft × {rateText(p)}. Ask for an all-inclusive quote.</span>}</p>}
   </div>;
 }
 

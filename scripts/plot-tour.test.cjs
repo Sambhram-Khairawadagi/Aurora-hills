@@ -1,0 +1,48 @@
+const {chromium}=require("playwright"),assert=require("node:assert/strict");
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:["--enable-unsafe-swiftshader"]});
+ try{
+ const origin="http://127.0.0.1:3205";
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+ const errors=[];
+ await page.addInitScript(()=>{window.events=[];window.gtag=(...args)=>window.events.push(args);});
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ await page.goto(origin+"/explore-3d?compare=166,21");
+ const f=page.frameLocator("iframe");
+ const btn=name=>f.getByRole("button",{name,exact:true});
+ const msg=async a=>new URL(await a.getAttribute("href")).searchParams.get("text");
+ const short=f.getByRole("link",{name:/shortlist on WhatsApp/});
+ await short.waitFor();
+ await f.getByText("2,325 sq ft",{exact:true}).waitFor();
+ const message=await msg(short);
+ assert.match(message,/Pricing area 2,400/);
+ assert.match(message,/Plot #21 · Booked/);
+ assert(!message.includes("Private Example"));
+ await page.goto(origin+"/explore-3d?plot=166");
+ await btn("Details & photos").click();
+ const wa=f.getByRole("link",{name:"WhatsApp",exact:true});
+ await wa.waitFor();
+ assert.match(await msg(wa),/land estimate/);
+ await btn("Close plot details").click();
+ await btn("Filter plots").click();
+ await f.getByLabel(/Max land cost/).fill("45");
+ await f.getByLabel(/Min area/).fill("2400");
+ await f.getByText(/0 matching plots/).waitFor();
+ await btn("Reset").click();
+ await f.getByLabel(/Max land cost/).fill("90");
+ await btn("Done").click();
+ await btn("Tour").click();
+ await f.getByText(/1 \/ 8/).waitFor();
+ for(let n=1;n<8;n++)await btn("Next →").click();
+ await btn("Available plots").click();
+ await btn("Filter plots").click();
+ assert.equal(await f.getByLabel("Plot status").inputValue(),"Available");
+ const signals=await page.evaluate(()=>window.events.filter(a=>a[0]==="event"&&a[1].startsWith("township_")));
+ assert(signals.some(a=>a[1]==="township_tour"));
+ assert(signals.some(a=>a[1]==="township_budget"));
+ assert(!JSON.stringify(signals).match(/166|Private Example|9000000000|conversion/));
+ assert.equal(errors.length,0);
+ console.log("Mobile shortlist, enquiry, land filters and 8 reduced-motion stops passed");
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e.message.slice(0,460));process.exitCode=1});

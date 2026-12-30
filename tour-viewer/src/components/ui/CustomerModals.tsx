@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuroraStore } from '../../store/useAuroraStore';
 import {
-  buildCompareShareUrl,
+  buildCompareShareUrl,plotTotalAmount,formatINR,shortlistUrl,
 } from '../../utils/format';
 import type { QualityTier } from '../../types/aurora';
 
@@ -22,6 +22,7 @@ const SITE_PHOTOS = [
   { src: '/township/gallery/welcome-gate.webp', title: 'Welcome Arch & Frontage Fence', tag: 'Actual Site Photo' },
 ];
 
+import {plotMatchesFilter} from '../../store/useAuroraStore';
 export function CompareModal() {
   const open = useAuroraStore((s) => s.compareOpen);
   const ids = useAuroraStore((s) => s.compareIds);
@@ -50,7 +51,7 @@ export function CompareModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#102F26]/55 backdrop-blur-sm p-3">
       <div className="luxury-panel rounded-3xl p-4 sm:p-5 w-full max-w-3xl max-h-[88vh] flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GitCompare className="w-5 h-5 text-[#956348]" />
             <h3 className="font-display text-xl font-bold text-[#102F26]">
@@ -117,12 +118,15 @@ export function CompareModal() {
               <Row label="Plot area" values={items.map(areaText)}/>
               <Row label="Facing" values={items.map(facingText)}/>
               <Row label="Indicative rate / sq ft" values={items.map(rateText)}/>
+              <Row label="Pricing area" values={items.map(p=>p.status==='Available'&&p.bill?p.bill.toLocaleString('en-IN')+' sq ft':'—')}/>
+              <Row label="Land estimate" values={items.map(p=>formatINR(plotTotalAmount(p),'—'))}/>
               <Row label="Layout zone" values={items.map(p=>p.zone)}/>
               <Row label="Plan dimensions" values={items.map(p=>p.dim||'Ask the team')}/>
               <Row label="Availability" values={items.map(p=>p.status==='Pending'?'Confirm with sales':p.status)}/>
             </tbody>
           </table>
         </div>
+        {items.length>0&&<a href={shortlistUrl(items)} target="_blank" rel="noopener noreferrer" className="text-center rounded-xl bg-[#102F26] text-white text-sm py-3">Ask about shortlist on WhatsApp</a>}
       </div>
     </div>
   );
@@ -150,15 +154,18 @@ export function FilterSheet() {
   const setOpen = useAuroraStore((s) => s.setFilterSheetOpen);
   const setFilters = useAuroraStore((s) => s.setFilters);
   const resetFilters = useAuroraStore((s) => s.resetFilters);
-  const setQuality = useAuroraStore((s) => s.setQuality);
-  const toggleLabels = useAuroraStore((s) => s.toggleLabels);
-  const togglePins = useAuroraStore((s) => s.togglePins);
-
+  const inventory=useAuroraStore(s=>s.plots);
   if (!open) return null;
+  const features=Array.from(new Set(inventory.flatMap(p=>p.features?.split(' · ')||[])));
+  const results=inventory.filter(p=>p.kind==='plot'&&plotMatchesFilter(p,filters));
+  const matches=results.length;
+  const setQuality = useAuroraStore.getState().setQuality;
+  const toggleLabels = useAuroraStore.getState().toggleLabels;
+  const togglePins = useAuroraStore.getState().togglePins;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#102F26]/45 backdrop-blur-sm p-0 sm:p-4">
-      <div className="luxury-panel rounded-t-3xl sm:rounded-3xl p-5 w-full sm:max-w-md space-y-4 pb-safe">
+      <div className="luxury-panel overflow-y-auto max-h-[94dvh] rounded-t-3xl sm:rounded-3xl p-5 w-full sm:max-w-md space-y-4 pb-safe">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-xl font-bold text-[#102F26]">Filters &amp; Display</h3>
           <button
@@ -171,6 +178,23 @@ export function FilterSheet() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 text-xs">
+          {!!(features.length||filters.feature)&&<label className="col-span-2">Confirmed feature
+            <select className="ml-2 rounded-xl p-3" value={filters.feature||''} onChange={e=>setFilters({feature:e.target.value})}>
+              <option value="">Any</option>{features.map(f=><option key={f}>{f}</option>)}
+            </select></label>}
+          <label>Max land cost (₹ lakh)
+            <input className="mt-1 rounded-xl w-full p-3 bg-white text-base" type="number" min="0" step="any" inputMode="decimal" placeholder="Any" value={filters.maxLakh||''} onChange={e=>setFilters({maxLakh:Math.max(0,Number(e.target.value))})}/>
+          </label>
+          <label>Min area (sq ft)
+            <input className="mt-1 rounded-xl w-full p-3 bg-white text-base" type="number" min="0" step="any" inputMode="decimal" placeholder="Any" value={filters.minArea||''} onChange={e=>setFilters({minArea:Math.max(0,Number(e.target.value))})}/>
+          </label>
+          <label className="col-span-2 flex items-center gap-2"><input type="checkbox" checked={!!filters.planOnly} onChange={e=>setFilters({planOnly:e.target.checked})}/> Plan-confirmed facing only</label>
+          <p className="col-span-2" role="status">{matches} matching {matches===1?"plot":"plots"}{filters.maxLakh?' · Available with a land estimate only. Extra charges excluded.':''}</p>
+          {matches>0&&<div className="col-span-2 flex gap-1 overflow-x-auto" aria-label="Matching plot numbers">
+            {results.map(p=><button key={p.id} className="bg-[#102f26] text-white rounded-full min-h-11 px-3 shrink-0" onClick={()=>{
+              setOpen(false);useAuroraStore.getState().selectPlot(p.id,true);
+            }}>#{p.id}</button>)}
+          </div>}
           <label className="flex flex-col gap-1 col-span-2">
             <span className="text-[10px] font-bold uppercase text-stone-500">Plot status</span>
             <select className="min-h-[44px] rounded-xl bg-white border border-[#102F26]/15 px-2.5"

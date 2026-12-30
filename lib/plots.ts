@@ -3,10 +3,13 @@ export type Status = (typeof statuses)[number];
 export type ListItem = {id:string; status:Status; revision:number};
 export const bookingChannels = ["Developer contact","Builder","Direct buyer","Other"] as const;
 export const directions = ["North","South","East","West","North & East","North & West","South & East","South & West"];
-export type Specs = {area:number; bill:number; facing:string; rate:number; confirmedFacing:boolean};
+export const plotFeatures=["Corner","Main road","Near park","Near clubhouse"] as const;
+export type Specs = {features?:string[];area:number; bill:number; facing:string; rate:number; confirmedFacing:boolean};
 export const emptySpecs:Specs = {area:0,bill:0,rate:0,facing:"",confirmedFacing:false};
 export function validSpecs(s:Specs) {
-  return s && [s.area,s.bill,s.rate].every(n=>Number.isFinite(n) && n>=0 && n<=100000 && Number(n.toFixed(2))===n)
+  return s && (s.features===undefined||(Array.isArray(s.features)&&s.features.length<=plotFeatures.length&&
+    s.features.every(v=>plotFeatures.some(f=>f===v))&&new Set(s.features).size===s.features.length)) &&
+    [s.area,s.bill,s.rate].every(n=>Number.isFinite(n) && n>=0 && n<=100000 && Number(n.toFixed(2))===n)
     && (s.facing==="" || directions.includes(s.facing)) && typeof s.confirmedFacing==="boolean";
 }
 export const fields = {

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { directions, bookingChannels, fields, label, statuses, type ListItem, type Details, type Entry } from "@/lib/plots";
+import { plotFeatures, directions, bookingChannels, fields, label, statuses, type Details, type Entry } from "@/lib/plots";
+import {Desk} from "./Desk";
+import {type Summary,estimate,money} from "./inventory";
 import styles from "./register.module.css";
 
 const api="/api/admin/plots";
@@ -9,7 +11,8 @@ const keys = Object.keys(fields) as (keyof Details)[];
 const inputTypes:Partial<Record<keyof Details,string>>={bookedOn:"date",soldOn:"date",phone:"tel",receivedOn:"tel",price:"number"};
 
 export default function Register() {
-  const [items,setItems]=useState<ListItem[]>([]);
+  const [data,setData]=useState<Summary>({rows:[],records:[]});
+  const items=data.rows;
   const [filter,setFilter]=useState("");
   const [query,setQuery]=useState("");
   const [entry,setEntry]=useState<Entry|null>(null);
@@ -19,7 +22,7 @@ export default function Register() {
   const [dirty,setDirty]=useState(false);
 
   function clear() {
-    setEntry(null);setItems([]);setSigned(false);setDirty(false);
+    setEntry(null);setData({rows:[],records:[]});setSigned(false);setDirty(false);
   }
 
   async function request(path:string,method="GET",body?:unknown) {
@@ -37,21 +40,33 @@ export default function Register() {
     finally {setBusy(false);}
   }
   async function refresh() {
-    const data=await request(api);
-    setItems(data.plots);
+    setData(await request(api+"?view=inventory"));
   }
   useEffect(()=>{
     void task(async()=>{
       if ((await request(auth)).authenticated) { setSigned(true);await refresh(); }
     });
-    const reset=()=>{if(document.visibilityState==="visible" && Date.now()-last>15*60000) location.reload();
+    const lock=()=>{
+      clear();
+      void request(auth,"DELETE").catch(()=>null);
+      setMessage("Session locked after 15 minutes of inactivity. Sign in again.");
+    };
+    const reset=()=>{if(document.visibilityState==="visible" && Date.now()-last>15*60000) lock();
       if(document.visibilityState==="hidden") last=Date.now();};
     let last=Date.now();
-    const restore=(e:PageTransitionEvent)=>{if(e.persisted) location.reload();};
+    const restore=(e:PageTransitionEvent)=>{if(e.persisted) lock();};
+    let idle:ReturnType<typeof setTimeout>;
+    const resetIdle=()=>{
+      clearTimeout(idle);
+      idle=setTimeout(lock,900000);
+    };
+    const activity=["pointerdown","keydown","touchstart","wheel"];
+    activity.forEach(key=>window.addEventListener(key,resetIdle));
+    resetIdle();
     const timer=setTimeout(()=>location.reload(),4*3600*1000);
     document.addEventListener("visibilitychange",reset);
     window.addEventListener("pageshow",restore);
-    return ()=>{clearTimeout(timer);document.removeEventListener("visibilitychange",reset);window.removeEventListener("pageshow",restore);};
+    return ()=>{activity.forEach(key=>window.removeEventListener(key,resetIdle));clearTimeout(idle);clearTimeout(timer);document.removeEventListener("visibilitychange",reset);window.removeEventListener("pageshow",restore);};
   },[]);
   useEffect(()=>{
     if(!dirty)return;
@@ -83,7 +98,7 @@ export default function Register() {
     void task(async()=>{
       const data:Entry=await request(api,"POST",{...entry,confirm:entry.id+"/"+entry.status});
       setEntry(data);setDirty(false);
-      setItems(rows=>rows.map(r=>r.id===data.id?{id:r.id,status:data.status,revision:data.revision}:r));
+
       window.scrollTo(0,0);
       setMessage("Plot "+data.id+" saved. The tour normally updates within 30 seconds.");
     });
@@ -125,7 +140,16 @@ export default function Register() {
               <option value="model">Illustrative model</option><option value="confirmed">Confirmed from plan</option>
             </select></label>}
           </div>
+          <h3>Plan-confirmed location features</h3>
+          <p>Tick only features confirmed for this plot by the builder. Leave unknown features unchecked.</p>
+          <div className={styles.row}>{plotFeatures.map(f=><label key={f} className={styles.tick}>
+            <input type="checkbox" checked={!!entry.specs.features?.includes(f)} onChange={e=>{
+              const features=entry.specs.features||[];
+              editSpecs({features:e.target.checked?[...features,f]:features.filter(x=>x!==f)});
+            }}/>{f}</label>)}</div>
           <p>Leave unknown values blank. Only available plots show a rate. Use the list rate here, never the buyer’s agreed price.</p>
+          {estimate(entry)>0&&<p>Indicative land estimate · {money(estimate(entry))}{estimate(entry)<4200000?" · Below the advertised starting price. Verify charges before quoting.":""}</p>}
+          {entry.id==="313"&&<p>Verify area against the approved plan. Earlier records differ.</p>}
           {sale && <><h3>Private sales details</h3><div className={styles.grid}>
             {keys.map(k=>{
               if (k==="soldOn" && entry.status!=="Sold") return null;
@@ -146,6 +170,11 @@ export default function Register() {
       </form> : <>
         <div className={styles.row}><button disabled={busy} onClick={()=>void task(refresh)}>Refresh</button>
         <a href="/explore-3d" target="_blank" rel="noopener noreferrer">Open 3D tour ↗</a></div>
+        <Desk data={data} open={open} busy={busy} apply={changes=>task(async()=>{
+          const rows=changes.map(({id,revision,specs})=>({id,revision,...specs}));
+          await request(api,"PATCH",{rows,confirm:"inventory/"+rows.length});
+          setData({rows:[],records:[]});await refresh();setMessage(rows.length+" plot updates published.");
+        })}/>
         <div className={styles.grid}><label>Find plot number<input type="search" placeholder="e.g. 128" inputMode="numeric" value={query} onChange={e=>setQuery(e.target.value)}/></label>
         <label>Public status<select value={filter} onChange={e=>setFilter(e.target.value)}>
           <option value="">All plots ({items.length})</option>

@@ -52,7 +52,7 @@ export function TopBar() {
     filters.status,
     filters.zone,
     filters.facing,
-    filters.dataFilter,
+    filters.feature,filters.dataFilter,filters.maxLakh,filters.minArea,filters.planOnly,
   ].filter(Boolean).length;
 
   const modes: Array<{ id: ViewMode; label: string }> = [

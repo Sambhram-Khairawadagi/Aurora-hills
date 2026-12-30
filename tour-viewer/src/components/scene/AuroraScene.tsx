@@ -16,10 +16,11 @@ import { TrafficLayer } from './TrafficLayer';
 import { SitePins } from './SitePins';
 
 function PerfReporter() {
-  const { gl, scene } = useThree();
+  const {gl,scene,setDpr}=useThree();
   const resolvedQuality = useAuroraStore((s) => s.resolvedQuality);
   const setPerfMetrics = useAuroraStore((s) => s.setPerfMetrics);
   const showDiagnostics = useAuroraStore((s) => s.showDiagnostics);
+  const slow=useRef(0);
   const framesRef = useRef(0);
   const lastRef = useRef(performance.now());
 
@@ -32,6 +33,15 @@ function PerfReporter() {
       const frameTimeMs = +(elapsed / framesRef.current).toFixed(1);
       framesRef.current = 0;
       lastRef.current = now;
+      // Sustained GPU pressure only. Never override an explicit graphics selection.
+      const state=useAuroraStore.getState();
+      if(state.quality==='auto' && !document.hidden && elapsed<1600 && fps<22)slow.current++;
+      else slow.current=0;
+      if(slow.current>=5){
+        slow.current=0;
+        if(resolvedQuality!=='lite')useAuroraStore.setState({resolvedQuality:resolvedQuality==='ultra'?'balanced':'lite'});
+        else if(gl.getPixelRatio()>.86)setDpr(.85);
+      }
       if (showDiagnostics) {
         // Count true scene draw batches & instanced triangles (EffectComposer resets gl.info after final quad pass)
         let drawBatches = 0;

@@ -113,19 +113,18 @@ export const CAMERA_PRESETS: Record<
   street: { label: 'Street View', pos: [-1.4, 2.8, -28], look: [0.5, 2.2, 22] },
 };
 
-// Authored cinematic intro inspired by actual drone footage (smooth, restrained, ~26s)
-export const TOUR_WAYPOINTS: Array<{
-  pos: [number, number, number];
-  look: [number, number, number];
-}> = [
-  { pos: [-78, 38, -82], look: [0, 2, -14] },
-  { pos: [16, 13, -58], look: [0, 3.2, -28] },
-  { pos: [2.2, 5.2, -24], look: [0, 2.5, 26] },
-  { pos: [38, 26, 22], look: [18, 2, 42] },
-  { pos: [36, 18, 80], look: [16, 2.5, 56] },
-  { pos: [-44, 34, 62], look: [-8, 1.5, 8] },
-  { pos: [44, 54, 86], look: [-6, 1.5, 6] },
-];
+// Opt-in stops use the same camera presets as manual exploration.
+export const journey = [
+  ['nh48','NH 48 approach'],
+  ['entrance','Main entrance'],
+  ['street','Central boulevard'],
+  ['iso','Residential plots'],
+  ['clubhouse','Proposed clubhouse'],
+  ['park','Garden park'],
+  ['ridge','Hillside reservoir'],
+  ['overview','Explore open plots']
+] as const;
+
 
 export const PERIMETER_TREE_COORDS: Array<[number, number, number]> = [
   [-37, -30, 1.15],

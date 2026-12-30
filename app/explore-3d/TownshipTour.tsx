@@ -25,18 +25,27 @@ export function TownshipTour() {
     else if (ids?.length) scene.set("compare", ids.join(","));
     else if (incoming.get("view") === "clubhouse") scene.set("view", "clubhouse");
 
+    // Only fixed interaction names. Do not send form data, plot numbers, prices or admin activity.
+    const signals=new Set(["tour","plot","compare","save","whatsapp","budget","visit","quote","callback"]);
+    function track(action:string) {
+      if(!signals.has(action)) return;
+      try { window.gtag?.("event","township_"+action,{transport_type:"beacon"}); } catch {}
+    }
     const deadline = window.setTimeout(() => setStatus("slow"), 18000);
     function onMessage(event: MessageEvent) {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
       const data = event.data;
+      if(data?.type==="aurora-activity")track(data.action);
       if (data?.type === "aurora-ready") {
         window.clearTimeout(deadline);
         setStatus("ready");
       } else if (data?.type === "aurora-enquiry" && data.plot === null &&
           (data.kind === "callback" || data.kind === "visit")) {
+        track(data.kind);
         setRequest({ kind: data.kind, plot: null });
       } else if (data?.type === "aurora-enquiry" && validPlot(data.plot)
           && (data.kind === "visit" || data.kind === "quote")) {
+        track(data.kind);
         setRequest({ kind: data.kind, plot: data.plot });
       }
     }

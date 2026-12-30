@@ -48,6 +48,27 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 
 export function App() {
   useEffect(watchPlotStatus, []);
+  const staff=new URLSearchParams(location.search).get('mode')==='register';
+  useEffect(()=>{
+    const signal=(action:string)=>window.parent.postMessage({type:'aurora-activity',action},location.origin);
+    const click=(e:MouseEvent)=>{
+      if(!staff&&e.target instanceof Element&&e.target.closest('a[href^="https://wa.me/"]'))signal('whatsapp');
+    };
+    document.addEventListener('click',click);
+    const off=useAuroraStore.subscribe((s,prev)=>{
+      const id=s.selectedPlotId;
+      if(id&&id!==prev.selectedPlotId&&s.plots.some(p=>p.id===id&&p.kind==='plot')) {
+        if(staff)window.parent.postMessage({type:'aurora-selection',id},location.origin);
+        else signal('plot');
+      }
+      if(staff)return;
+      if(s.tourActive&&!prev.tourActive)signal('tour');
+      if(s.compareOpen&&!prev.compareOpen)signal('compare');
+      if(s.favourites.length>prev.favourites.length)signal('save');
+      if(!s.filterSheetOpen&&prev.filterSheetOpen&&s.filters.maxLakh)signal('budget');
+    });
+    return ()=>{off();document.removeEventListener('click',click);};
+  },[staff]);
   const [ready, setReady] = useState(false);
   const handleReady = useCallback(() => {
     setReady(true);
@@ -78,7 +99,7 @@ export function App() {
       <SanctionedPlanOverlay />
       <TopBar />
       <SiteLens />
-      <PlotInspector />
+      {!staff&&<PlotInspector />}
       <PlotHover />
 
       <BottomDock />

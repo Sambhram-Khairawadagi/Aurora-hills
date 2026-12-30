@@ -100,7 +100,9 @@ function buildCrownClusterGeo(seed: number, cardsPerTree: number): THREE.BufferG
       for (let k = 0; k < p.count; k++) {
         const px = p.getX(k);
         const py = p.getY(k);
-        p.setZ(k, -(px * px + py * py) * 0.14);
+        // Offset tips and curl the outer sprays to break up identical canopy edges.
+        p.setX(k,px*(py>0?.84:1)+.076*Math.sin(ay*3+py));
+        p.setZ(k, -(px * px + py * py) * 0.14 + .075*Math.sin(az*4+px*3));
       }
       plane.computeVertexNormals();
       const m = new THREE.Matrix4();
@@ -401,7 +403,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
         dummy.scale.set(tr.s, tr.s*(.85+.29*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
         dummy.updateMatrix();
         broadRef.current.setMatrixAt(i, dummy.matrix);
-        broadRef.current.setColorAt(i, tints[i % tints.length]);
+        broadRef.current.setColorAt(i, tints[i % tints.length].clone().multiplyScalar(.87+.24*Math.sin(tr.rot*21)**2));
       }
     });
     if (broadRef.current) {
@@ -416,7 +418,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
         dummy.scale.set(tr.s, tr.s*(.85+.29*Math.sin(tr.rot)**2), tr.s*(.8+.3*Math.cos(tr.rot)**2));
         dummy.updateMatrix();
         acaciaRef.current.setMatrixAt(i, dummy.matrix);
-        acaciaRef.current.setColorAt(i, tints[(i + 1) % tints.length]);
+        acaciaRef.current.setColorAt(i, tints[(i + 1) % tints.length].clone().multiplyScalar(.81+.33*Math.cos(tr.rot*13)**2));
       }
     });
     if (acaciaRef.current) {

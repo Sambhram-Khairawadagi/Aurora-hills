@@ -7,7 +7,7 @@ import {
   CAMERA_PRESETS,
   LAYOUT_ROTATION_RAD,
   NORTH_COMPASS_OFFSET_DEG,
-  TOUR_WAYPOINTS,
+
 } from '../../data/layoutGeometry';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import { useAuroraStore } from '../../store/useAuroraStore';
@@ -21,7 +21,6 @@ export function CameraRig() {
   const tourActive = useAuroraStore((s) => s.tourActive);
   const tourPaused = useAuroraStore((s) => s.tourPaused);
   const viewMode = useAuroraStore((s) => s.viewMode);
-  const setTourActive = useAuroraStore((s) => s.setTourActive);
   const setCompassDeg = useAuroraStore((s) => s.setCompassDeg);
 
   const animRef = useRef<{
@@ -33,12 +32,9 @@ export function CameraRig() {
     durationMs: number;
   } | null>(null);
 
-  const tourProgressRef = useRef<number>(0);
   const lastFrameTimeRef = useRef<number>(performance.now());
   const lastCompassRef = useRef<number>(55);
   const keysRef = useRef<Set<string>>(new Set());
-  const tmpPos = useMemo(() => new THREE.Vector3(), []);
-  const tmpLook = useMemo(() => new THREE.Vector3(), []);
   const fwd = useMemo(() => new THREE.Vector3(), []);
   const right = useMemo(() => new THREE.Vector3(), []);
 
@@ -46,15 +42,6 @@ export function CameraRig() {
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     []
   );
-
-  const { posCurve, lookCurve } = useMemo(() => {
-    const posPts = TOUR_WAYPOINTS.map((w) => new THREE.Vector3(...w.pos));
-    const lookPts = TOUR_WAYPOINTS.map((w) => new THREE.Vector3(...w.look));
-    return {
-      posCurve: new THREE.CatmullRomCurve3(posPts, false, 'catmullrom', 0.45),
-      lookCurve: new THREE.CatmullRomCurve3(lookPts, false, 'catmullrom', 0.45),
-    };
-  }, []);
 
   useEffect(() => {
     camera.position.set(...CAMERA_PRESETS.iso.pos);
@@ -112,14 +99,6 @@ export function CameraRig() {
     };
   }, [cameraRequest, camera, reducedMotion]);
 
-  useEffect(() => {
-    if (tourActive) {
-      animRef.current = null;
-      tourProgressRef.current = 0;
-      lastFrameTimeRef.current = performance.now();
-    }
-  }, [tourActive]);
-
   useFrame(() => {
     const ctrl = controlsRef.current;
     if (!ctrl) return;
@@ -127,24 +106,8 @@ export function CameraRig() {
     const dt = Math.min(0.06, (now - lastFrameTimeRef.current) / 1000);
     lastFrameTimeRef.current = now;
 
-    if (tourActive) {
-      if (!tourPaused) {
-        tourProgressRef.current += dt / 26;
-        if (tourProgressRef.current >= 1) {
-          setTourActive(false);
-          camera.position.set(...CAMERA_PRESETS.iso.pos);
-          ctrl.target.set(...CAMERA_PRESETS.iso.look);
-        } else {
-          const u = tourProgressRef.current;
-          const eased = u * u * (3 - 2 * u);
-          posCurve.getPointAt(eased, tmpPos);
-          lookCurve.getPointAt(eased, tmpLook);
-          camera.position.copy(tmpPos);
-          ctrl.target.copy(tmpLook);
-        }
-        ctrl.update();
-      }
-    } else if (animRef.current) {
+    if(tourActive && tourPaused && animRef.current) animRef.current.startTime+=dt*1000;
+    else if (animRef.current) {
       const a = animRef.current;
       const t = Math.min(1, (now - a.startTime) / a.durationMs);
       const ease = 1 - Math.pow(1 - t, 3);

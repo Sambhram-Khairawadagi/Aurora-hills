@@ -59,6 +59,21 @@ function build(club:boolean,variant:number){
       box('lamp',s*2.26,y+2.29,1.24,.39,.21,.39,.092);
     }
     for(let j=0;j<8;j++)box('lamp',-4.9+j*1.4,y+2.80,3.38,.084,.029,.084);
+    // Recessed ceiling battens and a deeper shadow line above the terrace.
+    for(let j=0;j<(club?18:10);j++){
+      box('teak',-3.12+j*(club?.46:.82),y+2.777,3.25,.064,.05,.88);
+    }
+    box('bronze',.48,y+2.797,3.72,10.2,.06,.045);
+    if(!floor){
+      const width=club?4.6:2.48;
+      for(let i=0;i<2;i++)box('stone',.24,.16-.089*i,3.91+i*.32,width+.26*i,.128,.36);
+      for(const sign of [-1,1]){
+        const x=.24+sign*(width/2+.56);
+        box('stone',x,.38,3.55,.67,.49,.57);
+        box('hedge',x,.71,3.55,.61,.29,.49,.08);
+        box('lamp',x,.33,3.84,.33,.033,.02);
+      }
+    }
     // Exterior service core, fluted sun screens, limestone returns.
     box('stone',-4.34,y+1.53,-.08,1.8,2.69,6.93);
     box(fin,-4.36,y+1.54,3.42,1.75,2.62,.14);
@@ -149,7 +164,7 @@ export function Pavilion({textures,club=false,variant=0}:{textures:AssetTextureP
    fabric:{color:'#dfcdb8',emissive:'#e5a363',emissiveIntensity:level*.18},
    lamp:{color:'#fff1ca',emissive:'#ffbd6a',emissiveIntensity:level*2.2},
    hedge:{map:textures.grassDiff,color:'#87af69'},
-   glass:{color:'#607b80',metalness:.67,roughness:.089,envMapIntensity:2.15,opacity:.53,transparent:true,depthWrite:false,side:T.DoubleSide}
+   glass:{color:'#567477',metalness:.56,roughness:.14,envMapIntensity:1.72,opacity:.62,transparent:true,depthWrite:false,side:T.DoubleSide}
  };
  return <group>
    <group position={[-.67,3.45,3.34]}><Planting length={3.37} height={.68} texture={textures.acaciaCard}/></group>

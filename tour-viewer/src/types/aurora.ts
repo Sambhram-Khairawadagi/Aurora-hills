@@ -31,6 +31,7 @@ export interface PlotRecord {
   bill: number;
   plc: number;
   dim: string;
+  features?: string;
   facing: string;
   rate: number;
   recorded: number | null;
@@ -124,6 +125,7 @@ export interface ProjectSettings {
 }
 
 export interface PlotFilters {
+  feature?:string; maxLakh?: number; minArea?: number; planOnly?:boolean;
   query: string;
   owner: '' | PlotOwner;
   status: '' | Exclude<PlotStatus, 'Amenity'>;

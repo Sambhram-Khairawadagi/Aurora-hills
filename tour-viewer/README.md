@@ -22,3 +22,11 @@ In a second terminal run the following test with Playwright and Chromium availab
     node scripts/tour-browser.test.cjs
 
 The public/township gallery and logo are project assets. The HDR skies and surface textures use the project viewer's local CC0 environment and material assets. Keep texture URLs under /township. The fallback links to the main site's illustrated layout.
+
+## Tour and pricing updates · December 2026
+
+- Guided Tour follows NH 48, entrance, boulevard, residential plots, proposed clubhouse, garden, hillside and open plots. Use Next, Previous, Pause or Exit. Reduced-motion users advance manually. The last stop offers an availability filter and a visit. Architecture, roads, vegetation and amenity placements remain illustrations. The initial sky loads early. Automatic graphics mode steps down under sustained low frame rates. Manual quality selection is retained.
+- Filter on land budget in lakh, minimum measured area, availability, zone, direction, plan-confirmed facing and staff-confirmed features. Matching numbers open the same inspector. Pricing area × list rate gives an estimate for available plots only. Plot 166 illustrates the distinction with 2,325 measured sq ft and 2,400 pricing sq ft at ₹3,520, giving ₹84,48,000 at the reference rate. Confirm total costs and availability with sales.
+- The shortlist and single plot link prepare a WhatsApp message. Only the visitor can send it. No buyer data is included. Existing name and phone forms are unchanged.
+- The host checks message origin and iframe identity and forwards only fixed township interaction events to the existing Google tag. Events cover tour starts, plots, comparisons, saves, budget applications, WhatsApp clicks and visit, quote or callback opens. These are intent signals, never confirmed leads or bookings. No conversion goal or ad budget was changed. No staff signals go to the public host.
+- Run scripts/tour-browser.test.cjs against a local build with Playwright. scripts/plot-tour.test.cjs and scripts/plot-desk.test.cjs use an isolated fixture on 127.0.0.1 port 3205 with a booked test record at 21 and 166 available. Supply TEST_STAFF_PASSWORD only for local tests. Never run mutation tests against production.

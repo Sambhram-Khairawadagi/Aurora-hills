@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guard } from "@/lib/auth";
-import { snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
+import { bulk, inventory, snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
 import { parseDetails, validStatus, validSpecs } from "@/lib/plots";
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -14,6 +14,7 @@ export async function GET(req:NextRequest) {
   if (denied) return denied;
   const id = req.nextUrl.searchParams.get("id");
   try {
+    if (req.nextUrl.searchParams.get("view")==="inventory") return reply(await inventory());
     if (id===null) return reply({plots:(await snapshot()).list});
     return ids.includes(id) ? reply(await detail(id)) : reply({error:"Unknown plot."},404);
   } catch { return offline(); }
@@ -40,13 +41,29 @@ export async function POST(req:NextRequest) {
       !Number.isSafeInteger(body.revision) || body.confirm !== body.id+"/"+body.status)
     return reply({error:"Confirm the plot number and status."},400);
   if (!validSpecs(body.specs)) return reply({error:"Reload this plot and check the public details."},400);
-  const {area,bill,rate,facing,confirmedFacing}=body.specs;
-  const specs={area,bill,rate,facing,confirmedFacing};
+  const {area,bill,rate,facing,confirmedFacing,features}=body.specs;
+  const specs={area,bill,rate,facing,confirmedFacing,features};
   const details=parseDetails(body.details,body.status);
   if (!details) return reply({error:"Check the phone numbers, price and dates. Sale must follow booking."},400);
   try {
     return reply(await save({id:body.id,status:body.status,revision:body.revision,specs,details,updated:new Date().toISOString()}));
   } catch (e) {
     return e instanceof Conflict ? reply({error:"The register changed. Reload this plot and check it before saving."},409) : offline();
+  }
+}
+
+export async function PATCH(req:NextRequest) {
+  const denied=await guard(true);
+  if(denied) return denied;
+  const bad=()=>reply({error:"Invalid inventory update. Check the workbook and preview again."},400);
+  if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length"))>120000) return bad();
+  const body=await req.json().catch(()=>null);
+  if(!Array.isArray(body?.rows)||!body.rows.length||body.rows.length>ids.length||
+      body.confirm!=="inventory/"+body.rows.length) return bad();
+  try {
+    const count=await bulk(body.rows);
+    return count?reply({count}):bad();
+  } catch(e) {
+    return e instanceof Conflict?reply({error:"Inventory changed. Export a fresh workbook before retrying."},409):offline();
   }
 }

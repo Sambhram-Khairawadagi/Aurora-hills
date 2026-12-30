@@ -3,8 +3,8 @@ import type { PlotStatus } from '../types/aurora';
 
 const allowed = ['Pending','Available','Booked','Sold'];
 
-type Listing = {status:PlotStatus; area:number; bill:number; facing:string; confirmedFacing:boolean; rate:number};
-const fallback:Listing={status:'Pending',area:0,bill:0,facing:'',confirmedFacing:false,rate:0};
+type Listing = {features:string;status:PlotStatus; area:number; bill:number; facing:string; confirmedFacing:boolean; rate:number};
+const fallback:Listing={features:'',status:'Pending',area:0,bill:0,facing:'',confirmedFacing:false,rate:0};
 const amount=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:0;
 
 function apply(status:Map<string,Listing>) {
@@ -34,7 +34,7 @@ export function watchPlotStatus() {
       const map=new Map<string,Listing>();
       for (const p of data.plots) {
         if (typeof p.id!=='string' || !allowed.includes(p.status) || map.has(p.id)) throw new Error();
-        map.set(p.id,{status:p.status,area:amount(p.area),bill:amount(p.bill),
+        map.set(p.id,{features:['Corner','Main road','Near park','Near clubhouse'].filter(f=>Array.isArray(p.features)&&p.features.includes(f)).join(' · '),status:p.status,area:amount(p.area),bill:amount(p.bill),
           rate:p.status==='Available'?amount(p.rate):0,facing:typeof p.facing==='string'?p.facing:'',
           confirmedFacing:p.confirmedFacing===true});
       }

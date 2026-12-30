@@ -197,7 +197,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
     Boolean(filters.status) ||
     Boolean(filters.zone) ||
     Boolean(filters.facing) ||
-    Boolean(filters.dataFilter);
+    Boolean(filters.feature||filters.dataFilter||filters.maxLakh||filters.minArea||filters.planOnly);
 
   // Place plot slabs, yellow RCC pegs & crisp numbers accurately ON terrain height!
   useEffect(() => {

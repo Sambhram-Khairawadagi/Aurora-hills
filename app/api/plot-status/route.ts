@@ -8,8 +8,8 @@ export async function GET() {
   try {
     const {list,specifications} = await snapshot();
     return NextResponse.json({plots:list.map(({id,status})=>{
-      const {area,bill,facing,confirmedFacing,rate}=specifications(id);
-      return {id,status,area,bill,facing,confirmedFacing,...(status==="Available" && rate>0 ? {rate} : {})};
+      const {area,bill,facing,confirmedFacing,rate,features}=specifications(id);
+      return {id,status,area,bill,facing,confirmedFacing,...(features?.length?{features}:{}),...(status==="Available" && rate>0 ? {rate} : {})};
     })},{
       headers:{"Cache-Control":"public, max-age=0, must-revalidate","Vercel-CDN-Cache-Control":"public, s-maxage=8"}
     });

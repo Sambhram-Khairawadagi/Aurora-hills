@@ -39,7 +39,7 @@ interface PersistedState {
 }
 // Public illustration. Never hydrate this from the private sales ledger.
 const initial: PersistedState = {
-  settings: {title:'The Aurora Hills',subtitle:'Hosa Lifestyle · Hosa Dharwad',startingPriceLabel:'From ₹42 Lakh (land only)',baseRate:0,staffName:''},
+  settings: {title:'The Aurora Hills',subtitle:'Hosa Lifestyle · Hosa Dharwad',startingPriceLabel:'Indicative land rates',baseRate:0,staffName:''},
   plots: drawing.map(p=>({
     ...p,kind:p.kind as PlotRecord['kind'],zone:p.zone as PlotRecord['zone'],
     dim:p.dim||'',geometryStatus:p.dim?'pdf_verified_dims':'schematic_approx',
@@ -93,6 +93,10 @@ let cameraSeq = 1;
 
 export function plotMatchesFilter(p: PlotRecord, f: PlotFilters): boolean {
   if (p.kind !== 'plot') return true;
+  if(f.maxLakh && (p.status!=='Available'||!p.rate||!p.bill||Math.round(p.bill*p.rate*100)>f.maxLakh*10000000)) return false;
+  if(f.minArea && p.area<f.minArea) return false;
+  if(f.feature&&!p.features?.split(' · ').includes(f.feature)) return false;
+  if(f.planOnly && !p.confirmedFacing) return false;
   if (f.owner && p.owner !== f.owner) return false;
   if (f.status && p.status !== f.status) return false;
   if (f.zone && p.zone !== f.zone) return false;
