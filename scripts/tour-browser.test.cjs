@@ -13,7 +13,7 @@ async function check(browser,mobile) {
    if(u.pathname.startsWith("/township/"))assets.push(u.pathname);
    if(u.pathname==="/api/plot-status"){
      assert.equal(req.method(),"GET");
-     return route.fulfill({json:{plots:[{id:"22",status:"Available"}]}});
+     return route.fulfill({json:{plots:[{id:"22",status:"Available",area:2325,bill:2400,facing:"North",confirmedFacing:false,rate:3200}]}});
    }
    if(u.pathname==="/api/leads"&&req.method()==="POST"){
      leads.push(req.postDataJSON());
@@ -44,6 +44,9 @@ async function check(browser,mobile) {
    await tour.getByRole("textbox").fill("22");
    await tour.getByRole("textbox").press("Enter");
    await tour.locator("aside[aria-label='Plot 22 details']").getByText(/Available/).first().waitFor();
+   const facts=tour.locator("aside[aria-label='Plot 22 details']");
+   for(const text of ["2,325 sq ft","2,400 sq ft","North · model","₹3,200"])
+     await facts.getByText(text,{exact:true}).waitFor();
    if(mobile)await btn("Details & photos").click();
    await btn("Villa").click();
    await page.waitForTimeout(1500);

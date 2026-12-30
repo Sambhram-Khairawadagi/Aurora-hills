@@ -3,15 +3,19 @@ import type { PlotStatus } from '../types/aurora';
 
 const allowed = ['Pending','Available','Booked','Sold'];
 
-function apply(status:Map<string,PlotStatus>) {
+type Listing = {status:PlotStatus; area:number; bill:number; facing:string; confirmedFacing:boolean; rate:number};
+const fallback:Listing={status:'Pending',area:0,bill:0,facing:'',confirmedFacing:false,rate:0};
+const amount=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:0;
+
+function apply(status:Map<string,Listing>) {
   const state = useAuroraStore.getState();
   const plots = state.plots.map(p=>{
     if (p.kind !== 'plot') return p;
-    const next = status.get(p.id) ?? 'Pending';
-    return p.status===next ? p : {...p,status:next};
+    const next = status.get(p.id) ?? fallback;
+    return (Object.keys(next) as (keyof Listing)[]).every(k=>p[k]===next[k])?p:{...p,...next};
   });
   if (plots.every((p,i)=>p===state.plots[i])) return;
-  const villaPlotIds = state.villaPlotIds.filter(id=>['Pending','Available'].includes(status.get(id)??'Pending'));
+  const villaPlotIds = state.villaPlotIds.filter(id=>['Pending','Available'].includes(status.get(id)?.status??'Pending'));
   useAuroraStore.setState({plots,villaPlotIds});
 }
 
@@ -27,10 +31,12 @@ export function watchPlotStatus() {
       const response=await fetch('/api/plot-status',{credentials:'omit',signal:controller.signal});
       if (!response.ok) throw new Error();
       const data=await response.json();
-      const map=new Map<string,PlotStatus>();
+      const map=new Map<string,Listing>();
       for (const p of data.plots) {
         if (typeof p.id!=='string' || !allowed.includes(p.status) || map.has(p.id)) throw new Error();
-        map.set(p.id,p.status);
+        map.set(p.id,{status:p.status,area:amount(p.area),bill:amount(p.bill),
+          rate:p.status==='Available'?amount(p.rate):0,facing:typeof p.facing==='string'?p.facing:'',
+          confirmedFacing:p.confirmedFacing===true});
       }
       if (!done && current===controller) apply(map);
     } catch {

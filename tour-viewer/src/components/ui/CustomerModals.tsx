@@ -1,3 +1,4 @@
+import {areaText,facingText,rateText} from './PlotFacts';
 import {
   GitCompare,
   Share2,
@@ -113,6 +114,9 @@ export function CompareModal() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#102F26]/10">
+              <Row label="Plot area" values={items.map(areaText)}/>
+              <Row label="Facing" values={items.map(facingText)}/>
+              <Row label="Indicative rate / sq ft" values={items.map(rateText)}/>
               <Row label="Layout zone" values={items.map(p=>p.zone)}/>
               <Row label="Plan dimensions" values={items.map(p=>p.dim||'Ask the team')}/>
               <Row label="Availability" values={items.map(p=>p.status==='Pending'?'Confirm with sales':p.status)}/>
@@ -179,6 +183,14 @@ export function FilterSheet() {
             </select>
           </label>
           <label className="flex flex-col gap-1">
+              <span className="text-[10px] font-bold uppercase text-stone-500">Facing</span>
+              <select value={filters.facing} onChange={e=>setFilters({facing:e.target.value as typeof filters.facing})}
+                className="min-h-[42px] rounded-xl bg-white border border-[#102F26]/15 px-2.5">
+                <option value="">All facings</option>
+                {['North','East','South','West'].map(f=><option key={f}>{f}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1">
             <span className="text-[10px] font-bold uppercase text-stone-500">Zone</span>
             <select
               value={filters.zone}

@@ -70,7 +70,8 @@ function buildFeederGeo(
     }
     if (i > 0) {
       const n = i * 2;
-      idx.push(n - 2, n - 1, n, n, n - 1, n + 1);
+      // Cross the tangent with the lateral vector so the top faces up.
+      idx.push(n - 2, n, n - 1, n, n + 1, n - 1);
     }
   });
   const geo = new THREE.BufferGeometry();
@@ -119,7 +120,7 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
 
   // Terrain mesh with rich Dharwad lateritic red soil + natural agricultural field vertex blending
   const terrainGeo = useMemo(() => {
-    const segs = resolvedQuality === 'ultra' ? 168 : resolvedQuality === 'balanced' ? 128 : 90;
+    const segs = resolvedQuality === 'ultra' ? 208 : resolvedQuality === 'balanced' ? 168 : 124;
     const geo = new THREE.PlaneGeometry(540, 540, segs, segs);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position as THREE.BufferAttribute;
@@ -127,9 +128,9 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
 
     const colLaterite = new THREE.Color('#a45a3c'); // Rich Dharwad reddish-brown lateritic soil
     const colDrySoil = new THREE.Color('#c2916c'); // Sunlit dry sandy laterite
-    const colMeadow = new THREE.Color('#6a8248'); // Lush Deccan hillside olive green
-    const colFieldDark = new THREE.Color('#476233'); // Forested ridge & green crop fields
-    const colFieldPale = new THREE.Color('#8e9c5a'); // Sunlit dry meadow grass
+    const colMeadow = new THREE.Color('#659344'); // Lush Deccan hillside olive green
+    const colFieldDark = new THREE.Color('#396235'); // Forested ridge & green crop fields
+    const colFieldPale = new THREE.Color('#91af54'); // Sunlit dry meadow grass
     const colRock = new THREE.Color('#9c8772'); // Exposed ridge rock cut
     const tmp = new THREE.Color();
 
@@ -154,12 +155,12 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
       } else if (onTankRidge) {
         tmp.copy(colRock).lerp(colLaterite, 0.38 + n * 0.32);
       } else if (inEnclaveMargin) {
-        tmp.copy(colMeadow).lerp(colDrySoil, 0.25 + n * 0.3);
+        tmp.copy(colFieldDark).lerp(colMeadow, 0.44 + n * 0.52);
       } else {
         // Lush green Dharwad valley hills & subtle agricultural patchwork (drone-1/2-poster.jpg!)
         const patch = Math.sin(x * 0.042) * Math.cos(z * 0.038);
         if (patch > 0.52 && n2 > 0.56) {
-          tmp.copy(colLaterite).lerp(colDrySoil, 0.45); // Occasional ploughed red field
+          tmp.copy(colMeadow).lerp(colFieldPale, .67);
         } else if (patch < -0.1) {
           tmp.copy(colFieldDark).lerp(colMeadow, n * 0.85);
         } else {
@@ -170,6 +171,11 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
         }
       }
 
+      // Keep the plot soil and rock cuts exposed, blending into grass at the irregular site edge.
+      if(inEnclave && ((x < -33 && z < -17) || (x < -43 && z < 1) ||
+         (x < -48 && z < 21) || (x < -28 && z > 46) || (x<0 && z>51))) {
+        tmp.copy(colFieldDark).lerp(colMeadow,.35+n*.6);
+      }
       colors[i * 3] = tmp.r;
       colors[i * 3 + 1] = tmp.g;
       colors[i * 3 + 2] = tmp.b;
@@ -215,12 +221,14 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
     const curve = new THREE.CatmullRomCurve3(
       FEEDER_CURVE_PTS.map(([x, z]) => new THREE.Vector3(x, 0, z))
     );
-    const pts = curve.getPoints(48);
+    const pts = curve.getSpacedPoints(96);
     return {
       shoulder: buildConformingRoadGeo(NH48_X, 0, 17.5, 220, 0.05, 4, 48),
       asphalt: buildConformingRoadGeo(NH48_X, 0, 14.4, 220, 0.11, 4, 48),
       median: buildConformingRoadGeo(NH48_X, 0, 1.25, 220, 0.25, 2, 48),
-      feeder: buildFeederGeo(pts, 4.8, 0.135),
+      feeder: buildFeederGeo(pts, 4.8, 0.164),
+      leftLine: buildFeederGeo(pts.slice(5,-4), .09, .182, -2.14),
+      rightLine: buildFeederGeo(pts.slice(5,-4), .09, .182, 2.14),
       feederShoulder: buildFeederGeo(pts, 6.2, 0.085),
     };
   }, []);
@@ -318,18 +326,22 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
     if (dashRef.current) {
       dashMatrices.forEach((m, i) => dashRef.current!.setMatrixAt(i, m));
       dashRef.current.instanceMatrix.needsUpdate = true;
+      dashRef.current.computeBoundingSphere();
     }
     if (nhDashRef.current) {
       nhDashMatrices.forEach((m, i) => nhDashRef.current!.setMatrixAt(i, m));
       nhDashRef.current.instanceMatrix.needsUpdate = true;
+      nhDashRef.current.computeBoundingSphere();
     }
     if (fencePostRef.current) {
       fencePosts.forEach((m, i) => fencePostRef.current!.setMatrixAt(i, m));
       fencePostRef.current.instanceMatrix.needsUpdate = true;
+      fencePostRef.current.computeBoundingSphere();
     }
     if (fenceRailRef.current) {
       fenceRails.forEach((m, i) => fenceRailRef.current!.setMatrixAt(i, m));
       fenceRailRef.current.instanceMatrix.needsUpdate = true;
+      fenceRailRef.current.computeBoundingSphere();
     }
   }, [dashMatrices, nhDashMatrices, fencePosts, fenceRails]);
 
@@ -367,7 +379,7 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
               vec3 grass = texture2D(turfMap, vMapUv * 1.9).rgb;
               float grain = texture2D(turfMap, vMapUv * .27).g;
               float edge = smoothstep(-.08,.055,vColor.g - vColor.r + (grain-.25)*.18);
-              diffuseColor.rgb *= mix(vec3(dot(earth,vec3(.34,.5,.16)))*1.9+.1, grass * 2.1+.04, edge);
+              diffuseColor.rgb *= mix(vec3(dot(earth,vec3(.34,.5,.16)))*1.9+.1, vec3(dot(grass,vec3(.27,.56,.17))*2.8+.32), edge);
             `);
           }}
           map={textures.lateriteDiff}
@@ -463,6 +475,8 @@ export function RoadsAndTerrain({ textures }: RoadsAndTerrainProps) {
             roughness={0.88}
           />
         </mesh>
+        <mesh geometry={nhGeos.leftLine} receiveShadow><meshStandardMaterial color="#f3ecce" /></mesh>
+        <mesh geometry={nhGeos.rightLine} receiveShadow><meshStandardMaterial color="#f3ecce" /></mesh>
         <instancedMesh ref={nhDashRef} args={[undefined, undefined, nhDashMatrices.length]}>
           <planeGeometry args={[1, 1]} />
           <meshStandardMaterial color="#efe9d6" roughness={0.72} />

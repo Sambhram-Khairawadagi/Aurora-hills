@@ -1,14 +1,23 @@
 export const statuses = ["Pending","Available","Booked","Sold"] as const;
 export type Status = (typeof statuses)[number];
 export type ListItem = {id:string; status:Status; revision:number};
+export const bookingChannels = ["Developer contact","Builder","Direct buyer","Other"] as const;
+export const directions = ["North","South","East","West","North & East","North & West","South & East","South & West"];
+export type Specs = {area:number; bill:number; facing:string; rate:number; confirmedFacing:boolean};
+export const emptySpecs:Specs = {area:0,bill:0,rate:0,facing:"",confirmedFacing:false};
+export function validSpecs(s:Specs) {
+  return s && [s.area,s.bill,s.rate].every(n=>Number.isFinite(n) && n>=0 && n<=100000 && Number(n.toFixed(2))===n)
+    && (s.facing==="" || directions.includes(s.facing)) && typeof s.confirmedFacing==="boolean";
+}
 export const fields = {
+  channel:"Booking through",
   customer:"Customer name", phone:"Customer mobile", source:"Lead source",
   receivedOn:"Sales number contacted", executive:"Sales executive",
   bookedOn:"Booking date", soldOn:"Sale date", price:"Agreed price (₹)", notes:"Private notes"
 };
 export type Details = Record<keyof typeof fields,string>;
-export const blank:Details = {customer:"",phone:"",source:"",receivedOn:"",executive:"",bookedOn:"",soldOn:"",price:"",notes:""};
-export type Entry = ListItem & {details:Details; updated:string};
+export const blank:Details = {channel:"",customer:"",phone:"",source:"",receivedOn:"",executive:"",bookedOn:"",soldOn:"",price:"",notes:""};
+export type Entry = ListItem & {specs:Specs; details:Details; updated:string};
 export function validStatus(value:unknown): value is Status {
   return statuses.some(s=>s===value);
 }
@@ -24,6 +33,7 @@ export function parseDetails(raw:unknown, status:Status):Details | null {
     result[key] = value.trim();
   }
   if (status==="Pending" || status==="Available") return {...blank};
+  if (result.channel && !bookingChannels.some(v=>v===result.channel)) return null;
   for (const phone of [result.phone,result.receivedOn]) {
     if (phone && !/^\+?\d{7,15}$/.test(phone.replace(/[ ()-]/g,""))) return null;
   }

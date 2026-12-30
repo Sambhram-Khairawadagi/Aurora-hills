@@ -81,6 +81,13 @@ export function CameraRig() {
   useEffect(() => {
     if (!cameraRequest || !controlsRef.current) return;
     const destination = new THREE.Vector3(...cameraRequest.pos);
+    const look = new THREE.Vector3(...cameraRequest.look);
+    if (cameraRequest.preset === 'nh48') {
+      const aspect=window.innerWidth/window.innerHeight;
+      // In portrait, place the entrance and highway along the long axis.
+      if(aspect<1) {look.set(-43,0,-29);destination.set(-152,148,17);}
+      else if(aspect<1.5) destination.set(-48,95,62);
+    }
     if (cameraRequest.preset === 'clubhouse') {
       // Keep the deck and both wings in shot on a narrow portrait canvas.
       const aspect = window.innerWidth / window.innerHeight;
@@ -90,7 +97,7 @@ export function CameraRig() {
     }
     if (reducedMotion) {
       camera.position.copy(destination);
-      controlsRef.current.target.set(...cameraRequest.look);
+      controlsRef.current.target.copy(look);
       controlsRef.current.update();
       animRef.current = null;
       return;
@@ -99,7 +106,7 @@ export function CameraRig() {
       fromPos: camera.position.clone(),
       fromLook: controlsRef.current.target.clone(),
       toPos: destination,
-      toLook: new THREE.Vector3(...cameraRequest.look),
+      toLook: look,
       startTime: performance.now(),
       durationMs: cameraRequest.durationMs ?? 800,
     };

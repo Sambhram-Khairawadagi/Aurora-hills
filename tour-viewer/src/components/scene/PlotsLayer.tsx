@@ -265,6 +265,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
     if (slab.instanceColor) slab.instanceColor.needsUpdate = true;
     if (peg) peg.instanceMatrix.needsUpdate = true;
     if (lbl) lbl.instanceMatrix.needsUpdate = true;
+    for (const mesh of [slab,peg,lbl]) if (mesh && (!mesh.boundingSphere || mesh.boundingSphere.radius<8)) mesh.computeBoundingSphere();
   }, [residentialPlots, viewMode, selectedPlotId, hoveredPlotId, compareIds, matchedSet, hasActiveFilter, labelsEnabled, villaPlotIds]);
 
   const selectedPlot = useMemo(
@@ -291,6 +292,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
     if (e.instanceId === undefined) return;
     const p = residentialPlots[e.instanceId];
     if (!p) return;
+    if (e.pointerType!=='mouse'||e.buttons) return;
     if (hoveredPlotId !== p.id) setHoveredPlot(p.id);
     document.body.style.cursor = 'pointer';
   };
@@ -315,7 +317,7 @@ export function PlotsLayer({ textures }: PlotsLayerProps) {
         receiveShadow
         onPointerMove={handlePointerMove}
         onPointerOut={() => {
-          if (hoveredPlotId) setHoveredPlot(null);
+          setHoveredPlot(null);
           document.body.style.cursor = 'auto';
         }}
         onClick={handleClick}

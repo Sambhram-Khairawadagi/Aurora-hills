@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { fields, label, statuses, type ListItem, type Details, type Entry } from "@/lib/plots";
+import { directions, bookingChannels, fields, label, statuses, type ListItem, type Details, type Entry } from "@/lib/plots";
 import styles from "./register.module.css";
 
 const api="/api/admin/plots";
@@ -69,6 +69,11 @@ export default function Register() {
     if (!canLeave()) return;
     void task(async()=>{const data=await request(api+"?id="+id);setEntry(data);setDirty(false);window.scrollTo(0,0);});
   }
+  function editSpecs(change:Partial<Entry["specs"]>) {
+    if(!entry) return;
+    setDirty(true);
+    setEntry({...entry,specs:{...entry.specs,...change}});
+  }
   const sale=entry?.status==="Sold" || entry?.status==="Booked";
   function submit(e:FormEvent) {
     e.preventDefault();
@@ -104,13 +109,33 @@ export default function Register() {
           <label>Public status<select value={entry.status} onChange={e=>{setDirty(true);setEntry({...entry,status:e.target.value as Entry["status"]});}}>
             {statuses.map(s=><option key={s} value={s}>{label(s)}</option>)}
           </select></label>
-          <p>Only the plot number and status appear on the tour. Unconfirmed shows as “Check availability”.</p>
+          <p>Unconfirmed shows as “Check availability”. Buyer details and booking source stay private.</p>
+          <h3>Public plot details</h3>
+          <div className={styles.grid}>
+            {(["area","bill","rate"] as const).map(key=><label key={key}>
+              {{area:"Plot area (sq ft)",bill:"Pricing area (sq ft)",rate:"Indicative rate (₹ per sq ft)"}[key]}
+              <input type="number" inputMode="decimal" step="0.01" min="0" max="100000" placeholder="Not supplied"
+                value={entry.specs[key]||""} onChange={e=>editSpecs({[key]:Number(e.target.value)})}/>
+            </label>)}
+            <label>Facing<select value={entry.specs.facing} onChange={e=>editSpecs({facing:e.target.value,confirmedFacing:false})}>
+              <option value="">Not supplied</option>{directions.map(d=><option key={d}>{d}</option>)}
+            </select></label>
+            {entry.specs.facing && <label>Facing source<select value={entry.specs.confirmedFacing?"confirmed":"model"}
+              onChange={e=>editSpecs({confirmedFacing:e.target.value==="confirmed"})}>
+              <option value="model">Illustrative model</option><option value="confirmed">Confirmed from plan</option>
+            </select></label>}
+          </div>
+          <p>Leave unknown values blank. Only available plots show a rate. Use the list rate here, never the buyer’s agreed price.</p>
           {sale && <><h3>Private sales details</h3><div className={styles.grid}>
             {keys.map(k=>{
               if (k==="soldOn" && entry.status!=="Sold") return null;
               const props={value:entry.details[k],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>{
                 setDirty(true);setEntry({...entry,details:{...entry.details,[k]:e.target.value}});
               }};
+              if (k==="channel") return <label key={k}>Booking through (private)
+                <select value={entry.details.channel} onChange={e=>{setDirty(true);setEntry({...entry,details:{...entry.details,channel:e.target.value}});}}>
+                  <option value="">Unspecified</option>{bookingChannels.map(c=><option key={c}>{c}</option>)}
+                </select></label>;
               return <label key={k}>{fields[k]}{k==="notes"?<textarea rows={3} maxLength={1200} {...props}/>:
                 <input type={inputTypes[k]||"text"} list={k==="source"?"sources":undefined} maxLength={120} min={k==="price"?0:undefined} step={k==="price"?0.01:undefined} {...props}/>}</label>;
             })}

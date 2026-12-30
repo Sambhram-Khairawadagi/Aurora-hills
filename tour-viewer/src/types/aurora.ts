@@ -15,6 +15,7 @@ export type PlotZone = 'East' | 'West';
 export type GeometryStatus = 'pdf_verified_dims' | 'schematic_approx';
 
 export interface PlotRecord {
+  confirmedFacing?: boolean;
   showModel?: boolean;
   id: string;
   u: number;

@@ -2,9 +2,11 @@
 
 The landing page opens /explore-3d from the hero and layout. The amenities link includes ?view=clubhouse. A plot share link adds ?plot=22 and a shortlist can use ?compare=22,23. The homepage does not load the 3D bundle.
 
-The Next.js page hosts a same-origin viewer. It accepts only visit and quote messages from that frame, validates the plot number and opens the normal /api/leads forms. Campaign attribution stays in the parent page. Opening the viewer is not a lead. No 3D enquiry goes to a private computer.
+The Next.js page hosts a same-origin viewer. It accepts only visit, alternative callback and quote messages from that frame, validates the plot number and opens the normal /api/leads forms. Campaign attribution stays in the parent page. Opening the viewer is not a lead. No 3D enquiry goes to a private computer.
 
 The public drawing is illustrative. It contains model positions, zones, geometry, eligibility for an example model and only the 24 dimension entries marked PDF-derived in the original import. Verify locations, dimensions, current prices, construction and availability separately. Never copy the private register, source sales spreadsheet, full seed, credentials or buyer records to this folder. The local staff tool is maintained separately.
+
+Public plot facts come from the status feed documented in [the plot register](../docs/plot-register.md). The tour uses the same facts for pointer hover, tap selection and comparison. Do not embed price lists or private staff fields in the static viewer.
 
 ## Build and verify
 

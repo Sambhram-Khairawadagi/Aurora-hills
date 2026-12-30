@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
+import { FEEDER_CURVE_PTS, NH48_X, PERIMETER_TREE_COORDS, WEST_PARKS } from '../../data/layoutGeometry';
 import { getTerrainHeight } from '../../data/terrainHeight';
 import type { AssetTexturePack } from '../../utils/textures';
 import { useAuroraStore } from '../../store/useAuroraStore';
@@ -231,7 +231,18 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
     const palmList: Array<{ x: number; y: number; z: number; s: number; rot: number }> = [];
     const shrubList: Array<{ x: number; y: number; z: number; s: number; rot: number }> = [];
 
+    function onAccess(x:number,z:number) {
+      if (x>-65 && x<57 && Math.abs(z+41.2)<5.7) return true;
+      if (x>-54 || z<-50 || z>15) return false;
+      return FEEDER_CURVE_PTS.some(([a,b],i,route)=>{
+        if(!i) return false;
+        const [u,v]=route[i-1],dx=a-u,dz=b-v;
+        const t=Math.max(0,Math.min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)));
+        return Math.hypot(x-u-t*dx,z-v-t*dz)<5;
+      });
+    }
     const addTree = (x: number, z: number, s: number, species?: 0 | 1) => {
+      if(onAccess(x,z)) return;
       if(z>64 && z<86 && x>7 && x<38)return;
       trees.push({
         x,
@@ -243,6 +254,7 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       });
     };
     const addPalm = (x: number, z: number, s: number) => {
+      if(onAccess(x,z)) return;
       palmList.push({ x, y: getTerrainHeight(x, z), z, s, rot: r() * Math.PI * 2 });
     };
 
@@ -325,6 +337,15 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       }
     }
 
+    // Mixed tree belts framing the approach, with a clear sight line on both roads.
+    const beltCount=resolvedQuality==='lite'?46:resolvedQuality==='balanced'?100:155;
+    for(let i=0;i<beltCount;i++) {
+      const x=i%3===0 ? -100-r()*16 : i%3===1 ? -75+r()*17 : -58+r()*100;
+      const z=i%3===2 ? -50-r()*12 : -65+r()*106;
+      if(onAccess(x,z)) continue;
+      if(i%11===0) addPalm(x,z,.86+r()*.38);
+      else addTree(x,z,.65+r()*.85,i%4===0?1:0);
+    }
     // Galvanized dual-arm boulevard LED streetlamps inside median
     const lampCoords: Array<{ x: number; y: number; z: number; h: number }> = [];
     [-26, -15, 0, 12, 34, 48].forEach((z) => {
@@ -473,6 +494,11 @@ export function FoliageAndLights({ textures }: FoliageAndLightsProps) {
       }
     });
     if (utilPoleRef.current) utilPoleRef.current.instanceMatrix.needsUpdate = true;
+    // The initial render can cache the unit mesh at the origin. Refit after instancing
+    // so a portrait camera aimed at the highway still renders the outer woodland.
+    for(const ref of [trunkRef,broadRef,acaciaRef,palmTrunkRef,palmCrownRef,shrubRef,poleRef,armRef,bulbRef,utilPoleRef]){
+      ref.current?.computeBoundingSphere();
+    }
   }, [allTrees, broadList, acaciaList, palms, shrubs, lamps, utilPoles]);
 
   const calm=useMemo(()=>matchMedia('(prefers-reduced-motion: reduce)').matches,[]);

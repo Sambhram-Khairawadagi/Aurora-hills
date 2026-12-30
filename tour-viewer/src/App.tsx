@@ -1,3 +1,4 @@
+import { PlotHover } from './components/ui/PlotFacts';
 import { watchPlotStatus } from './store/plotStatus';
 import {CAMERA_PRESETS} from './data/layoutGeometry';
 import {SiteLens} from './components/ui/SiteLens';
@@ -78,6 +79,7 @@ export function App() {
       <TopBar />
       <SiteLens />
       <PlotInspector />
+      <PlotHover />
 
       <BottomDock />
 

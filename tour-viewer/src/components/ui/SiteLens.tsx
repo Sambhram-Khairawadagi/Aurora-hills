@@ -11,7 +11,7 @@ const scenes=[
 export function SiteLens(){
  const ref=useRef<HTMLDialogElement>(null);
  const [index,choose]=useState(0);
- const hidden=useAuroraStore(s=>s.searchOpen||s.hudHidden||s.tourActive||!!s.selectedPlotId||s.viewMode!=='realistic');
+ const hidden=useAuroraStore(s=>s.activePreset==='nh48'||s.searchOpen||s.hudHidden||s.tourActive||!!s.selectedPlotId||s.viewMode!=='realistic');
  const [key,file,title]=scenes[index];
  const focus=()=>{
    const store=useAuroraStore.getState(),preset=CAMERA_PRESETS[key];

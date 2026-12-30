@@ -31,7 +31,7 @@ export const ROAD_SEGMENTS: RoadSegment[] = [
   // North 30.0m Widened Master Plan-II Highway
   { u: -4, v: -41.2, w: 118, l: 7.6, isHighway: true, label: '30.0m North Master Plan-II Road', widthMeters: 30 },
   // 18.0m Central Spine Boulevard (with planted flowering median & dual-arm lamps)
-  { u: 0, v: 12.8, w: 6.4, l: 99.6, vertical: true, isBoulevard: true, label: '18.0m Central Boulevard', widthMeters: 18 },
+  { u: 0, v: 12.35, w: 6.4, l: 100.5, vertical: true, isBoulevard: true, label: '18.0m Central Boulevard', widthMeters: 18 },
   // North boundary 9.0m service lanes
   { u: -16.0, v: -34.7, w: 25.5, l: 2.2, widthMeters: 9 },
   { u: 17.6, v: -34.7, w: 28.5, l: 2.2, widthMeters: 9 },
@@ -82,13 +82,15 @@ export const OUTER_BOUNDARY_PTS: Array<[number, number]> = [
 ];
 
 export const FEEDER_CURVE_PTS: Array<[number, number]> = [
-  [-61, -41.2],
+  [-60, -41.2],
+  [-63, -41.2],
   [-66, -39.5],
   [-69.5, -32.5],
   [-72.5, -21],
   [-75.5, -8],
   [-78.5, 4],
-  [-81, 8.2],
+  [-80.4, 7.5],
+  [-82.6, 8.2],
 ];
 
 export const NH48_X = -88;
@@ -106,7 +108,7 @@ export const CAMERA_PRESETS: Record<
   entrance: { label: 'Entrance', pos: [14, 10.5, -58], look: [0, 3.2, -26] },
   clubhouse: { label: 'Clubhouse', pos: [19, 11.5, 77.2], look: [9.6, 5.96, 58.4] },
   park: { label: 'Park', pos: [36, 18, 20], look: [21, 1.5, 39] },
-  nh48: { label: 'Highway', pos: [-116, 30, -52], look: [-62, 1, -12] },
+  nh48: { label: 'NH 48 access', pos: [-50, 85, 58], look: [-43, 0, -23] },
   ridge: { label: 'Water Tank', pos: [24, 21, -50], look: [44, 10, -22] },
   street: { label: 'Street View', pos: [-1.4, 2.8, -28], look: [0.5, 2.2, 22] },
 };

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guard } from "@/lib/auth";
-import { snapshot, detail, save, initialize, ids, Conflict } from "@/lib/plot-register";
-import { parseDetails, validStatus } from "@/lib/plots";
+import { snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
+import { parseDetails, validStatus, validSpecs } from "@/lib/plots";
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 export const revalidate = 0;
@@ -22,6 +22,10 @@ export async function GET(req:NextRequest) {
 export async function PUT(req:NextRequest) {
   const denied = await guard(true);
   if (denied) return denied;
+  if(req.headers.get("x-aurora-setup")==="staff-catalog"){
+    if(Number(req.headers.get("content-length"))>40000) return reply({error:"Invalid import."},400);
+    try {return reply(await importReference(await req.text()));} catch {return reply({error:"Import rejected. Verify the register."},409);}
+  }
   if (req.headers.get("x-aurora-setup")!=="initialize-empty") return reply({error:"Invalid request."},400);
   try { await initialize(); return reply({ready:true}); } catch { return offline(); }
 }
@@ -35,10 +39,13 @@ export async function POST(req:NextRequest) {
   if (!body || !ids.includes(body.id) || !validStatus(body.status) ||
       !Number.isSafeInteger(body.revision) || body.confirm !== body.id+"/"+body.status)
     return reply({error:"Confirm the plot number and status."},400);
+  if (!validSpecs(body.specs)) return reply({error:"Reload this plot and check the public details."},400);
+  const {area,bill,rate,facing,confirmedFacing}=body.specs;
+  const specs={area,bill,rate,facing,confirmedFacing};
   const details=parseDetails(body.details,body.status);
   if (!details) return reply({error:"Check the phone numbers, price and dates. Sale must follow booking."},400);
   try {
-    return reply(await save({id:body.id,status:body.status,revision:body.revision,details,updated:new Date().toISOString()}));
+    return reply(await save({id:body.id,status:body.status,revision:body.revision,specs,details,updated:new Date().toISOString()}));
   } catch (e) {
     return e instanceof Conflict ? reply({error:"The register changed. Reload this plot and check it before saving."},409) : offline();
   }

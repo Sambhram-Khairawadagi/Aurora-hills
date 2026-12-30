@@ -1,3 +1,4 @@
+import {PlotFacts} from './PlotFacts';
 import {useState} from 'react';
 import {
   Camera,
@@ -125,13 +126,14 @@ export function PlotInspector() {
           </button>
         </div>
 
+        {!isAmenity && <PlotFacts plot={plot}/> }
         {hasVilla&&<p className="text-xs">Illustrative villa only. Placement and buildability are unverified. Construction is separate.</p>}
         <div className="md:hidden flex gap-2">
           <button className="rounded-xl flex-1 text-xs bg-white min-h-11" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Less':'Details & photos'}</button>
           <button className="rounded-xl flex-1 text-xs bg-[#102f26] text-white min-h-11" onClick={()=>openEnquiryModal('visit',closed?null:plot.id)}>{closed?'Visit other plots':'Request site visit'}</button>
         </div>
         <div className={expanded?'space-y-3':'hidden md:block space-y-3'}>
-        {!isAmenity&&<p className="text-xs text-stone-600">Illustrative position. Confirm boundaries and dimensions with the sales team.{plot.lastVerifiedAt?' Status checked '+new Date(plot.lastVerifiedAt).toLocaleDateString('en-IN'):''}</p>}
+        {!isAmenity&&<p className="text-xs text-stone-600">Illustrative position. Confirm model facings and dimensions against the plan.{plot.lastVerifiedAt?' Status checked '+new Date(plot.lastVerifiedAt).toLocaleDateString('en-IN'):''}</p>}
         {/* Amenity Transparency Notice */}
         {isAmenity && (
           <div className="rounded-2xl bg-[#BE9B61]/15 border border-[#BE9B61]/40 px-3 py-2 text-xs text-[#202822]">
@@ -141,6 +143,8 @@ export function PlotInspector() {
           </div>
         )}
 
+        {plot.status==='Available' && plot.area>0 && plot.bill>0 && plot.area!==plot.bill &&
+          <p className="text-xs text-stone-600">The rate applies to the pricing area. The plot area is the measured land size.</p>}
         {plot.dim && <p className="text-sm">Plan dimensions · {plot.dim}</p>}
 
         <div className="text-[10px] text-stone-600 flex items-center justify-between gap-2">
