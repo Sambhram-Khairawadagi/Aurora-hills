@@ -1,5 +1,5 @@
 import { unstable_noStore as noStore } from "next/cache";
-import { get, put, BlobPreconditionFailedError } from "@vercel/blob";
+import { get, head, put, BlobPreconditionFailedError } from "@vercel/blob";
 import { createHash, randomUUID } from "node:crypto";
 import drawing from "@/tour-viewer/src/data/illustration.json";
 import { emptySpecs, validSpecs, type Specs, blank, validStatus, type ListItem, type Allocation, type Entry } from "./plots";
@@ -20,7 +20,7 @@ function checkStore() {
 async function read(key:string) {
   noStore();
   checkStore();
-  const file = await get(key,{access:"private",useCache:false});
+  const file = await get(key,{access:"private",useCache:false,headers:{"accept-encoding":"identity"}});
   if (!file) return null;
   if (file.statusCode!==200 || !file.blob.etag) throw new Error("Missing revision");
   return {etag:file.blob.etag, data:await new Response(file.stream).json()};
@@ -58,7 +58,7 @@ export async function snapshot() {
     const {area,bill,facing,rate,confirmedFacing,features} = index[id]?.specs ?? catalog?.[id] ?? emptySpecs;
     return {area,bill,facing,rate,confirmedFacing,features};
   };
-  return {index,catalog,list,specifications,etag:file.etag};
+  return {index,catalog,list,specifications,etag:file.etag,original:JSON.stringify(file.data)};
 }
 
 // One approved staff inventory only. Neither customer information nor sale amounts are accepted.
@@ -102,7 +102,7 @@ async function readEntry(id:string,{index,specifications,list,catalog}:Awaited<R
 // The public reader never opens a record, even for booked or sold plots.
 export async function save(entry:Entry) {
   const state=await snapshot();
-  const {index,etag,catalog,list}=state;
+  const {index,catalog,list}=state;
   const prior = index[entry.id];
   if (entry.revision !== list.find(p=>p.id===entry.id)?.revision) throw new Conflict();
   await checkpoint(state);
@@ -121,16 +121,29 @@ export async function save(entry:Entry) {
   await put(recordKey(entry.id,record),JSON.stringify({...next,previous:prior?.record??null}),
     {...options,allowOverwrite:false});
   index[entry.id]={id:entry.id,status:entry.status,revision,record,specs:entry.specs};
-  await publish(index,catalog,etag);
+  await publish(state);
   return next;
 }
 
-async function publish(index:Index,catalog:Catalog|undefined,etag:string) {
+async function publish({index,catalog,etag,original}:State) {
+  const body=JSON.stringify({schema:1,plots:index,catalog});
   try {
-    await put(indexKey,JSON.stringify({schema:1,plots:index,catalog}),{...options,ifMatch:etag});
+    await put(indexKey,body,{...options,ifMatch:etag});
   } catch (error) {
-    if (error instanceof BlobPreconditionFailedError) throw new Conflict();
-    throw error;
+    if (!(error instanceof BlobPreconditionFailedError)) throw error;
+    // The HTTP data response can carry a different validator from storage metadata.
+    // Obtain the storage validator BEFORE re-reading the complete uncached document.
+    // Reject any edit to the original, including a change on another plot. The
+    // second conditional write still rejects races after this comparison.
+    const metadata=await head(indexKey);
+    const current=await read(indexKey);
+    if(!current || !metadata.etag || JSON.stringify(current.data)!==original)throw new Conflict();
+    try {
+      await put(indexKey,body,{...options,ifMatch:metadata.etag});
+    } catch(retry) {
+      if(retry instanceof BlobPreconditionFailedError)throw new RegisterWriteFailure("conditional update",retry);
+      throw retry;
+    }
   }
 }
 
@@ -160,7 +173,7 @@ export async function inventory() {
 // Change only the list specifications. Keep the exact private record pointer even on a sold plot.
 export async function bulk(rows:unknown[]) {
   const state=await snapshot();
-  const {catalog,index,list,etag}=state;
+  const {catalog,index,list}=state;
   if(!catalog) throw new Conflict();
   const changes=new Map<string,Specs>();
   for(const item of rows) {
@@ -180,7 +193,7 @@ export async function bulk(rows:unknown[]) {
     if(ptr) index[id]={...ptr,recordRevision:ptr.recordRevision??ptr.revision,revision:ptr.revision+1,specs};
     else catalog[id]={...catalog[id],...specs,status:catalog[id].status,revision:(catalog[id].revision??1)+1};
   }
-  await publish(index,catalog,etag);
+  await publish(state);
   return changes.size;
 }
 
@@ -201,7 +214,7 @@ export async function reconcileShares(body:string,commit:boolean){
   if(createHash("sha256").update(body).digest("hex")!=="11b51e813a5ec47c49738b6e078e7f5e7b2bbada2c4ecd0c9f1e291dc5818d10")throw new Conflict();
   const rows=JSON.parse(body) as {id:string;share:Allocation["share"];area:number;bill:number;sqm:number;plc:number}[];
   const state=await snapshot();
-  const {catalog,index,etag,list}=state;
+  const {catalog,index,list}=state;
   if(!catalog)throw new Conflict();
   if(rows.every(({id})=>catalog[id]?.allocation?.sqm))return {alreadyApplied:true};
   const changes=[];
@@ -226,8 +239,8 @@ export async function reconcileShares(body:string,commit:boolean){
     if(ptr)index[id]={...ptr,recordRevision:ptr.recordRevision??ptr.revision,revision,specs:{...state.specifications(id),area}};
     else row.revision=revision;
   }
-  try {await publish(index,catalog,etag);} catch(error){
-    if(error instanceof Conflict)throw error;
+  try {await publish(state);} catch(error){
+    if(error instanceof Conflict || error instanceof RegisterWriteFailure)throw error;
     throw new RegisterWriteFailure("publish",error);
   }
   return summary;
