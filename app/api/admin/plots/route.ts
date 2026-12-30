@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guard } from "@/lib/auth";
-import { reconcileShares, bulk, inventory, snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
+import { RegisterWriteFailure, reconcileShares, bulk, inventory, snapshot, detail, save, importReference, initialize, ids, Conflict } from "@/lib/plot-register";
 import { shares, parseDetails, validStatus, validSpecs } from "@/lib/plots";
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -27,7 +27,10 @@ export async function PUT(req:NextRequest) {
   if(action==="preview-shares"||action==="apply-shares"){
     if(Number(req.headers.get("content-length"))>36000)return reply({error:"File size exceeded."},400);
     try{return reply(await reconcileShares(await req.text(),action==="apply-shares"));}
-    catch{return reply({error:"Schedule or register differs. No reimport. Review inventory."},409);}
+    catch(e){
+      if(e instanceof RegisterWriteFailure)return reply({error:e.message},503);
+      return e instanceof Conflict ? reply({error:"Schedule or register differs. No reimport. Review inventory."},409) : offline();
+    }
   }
   if(req.headers.get("x-aurora-setup")==="staff-catalog"){
     if(Number(req.headers.get("content-length"))>40000) return reply({error:"Invalid import."},400);

@@ -186,6 +186,17 @@ export async function bulk(rows:unknown[]) {
 
 // The reviewed input lives outside the repository. Never infer ownership for blank rows.
 // This operation only accepts that exact schedule and is idempotent, even after staff edits.
+export class RegisterWriteFailure extends Error {
+  constructor(stage:string, cause:unknown) {
+    // Staff may see the failed operation and service error class, never a response body or key.
+    const type=cause instanceof Error && /^([A-Za-z]+Error|Error)$/.test(cause.name)?cause.name:"Unknown";
+    const hint=cause instanceof Error?cause.message:"";
+    const reason=/quota|limit exceeded/i.test(hint)?"capacity":/forbidden|access denied|unauthorized/i.test(hint)?"access":
+      /precondition|etag/i.test(hint)?"version":/size|too large/i.test(hint)?"size":/timeout/i.test(hint)?"timeout":type;
+    super("Register "+stage+" failed ("+reason+"). Recheck inventory before retrying.");
+  }
+}
+
 export async function reconcileShares(body:string,commit:boolean){
   if(createHash("sha256").update(body).digest("hex")!=="11b51e813a5ec47c49738b6e078e7f5e7b2bbada2c4ecd0c9f1e291dc5818d10")throw new Conflict();
   const rows=JSON.parse(body) as {id:string;share:Allocation["share"];area:number;bill:number;sqm:number;plc:number}[];
@@ -206,7 +217,7 @@ export async function reconcileShares(body:string,commit:boolean){
   const summary={developer:changes.filter(x=>!x.withheld).length,booked:changes.filter(x=>x.withheld).length,
     sold:list.filter(x=>x.status==="Sold").length,committed:commit};
   if(!commit)return summary;
-  await checkpoint(state);
+  try {await checkpoint(state);} catch(error){throw new RegisterWriteFailure("checkpoint",error);}
   for(const {id,share,sqm,plc,withheld,area,revision} of changes){
     const row=catalog[id],ptr=index[id];
     row.allocation={share,sqm,plc,withheld};
@@ -215,6 +226,9 @@ export async function reconcileShares(body:string,commit:boolean){
     if(ptr)index[id]={...ptr,recordRevision:ptr.recordRevision??ptr.revision,revision,specs:{...state.specifications(id),area}};
     else row.revision=revision;
   }
-  await publish(index,catalog,etag);
+  try {await publish(index,catalog,etag);} catch(error){
+    if(error instanceof Conflict)throw error;
+    throw new RegisterWriteFailure("publish",error);
+  }
   return summary;
 }
