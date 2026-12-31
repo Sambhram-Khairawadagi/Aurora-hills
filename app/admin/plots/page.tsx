@@ -1,4 +1,5 @@
 "use client";
+import {StaffAccess,credentials} from "../StaffAccess";
 import { useEffect, useState, type FormEvent } from "react";
 import { shares, plotFeatures, directions, bookingChannels, fields, label, statuses, type Details, type Entry } from "@/lib/plots";
 import {Desk} from "./Desk";
@@ -77,8 +78,8 @@ export default function Register() {
   },[dirty]);
   function login(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const password=new FormData(e.currentTarget).get("password"); e.currentTarget.reset();
-    void task(async()=>{await request(auth,"POST",{password});setSigned(true);await refresh();});
+    const loginData=credentials(e.currentTarget);
+    void task(async()=>{await request(auth,"POST",loginData);setSigned(true);await refresh();});
   }
   const canLeave=()=>!dirty || confirm("Discard unsaved edits?");
   function open(id:string) {
@@ -112,7 +113,7 @@ export default function Register() {
       <p role="status" aria-live="polite">{busy?"Please wait…":message}</p>
       {!signed ? <form className={styles.login} onSubmit={login}>
         <h2>Staff sign-in</h2>
-        <label>Staff password<input type="password" name="password" autoComplete="current-password" required /></label>
+        <StaffAccess/>
         <button className={styles.primary} disabled={busy}>Open register</button>
       </form> : entry ? <form onSubmit={submit} autoComplete="off">
         <div className={styles.row}>

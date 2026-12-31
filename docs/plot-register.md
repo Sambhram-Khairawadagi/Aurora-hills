@@ -47,3 +47,9 @@ The viewer header describes indicative land rates without asserting a minimum. T
 - Choose Booked and tick Share allocation only for a plot held without a buyer. This requires a share and blank sales fields. A visitor sees Booked. Staff sales and booking totals exclude the allocation. To convert it to a customer booking, clear the checkbox, add buyer details and confirm the change. Save Sold when the sale is complete.
 - The reviewed one-time import accepts only the authenticated, digest-checked schedule. Preview first. It preserves list rates, staff records and unlisted plots. The saved register is the ongoing source of truth. An applied schedule cannot be replayed over later edits. Keep source documents and snapshots outside the repository.
 - After a change, verify the private record and the public status separately. The public response can be cached for eight seconds. Check that rates appear only for available plots with a positive rate.
+
+## Trusted browser sign-in
+
+Open the admin page on a private browser, enter the existing full staff password and tick **Trust this browser for 30 days**. After signing out, use the staff PIN on that browser. A new profile, cleared cookies, expiry or five consecutive incorrect PINs requires the full password again. Sign out, then choose **Forget this browser** to revoke the browser's credential early.
+
+Trust is optional and local to one browser profile. Ordinary sign-out ends the session and retains trust. Full-password access and backup encryption are unchanged. The private store holds a keyed PIN verifier and expiring device records. Never put passwords, PINs, cookies or private storage records in project notes or source control. Test with an isolated store using scripts/trusted-browser.test.cjs.

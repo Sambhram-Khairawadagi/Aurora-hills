@@ -1,4 +1,5 @@
 "use client";
+import {StaffAccess,credentials} from "./StaffAccess";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -29,7 +30,7 @@ import { Lead, SiteVisit, LeadStatus, SiteSettings } from "@/lib/types";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [password, setPassword] = useState("");
+
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -74,12 +75,11 @@ export default function AdminPage() {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
+        body: JSON.stringify(credentials(e.currentTarget as HTMLFormElement))
       });
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setPassword("");
         setIsAuthenticated(true);
         fetchDashboardData();
       } else {
@@ -97,7 +97,6 @@ export default function AdminPage() {
     setLeads([]); setSiteVisits([]); setSelectedLead(null);
     localStorage.removeItem("aurora_admin_token");
     setIsAuthenticated(false);
-    setPassword("");
   };
 
   const fetchDashboardData = async () => {
@@ -324,20 +323,7 @@ export default function AdminPage() {
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-forest-300 mb-2">
-                Staff password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter staff password"
-                className="w-full bg-forest-950 border border-forest-800 rounded-xl px-4 py-3 text-white placeholder-forest-500 focus:outline-none focus:border-gold-500 transition-colors"
-                required
-              />
-            </div>
-
+            <StaffAccess dark/>
             {authError && (
               <div className="p-3 bg-red-950/60 border border-red-800 rounded-xl text-red-300 text-xs">
                 {authError}
