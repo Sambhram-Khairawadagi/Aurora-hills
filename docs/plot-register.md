@@ -10,7 +10,7 @@ Use [the staff register](https://www.theaurorahills.com/admin/plots) for all liv
 
 ## Operations
 
-- Only production has the sensitive BLOB_READ_WRITE_TOKEN. Keep the store private. A new deployment must reuse the same store. The admin password is a generated random 256-bit value with only its SHA-256 verification digest in lib/staff-verifier.ts. Rotate by generating a new random 32-byte base64url secret locally, replacing the digest and redeploying. Do not use human passwords. Rotation invalidates sessions. A shared staff login cannot identify individual editors.
+- Only production has the sensitive BLOB_READ_WRITE_TOKEN. Keep the store private. A new deployment must reuse the same store. The recovery password is a generated random 256-bit value with only its SHA-256 verification digest in lib/staff-verifier.ts. Rotate by generating a new random 32-byte base64url secret locally, replacing the digest and redeploying. Do not use human passwords. Rotation invalidates sessions. A shared staff login cannot identify individual editors.
 - The token also supplies key material for a context-specific session key. Staff access lasts up to four hours. The sales executive field is self-reported.
 - On first setup only, authenticated PUT /api/admin/plots with the same site Origin and x-aurora-setup set to initialize-empty creates the index if missing. Never run setup to repair a missing or corrupt existing register. Check the store connection and restore data first.
 - The private index points to immutable detail revisions. Before publication the server checks the plot revision and writes the index conditionally using its ETag. A failed write can leave an unreferenced private revision. Retain the index and records together for recovery. Plan backups, access reviews and retention with the business owner. Removing an entry from the current sales view does not erase its previous versions.
@@ -48,8 +48,6 @@ The viewer header describes indicative land rates without asserting a minimum. T
 - The reviewed one-time import accepts only the authenticated, digest-checked schedule. Preview first. It preserves list rates, staff records and unlisted plots. The saved register is the ongoing source of truth. An applied schedule cannot be replayed over later edits. Keep source documents and snapshots outside the repository.
 - After a change, verify the private record and the public status separately. The public response can be cached for eight seconds. Check that rates appear only for available plots with a positive rate.
 
-## Trusted browser sign-in
+## Staff sign-in
 
-Open the admin page on a private browser, enter the existing full staff password and tick **Trust this browser for 30 days**. After signing out, use the staff PIN on that browser. A new profile, cleared cookies, expiry or five consecutive incorrect PINs requires the full password again. Sign out, then choose **Forget this browser** to revoke the browser's credential early.
-
-Trust is optional and local to one browser profile. Ordinary sign-out ends the session and retains trust. Full-password access and backup encryption are unchanged. The private store holds a keyed PIN verifier and expiring device records. Never put passwords, PINs, cookies or private storage records in project notes or source control. Test with an isolated store using scripts/trusted-browser.test.cjs.
+The staff password field accepts the shared five-digit code on any browser. Anyone with the code has full admin access. Five consecutive failures within the rolling lock window block code access for everyone for 24 hours from the last failed attempt. The long recovery password still works and encrypts backups. Browser trust is no longer used. Never commit credentials or private records. Run node scripts/staff-code.test.cjs to test with in-memory storage.
